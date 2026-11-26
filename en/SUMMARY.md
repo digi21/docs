@@ -2855,6 +2855,7 @@
     * [NDVI](mdtopx/herramientas-para-imagenes/ndvi.md)
     * [Raster to Vector](mdtopx/herramientas-para-imagenes/vectorizar.md)
     * [Image segmentation](mdtopx/herramientas-para-imagenes/segmentar-imagen.md)
+    * [Classify regions](mdtopx/herramientas-para-imagenes/clasificar-regiones.md)
   * [File operations](mdtopx/operaciones-con-archivos/README.md)
     * [MDTopX projects](mdtopx/operaciones-con-archivos/proyectos-de-mdtopx.md)
     * [New file](mdtopx/operaciones-con-archivos/archivo-nuevo.md)
