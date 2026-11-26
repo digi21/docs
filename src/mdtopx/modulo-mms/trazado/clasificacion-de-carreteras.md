@@ -13,6 +13,7 @@ Detecta los elementos siguientes:
 * los pórticos y banderolas de señalización, con los pilares que los sostienen;
 * las barreras: las biondas y los muros (New Jersey, pretiles);
 * las farolas, las señales y los carteles sobre postes;
+* los bolardos (las balizas cilíndricas de plástico que separan los carriles);
 * la vegetación baja y el ruido bajo el suelo.
 
 Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos.
@@ -98,6 +99,7 @@ Por defecto, las del catálogo de clases de MDTopX.
 | Muros (New Jersey, pretiles) | 91 |
 | Farolas | 81 |
 | Señales | 85 |
+| Bolardos | 87 |
 
 ### Los códigos del vectorial
 
@@ -135,6 +137,28 @@ Todavía salen mal unos pocos casos:
 * unos puntos de un seto pegado a una señal salen como señal;
 * un armario pegado al pie de una farola sale, en parte, como farola;
 * dos señales a menos de 0,5 m una de otra salen en el vectorial como una sola.
+
+## Los bolardos
+
+Los bolardos de plástico que separan los carriles, como los de una incorporación, también se buscan entre lo que quedaría sin clasificar. Un bolardo es un objeto suelto con el pie en el suelo y de unos 0,6 a 1,2 m de alto. Además:
+
+* es estrecho: de 0,15 a 0,3 m de largo en planta y 0,26 m o menos de grueso;
+* tiene puntos de abajo arriba, sin huecos;
+* no tiene nada alrededor a su altura, salvo otro bolardo.
+
+Sobre el asfalto también vale uno doblado por un coche, de hasta 0,8 m de largo en planta.
+
+Un cono de obra también sale como bolardo.
+
+No son bolardos un hito de arista (más alto y de perfil más fino), una mata, una rama suelta ni lo que está pegado a una barrera.
+
+Los bolardos solo cambian la clase de sus puntos: no van al vectorial ni a la base de datos.
+
+Todavía salen mal unos pocos casos:
+
+* un tallo suelto entre vegetación rala, un hidrante, un poste suelto de 0,15 m o un niño de frente, con la altura y el grueso de un bolardo, salen como bolardo;
+* no salen los bolardos que tienen hierba sin clasificar alrededor;
+* lejos de la trayectoria, si el escáner deja huecos de más de 0,1 m en altura, puede no salir.
 
 ## La base de datos del inventario
 

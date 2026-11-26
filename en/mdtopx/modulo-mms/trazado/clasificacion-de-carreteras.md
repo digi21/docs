@@ -14,6 +14,7 @@ It detects the following elements:
 * the sign gantries and cantilever signs, with the pillars that hold them;
 * the safety barriers: the W-beams and the walls (New Jersey barriers, parapets);
 * the street lights, the signs and the signs on posts;
+* the bollards (the plastic cylindrical delineators that separate the lanes);
 * the low vegetation and the noise below the ground.
 
 If requested, it fills the gaps that the vehicles leave in the carriageway with synthetic points.
@@ -99,6 +100,7 @@ By default, those of the MDTopX class catalogue.
 | Walls (New Jersey, parapets) | 91 |
 | Street lights | 81 |
 | Signs | 85 |
+| Bollards | 87 |
 
 ### The vector codes
 
@@ -136,6 +138,28 @@ A few cases still come out wrong:
 * a few points of a hedge touching a sign come out as sign;
 * a cabinet touching the foot of a street light comes out, in part, as street light;
 * two signs less than 0.5 m apart come out as a single one in the vector data.
+
+## The bollards
+
+The plastic bollards that separate the lanes, like the ones at a merge, are also searched among what would be left unclassified. A bollard is a separate object with its foot on the ground, about 0.6 to 1.2 m high. Also:
+
+* it is narrow: 0.15 to 0.3 m long in plan and 0.26 m thick or less;
+* it has points from bottom to top, with no gaps;
+* there is nothing around it at its height, except another bollard.
+
+On the asphalt, a bollard bent by a car, up to 0.8 m long in plan, is also accepted.
+
+A traffic cone also comes out as bollard.
+
+A delineator post (taller and with a thinner profile), a bush, a loose branch or what touches a safety barrier are not bollards.
+
+The bollards only change the class of their points: they do not go to the vector data nor to the database.
+
+A few cases still come out wrong:
+
+* a loose stalk among sparse vegetation, a fire hydrant, a loose post of 0.15 m or a child seen from the front, with the height and thickness of a bollard, come out as bollard;
+* bollards with unclassified grass around them do not come out;
+* far from the trajectory, if the scanner leaves gaps of more than 0.1 m in height, a bollard may not come out.
 
 ## The inventory database
 
