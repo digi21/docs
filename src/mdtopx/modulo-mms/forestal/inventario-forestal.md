@@ -203,7 +203,7 @@ Por zona y en total, solo con los árboles que cuentan (no los dudosos):
 
 * **Pies/ha**, **área basimétrica** (m²/ha), **DAP medio** y **diámetro medio cuadrático** (Dg).
 * **Altura media**, **altura de Lorey** (la media pesada por el área basimétrica) y **altura dominante de Assmann** (H0: la altura media de los 100 pies más gruesos por hectárea).
-* **Volumen geométrico** y **volumen por especie** por hectárea (este, con los árboles que tienen ecuación).
+* **Volumen geométrico** y **volumen por especie** por hectárea (este, solo con los árboles que tienen ecuación). Si hay árboles sin ecuación (sin especie, o con una especie que no está en las ecuaciones), el volumen por especie se queda corto, y el informe dice debajo de la tabla cuántos son en cada masa, qué parte del volumen geométrico tienen y por qué. Pasa, por ejemplo, con un inventario de campo que solo cubre una parte de la nube y sin especie por omisión: los árboles de fuera no suman. En el CSV de la masa, columnas `pies_sin_tarifa` y `vol_geo_sin_tarifa_m3_ha`.
 * **Fracción de cabida cubierta** (FCC): la parte de la superficie cubierta por las copas en planta, en celdas de 25 cm.
 * **Índice de Hart-Becking** en marco real: 100·√(10000/N)/H0, con N los pies por hectárea.
 * **Área de copa media**, los pies y el área basimétrica de cada **especie**, y las **clases diamétricas** de 5 cm, centradas en su valor (la de 10 va de 7,5 a 12,5 cm).

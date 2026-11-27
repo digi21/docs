@@ -1,6 +1,6 @@
 # Forest inventory
 <!-- id: inventario-forestal -->
-<!-- origen: eaada7d5b1a41f45f3369ce7635680cc920ffeb5 -->
+<!-- origen: 1ca24fc446b479514a4c3951ef2d9cc8a56bb3b3 -->
 
 [Forestry](./)
 
@@ -204,7 +204,7 @@ Per zone and in total, only with the trees that count (not the doubtful ones):
 
 * **Trees/ha**, **basal area** (m²/ha), **mean DBH** and **quadratic mean diameter** (Dg).
 * **Mean height**, **Lorey's height** (the mean weighted by basal area) and **Assmann dominant height** (H0: the mean height of the 100 thickest trees per hectare).
-* **Geometric volume** and **species volume** per hectare (the latter, with the trees that have an equation).
+* **Geometric volume** and **species volume** per hectare (the latter, only with the trees that have an equation). If some trees have no equation (no species, or a species that is not in the equations), the species volume falls short, and the report says below the table how many there are in each stand, what share of the geometric volume they have and why. It happens, for example, with a field inventory that covers only part of the cloud and no default species: the trees outside it are left out. In the stand CSV, columns `pies_sin_tarifa` and `vol_geo_sin_tarifa_m3_ha`.
 * **Canopy cover** (FCC): the part of the area covered by the crowns in plan, in 25 cm cells.
 * **Hart-Becking index** for square spacing: 100·√(10000/N)/H0, with N the trees per hectare.
 * **Mean crown area**, the trees and basal area of each **species**, and the 5 cm **diameter classes**, centered on their value (the 10 class goes from 7.5 to 12.5 cm).
