@@ -47,6 +47,9 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
   * the axis of each safety barrier and of each wall, with its prism (at its foot at the bottom, and at its top);
   * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana/README.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
   * each bollard and each delineator post: a prism from the ground to its top and a point at its foot;
+  * each arrow and each give way triangle: the outline of its figure of the 8.2-IC Standard, placed where it is (see
+    [below](#the-arrows-and-the-give-way-triangles)); the rest of the area road marking (hatched areas, letters), the
+    outline of each patch;
   * each sign gantry, cantilever sign or sign on posts: the prism of each post that reaches the ground (from its foot to
     where the sign board or its arm starts), the prism of its sign board (adjoining panels, a single one) and that of each arm
     or stretch of beam, and a point between its posts;
@@ -69,11 +72,13 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 | Synthetic points in the gaps of the carriageway (behind the vehicles) | Adds the synthetic points. Those of a previous pass are replaced. |
 | Vector | Generates the vector data in a new document. |
 | Inventory database (MMS database) | Writes the inventory database to the file below (choose it with the **...** button): a .txt or, with extension .html or .htm, a web page with the same table. It can be requested without the vector data. |
+| Arrows and give way markings with the mean shape of those in the file | In the vector data, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
 | LiDAR classes... | The class of each element. See the table below. |
 | Vector codes... | The code of each element of the vector data and of the database. See the table below. |
 | Default values | Returns the check boxes of the dialog box to their default values (not the classes nor the codes, which have their own button in their table). |
 
-In **Road vector** there are only the trajectory, the database and the buttons of the classes and of the codes.
+In **Road vector** there are only the trajectory, the database, the mean shape check box and the buttons of the classes and
+of the codes.
 
 ### The classes
 
@@ -124,6 +129,9 @@ By default, those of the MDTopX class catalogue.
 | Overpass or tunnel (outline) | PUENTE |
 | Bollard | BOLARD |
 | Delineator post | HITO |
+| Arrow | FLECHA |
+| Give way triangle | CEDA |
+| Other area road marking (outline) | LB_S |
 
 ## The street lights, the signs and the signs on posts
 
@@ -181,6 +189,34 @@ A few cases still come out wrong:
 * a sign pole without its plate, 1.2 to 1.5 m high, a tree stake, a straight cane, a snow pole or fence posts more than 5 m apart come out as delineator posts;
 * a delineator post 1.15 m high or lower, seen at an angle, may come out as bollard;
 * a delineator post with unclassified grass around it does not come out.
+
+## The arrows and the give way triangles
+
+In the vector data, what has the class of the area road marking is recognized by its shape. These figures of the 8.2-IC
+Standard are searched for:
+
+* the straight arrow M-5.2 (5 m) and M-5.1 (7.5 m);
+* the 16 m straight arrow (the one of the other lanes next to an exit arrow);
+* the exit arrow M-5.3 (16 m, with its branch towards the exit);
+* the end of lane arrow M-5.4;
+* the give way triangle M-6.5.
+
+Each one in both directions and towards both sides, and turned up to 4° with respect to the road. A figure is recognized if
+the paint covers half of it or more and almost all the paint around it falls inside. Besides, the paint must reach the wings
+of the head (or the branch of the exit arrow, or the barb of the end of lane arrow) and must not go on beyond its ends: so a
+dash of a broken line or a band of a hatched area do not come out as an arrow.
+
+With the mean shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
+(laid one on top of the other), if there are three or more; otherwise, with the figure of the standard.
+
+What is not recognized (hatched areas, letters, patches) comes out with the LB_S code, with its outline.
+
+Not yet recognized:
+
+* the turn arrows («to the right», «straight on or to the right»);
+* an arrow or a give way triangle of which the classification leaves less than half of the paint as area road marking: the
+  outline of what there is comes out;
+* an arrow turned more than 4° with respect to the road.
 
 ## The inventory database
 

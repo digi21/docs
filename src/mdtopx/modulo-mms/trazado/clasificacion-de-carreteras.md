@@ -46,6 +46,9 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
   * el eje de cada barrera y de cada muro, con su prisma (abajo, en su pie, y arriba, en su cima);
   * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana/README.md): el prisma de su fuste, el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
   * cada bolardo y cada hito de arista: un prisma del suelo a su cima y un punto en su pie;
+  * cada flecha y cada ceda el paso: el contorno de su figura de la Norma 8.2-IC, puesto donde está (ver
+    [abajo](#las-flechas-y-el-ceda-el-paso)); lo demás de la marca vial superficial (cebreados, letras), el contorno de cada
+    mancha;
   * cada pórtico, banderola o cartel sobre postes: el prisma de cada poste que llega al suelo (de su pie a donde empieza la
     placa o su brazo), el de su placa (los paneles juntos, uno solo) y el de cada brazo o tramo de viga, y un punto en medio de
     sus postes;
@@ -68,11 +71,13 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 | Puntos sintéticos en los huecos de la calzada (tras los vehículos) | Añade los puntos sintéticos. Los de una pasada anterior se sustituyen. |
 | Vectorial | Genera el vectorial en un documento nuevo. |
 | Base de datos del inventario (BBDD MMS) | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web con la misma tabla. Se puede pedir sin el vectorial. |
+| Flechas y ceda el paso con la forma media de los del fichero | En el vectorial, cada flecha y cada ceda el paso con la forma media de los de su tipo en el fichero, si hay tres o más, en lugar de la figura de la norma. |
 | Clases LiDAR... | La clase de cada elemento. Ver la tabla de abajo. |
 | Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver la tabla de abajo. |
 | Valores por defecto | Vuelve a los valores por defecto de las casillas del cuadro (no a los de las clases ni a los de los códigos, que tienen su propio botón en su tabla). |
 
-En **Vectorial de carreteras** solo están la trayectoria, la base de datos y los botones de las clases y los códigos.
+En **Vectorial de carreteras** solo están la trayectoria, la base de datos, la casilla de la forma media y los botones de las
+clases y los códigos.
 
 ### Las clases
 
@@ -123,6 +128,9 @@ Por defecto, las del catálogo de clases de MDTopX.
 | Paso superior o túnel (contorno) | PUENTE |
 | Bolardo | BOLARD |
 | Hito de arista | HITO |
+| Flecha | FLECHA |
+| Ceda el paso | CEDA |
+| Otra marca vial superficial (contorno) | LB_S |
 
 ## Las farolas, las señales y los carteles
 
@@ -180,6 +188,34 @@ Todavía salen mal unos pocos casos:
 * un poste de señal sin placa de 1,2 a 1,5 m, el tutor de un árbol, una caña recta, un poste de nieve o los postes de una valla puestos a más de 5 m salen como hito;
 * un hito de 1,15 m o menos visto en oblicuo puede salir como bolardo;
 * un hito con hierba sin clasificar alrededor no sale.
+
+## Las flechas y el ceda el paso
+
+En el vectorial, lo que tiene la clase de la marca vial superficial se reconoce por su forma. Se buscan estas figuras de la
+Norma 8.2-IC:
+
+* la flecha recta M-5.2 (5 m) y la M-5.1 (7,5 m);
+* la flecha recta de 16 m (la de los demás carriles junto a una de salida);
+* la flecha de salida M-5.3 (16 m, con el ramal hacia la salida);
+* la flecha de fin de carril M-5.4;
+* el ceda el paso M-6.5.
+
+Cada una, en los dos sentidos y hacia los dos lados, y girada hasta 4° respecto a la carretera. Una figura se reconoce si la
+pintura cubre la mitad o más de ella y casi toda la pintura de su alrededor cae dentro. Además, la pintura tiene que llegar
+a las alas de la punta (o al ramal de la de salida, o a la barba de la de fin de carril) y no seguir más allá de sus extremos:
+así, un trazo de una línea discontinua o una banda de un cebreado no salen como flecha.
+
+Con la casilla de la forma media, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
+(puestos unos sobre otros), si hay tres o más; si no, con la figura de la norma.
+
+Lo que no se reconoce (cebreados, letras, manchas) sale con el código LB_S, con su contorno.
+
+Todavía no se reconocen:
+
+* las flechas de giro («a la derecha», «de frente o a la derecha»);
+* una flecha o un ceda el paso del que la clasificación deja como marca superficial menos de la mitad de la pintura: sale el
+  contorno de lo que hay;
+* una flecha girada más de 4° respecto a la carretera.
 
 ## La base de datos del inventario
 
