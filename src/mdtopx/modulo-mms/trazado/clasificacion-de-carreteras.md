@@ -13,7 +13,7 @@ Detecta los elementos siguientes:
 * los pórticos y banderolas de señalización, con los pilares que los sostienen;
 * las barreras: las biondas y los muros (New Jersey, pretiles);
 * las farolas, las señales y los carteles sobre postes;
-* los bolardos (las balizas cilíndricas de plástico que separan los carriles);
+* los bolardos (las balizas cilíndricas de plástico que separan los carriles) y los hitos de arista;
 * la vegetación baja y el ruido bajo el suelo.
 
 Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos.
@@ -100,6 +100,7 @@ Por defecto, las del catálogo de clases de MDTopX.
 | Farolas | 81 |
 | Señales | 85 |
 | Bolardos | 87 |
+| Hitos de arista | 86 |
 
 ### Los códigos del vectorial
 
@@ -152,13 +153,30 @@ Un cono de obra también sale como bolardo.
 
 No son bolardos un hito de arista (más alto y de perfil más fino), una mata, una rama suelta ni lo que está pegado a una barrera.
 
-Los bolardos solo cambian la clase de sus puntos: no van al vectorial ni a la base de datos.
+Los bolardos solo cambian la clase de sus puntos: no van al vectorial ni a la base de datos. Tampoco los hitos de arista.
 
 Todavía salen mal unos pocos casos:
 
 * un tallo suelto entre vegetación rala, un hidrante, un poste suelto de 0,15 m o un niño de frente, con la altura y el grueso de un bolardo, salen como bolardo;
 * no salen los bolardos que tienen hierba sin clasificar alrededor;
 * lejos de la trayectoria, si el escáner deja huecos de más de 0,1 m en altura, puede no salir.
+
+## Los hitos de arista
+
+Los hitos de arista son los postes blancos del borde del arcén, de 1 a 1,2 m de alto, que van uno cada 50 m. También se buscan entre lo que quedaría sin clasificar. Un hito es un objeto suelto con el pie en el suelo y de unos 0,9 a 1,6 m de alto. Además:
+
+* es de perfil fino: 0,2 m o menos de largo en planta y 0,1 m o menos de grueso;
+* tiene puntos de abajo arriba, con un hueco de 0,1 m como mucho (el captafaros no siempre da puntos);
+* no tiene nada a su lado a su altura;
+* no tiene otro igual a menos de 5 m en su misma línea (dos hitos enfrentados a los lados de una calzada estrecha sí salen).
+
+No son hitos los postes de una valla, que van cada pocos metros, ni lo que está pegado a una barrera. Si algo cumple a la vez lo de un hito y lo de una señal, es una señal.
+
+Todavía salen mal unos pocos casos:
+
+* un poste de señal sin placa de 1,2 a 1,5 m, el tutor de un árbol, una caña recta, un poste de nieve o los postes de una valla puestos a más de 5 m salen como hito;
+* un hito de 1,15 m o menos visto en oblicuo puede salir como bolardo;
+* un hito con hierba sin clasificar alrededor no sale.
 
 ## La base de datos del inventario
 

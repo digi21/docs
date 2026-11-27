@@ -14,7 +14,7 @@ It detects the following elements:
 * the sign gantries and cantilever signs, with the pillars that hold them;
 * the safety barriers: the W-beams and the walls (New Jersey barriers, parapets);
 * the street lights, the signs and the signs on posts;
-* the bollards (the plastic cylindrical delineators that separate the lanes);
+* the bollards (the plastic cylindrical delineators that separate the lanes) and the delineator posts;
 * the low vegetation and the noise below the ground.
 
 If requested, it fills the gaps that the vehicles leave in the carriageway with synthetic points.
@@ -101,6 +101,7 @@ By default, those of the MDTopX class catalogue.
 | Street lights | 81 |
 | Signs | 85 |
 | Bollards | 87 |
+| Delineator posts | 86 |
 
 ### The vector codes
 
@@ -153,13 +154,30 @@ A traffic cone also comes out as bollard.
 
 A delineator post (taller and with a thinner profile), a bush, a loose branch or what touches a safety barrier are not bollards.
 
-The bollards only change the class of their points: they do not go to the vector data nor to the database.
+The bollards only change the class of their points: they do not go to the vector data nor to the database. Neither do the delineator posts.
 
 A few cases still come out wrong:
 
 * a loose stalk among sparse vegetation, a fire hydrant, a loose post of 0.15 m or a child seen from the front, with the height and thickness of a bollard, come out as bollard;
 * bollards with unclassified grass around them do not come out;
 * far from the trajectory, if the scanner leaves gaps of more than 0.1 m in height, a bollard may not come out.
+
+## The delineator posts
+
+The delineator posts are the white posts on the edge of the hard shoulder, 1 to 1.2 m high, one every 50 m. They are also searched among what would be left unclassified. A delineator post is a separate object with its foot on the ground, about 0.9 to 1.6 m high. Also:
+
+* it has a thin profile: 0.2 m long in plan or less and 0.1 m thick or less;
+* it has points from bottom to top, with a gap of 0.1 m at most (the reflector does not always give points);
+* there is nothing next to it at its height;
+* there is no other one within 5 m on its same line (two delineator posts facing each other across a narrow carriageway do come out).
+
+The posts of a fence, a few metres apart, and what touches a safety barrier are not delineator posts. If something meets both the conditions of a delineator post and of a sign, it is a sign.
+
+A few cases still come out wrong:
+
+* a sign pole without its plate, 1.2 to 1.5 m high, a tree stake, a straight cane, a snow pole or fence posts more than 5 m apart come out as delineator posts;
+* a delineator post 1.15 m high or lower, seen at an angle, may come out as bollard;
+* a delineator post with unclassified grass around it does not come out.
 
 ## The inventory database
 
