@@ -9,6 +9,8 @@ Funciona con una nube solo terrestre (escáner terrestre o SLAM), solo de dron o
 
 Está en la cinta **Clasificar LiDAR**, panel **Forestal**, botón **Inventario forestal**. Va a sustituir a las herramientas [Árboles](clasificar-arboles.md) y [Troncos](clasificar-troncos.md) del mismo panel, que siguen disponibles mientras se valida.
 
+Junto a él, el botón **Informe forestal** saca el informe, el vectorial y el MDT con objetos de una nube que ya pasó por el inventario y que se ha podido corregir a mano, sin volver a buscar los árboles ni cambiar la nube. Ver [Informe forestal](#informe-forestal-desde-la-nube-ya-clasificada).
+
 ## Antes de empezar
 
 * La nube tiene que tener el suelo clasificado (clase 2 por defecto; se cambia en **Clases LiDAR…**), por ejemplo con la [Superficie mágica](../../modulo-laser/buscar-puntos/superficie-magica/README.md). Sin puntos de suelo no se encuentra ningún árbol.
@@ -39,6 +41,30 @@ Cada salida tiene su casilla en el cuadro de diálogo. Todas están marcadas por
 * **Informe (HTML y CSV)**: una página con los resultados de la masa, de cada árbol y del inventario de campo, y las mismas tablas en CSV.
 
 Ver [Las salidas en detalle](#las-salidas-en-detalle).
+
+## Informe forestal: desde la nube ya clasificada
+
+El inventario deja cada árbol en la nube: sus puntos con la clase del fuste o de la copa y, juntos, en un objeto de nube. Si al revisar la nube algún árbol está mal, se corrige a mano y se pulsa **Informe forestal** (panel **Forestal**, junto a **Inventario forestal**). El informe, el vectorial y el MDT con objetos salen de la nube tal como está, sin volver a repartir los puntos y sin cambiar la nube.
+
+Cada objeto de la nube es un árbol, con sus puntos de la clase del fuste y de la copa. Así se corrige:
+
+* **Dos árboles que salieron como uno** (dos troncos juntos): se parte el objeto en dos con las herramientas de [Editar objetos](../editar-objetos/README.md).
+* **Un árbol que salió partido**, o una rama del vecino en su copa: se juntan los objetos, o se pasan los puntos de un objeto a otro.
+* **Un árbol que no lo es** (una mata, un poste): se borra su objeto, o sus puntos se pasan a otra clase.
+* **Puntos que sobran en un árbol**: se quitan del objeto, o se les cambia la clase (por ejemplo, a sotobosque).
+* **Un árbol que faltaba**: se crea su objeto con sus puntos, que tienen que tener la clase del fuste o de la copa.
+
+Los puntos de un objeto que no son de esas dos clases no cuentan, y los de esas clases que no están en ningún objeto no son de ningún árbol. El suelo es el de la clase de suelo: si se corrige, cambian las alturas y el MDT.
+
+El fuste de cada árbol se vuelve a buscar en toda la nube, como en el inventario, y es del objeto que tiene sus puntos de la base (entre 0,5 y 2,5 m sobre el suelo). Si un objeto queda con dos fustes (dos árboles juntados), se queda con el de las rodajas y, entre dos iguales, con el de más puntos. Un objeto sin fuste (por ejemplo, la copa que se ha separado de otro árbol) toma el fuste que se encuentre en sus puntos o, sin él, un pie en la mediana en planta de sus puntos de entre 2 y 6 m sobre el suelo. Su DAP se estima por la altura y la copa, como el de los [árboles del dron](#dap-estimado).
+
+El cuadro de diálogo es el del inventario, sin las casillas de la clasificación ni de los objetos (son la entrada) ni el vóxel (no hay reparto). Las clases del fuste y de la copa de **Clases LiDAR…** tienen que ser las de la nube; los sensores, el modo mixto y las rodajas mínimas, los del inventario, porque deciden qué fustes se encuentran.
+
+Con la nube tal como la dejó el inventario, sin tocarla, el informe sale igual que el del inventario, salvo en algún árbol de menos de 2,5 m, que es dudoso y no cuenta en la masa. El informe se escribe con el mismo nombre que el del inventario y lo sustituye.
+
+En un proyecto, los objetos de cada archivo se leen de su .OBJ: guarde antes los archivos que haya editado. Un árbol cortado por el borde entre dos archivos tiene un objeto en cada uno, y las partes se juntan en un solo árbol: la que no tiene el fuste va al árbol al que el reparto del inventario lleva la mayoría de sus puntos, salvo que ese árbol ya tenga un objeto en su archivo. Para eso se repite el reparto, así que en un proyecto el informe tarda lo que el inventario.
+
+Sin objetos con puntos del fuste o de la copa (por ejemplo, si el inventario se hizo sin **Un objeto por árbol**), la herramienta avisa y no hace nada.
 
 ## El cuadro de diálogo
 

@@ -1,6 +1,6 @@
 # Forest inventory
 <!-- id: inventario-forestal -->
-<!-- origen: 1ca24fc446b479514a4c3951ef2d9cc8a56bb3b3 -->
+<!-- origen: fb0f56c09ccb6801ec4f8b8887d19d86fe079f6f -->
 
 [Forestry](./)
 
@@ -9,6 +9,8 @@ Takes the inventory of the trees in a forest point cloud. It finds each tree wit
 Works with a terrestrial-only cloud (terrestrial scanner or SLAM), a drone-only cloud or a fusion of both.
 
 It is on the **LiDAR classification** tab, **Forestry** panel, **Forest inventory** button. It will replace the [Trees](clasificar-arboles.md) and [Trunks](clasificar-troncos.md) tools of the same panel, which remain available while it is being validated.
+
+Next to it, the **Forest report** button produces the report, the vector drawing and the DTM with objects of a cloud that has already been through the inventory and may have been corrected by hand, without searching for the trees again or changing the cloud. See [Forest report](#forest-report-from-the-already-classified-cloud).
 
 ## Before you start
 
@@ -40,6 +42,30 @@ Each output has its check box in the dialog. All are checked by default.
 * **Report (HTML and CSV)**: a page with the results for the stand, for each tree and for the field inventory, and the same tables in CSV.
 
 See [Output in detail](#output-in-detail).
+
+## Forest report: from the already classified cloud
+
+The inventory leaves each tree in the cloud: its points with the stem or crown class and, together, in a point cloud object. If a tree is wrong when you review the cloud, correct it by hand and click **Forest report** (**Forestry** panel, next to **Forest inventory**). The report, the vector drawing and the DTM with objects come from the cloud as it is, without sharing out the points again and without changing the cloud.
+
+Each object of the cloud is a tree, with its points of the stem and crown classes. This is how to correct it:
+
+* **Two trees that came out as one** (two stems together): split the object in two with the [Edit objects](../editar-objetos/README.md) tools.
+* **A tree that came out split**, or a branch of the neighbor in its crown: join the objects, or move the points from one object to another.
+* **Something that is not a tree** (a bush, a pole): delete its object, or move its points to another class.
+* **Extra points in a tree**: remove them from the object, or change their class (to understory, for example).
+* **A missing tree**: create its object with its points, which must have the stem or crown class.
+
+The points of an object that are not of those two classes do not count, and the points of those classes that are in no object belong to no tree. The ground is that of the ground class: if you correct it, the heights and the DTM change.
+
+The stem of each tree is searched for again in the whole cloud, as in the inventory, and belongs to the object that has its base points (between 0.5 and 2.5 m above the ground). If an object ends up with two stems (two trees joined), it keeps the one with slices and, between two equal ones, the one with more points. An object without a stem (the crown split off another tree, for example) takes the stem found in its points or, without one, a base at the median in plan of its points between 2 and 6 m above the ground. Its DBH is estimated from the height and the crown, like that of [drone trees](#estimated-dbh).
+
+The dialog is the inventory one, without the classification and object check boxes (they are the input) or the voxel (there is no sharing out). The stem and crown classes in **LiDAR classes...** must be those of the cloud; the sensors, the mixed mode and the minimum slices, those of the inventory, because they decide which stems are found.
+
+With the cloud as the inventory left it, untouched, the report comes out the same as the inventory one, except for some tree under 2.5 m, which is doubtful and does not count in the stand. The report is written with the same name as the inventory one and replaces it.
+
+In a project, the objects of each file are read from its .OBJ: save the files you have edited first. A tree cut by the border between two files has an object in each one, and the parts are joined into a single tree: the one without the stem goes to the tree to which the inventory's sharing out takes most of its points, unless that tree already has an object in its file. For that the sharing out is repeated, so in a project the report takes as long as the inventory.
+
+Without objects with stem or crown points (for example, if the inventory was run without **One object per tree**), the tool says so and does nothing.
 
 ## Dialog
 
