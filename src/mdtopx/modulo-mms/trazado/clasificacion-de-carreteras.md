@@ -45,6 +45,7 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
   * la cabeza y el pie de los taludes;
   * el eje de cada barrera y de cada muro, con su prisma (abajo, en su pie, y arriba, en su cima);
   * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana/README.md): el prisma de su fuste, el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
+  * cada bolardo y cada hito de arista: un prisma del suelo a su cima y un punto en su pie;
   * cada pórtico, banderola o cartel sobre postes: el prisma de cada poste que llega al suelo (de su pie a donde empieza la
     placa o su brazo), el de su placa (los paneles juntos, uno solo) y el de cada brazo o tramo de viga, y un punto en medio de
     sus postes;
@@ -56,7 +57,7 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
     martillo) es del tablero. Lo que la clasificación deje en la clase del techo, como la copa de un árbol junto al tablero,
     sale como parte del paso.
 * **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o
-  .htm, una página web): una fila por barrera, muro, farola, señal, cartel y paso superior o túnel. Ver [abajo](#la-base-de-datos-del-inventario).
+  .htm, una página web): una fila por barrera, muro, farola, señal, cartel, bolardo, hito de arista y paso superior o túnel. Ver [abajo](#la-base-de-datos-del-inventario).
 
 ## El cuadro de diálogo
 
@@ -120,6 +121,8 @@ Por defecto, las del catálogo de clases de MDTopX.
 | Señal | SENAL |
 | Cartel (pórtico o cartel sobre postes) | CARTEL |
 | Paso superior o túnel (contorno) | PUENTE |
+| Bolardo | BOLARD |
+| Hito de arista | HITO |
 
 ## Las farolas, las señales y los carteles
 
@@ -153,7 +156,7 @@ Un cono de obra también sale como bolardo.
 
 No son bolardos un hito de arista (más alto y de perfil más fino), una mata, una rama suelta ni lo que está pegado a una barrera.
 
-Los bolardos solo cambian la clase de sus puntos: no van al vectorial ni a la base de datos. Tampoco los hitos de arista.
+En el vectorial, cada bolardo es un prisma del suelo a su cima con un punto en su pie, y tiene su fila en la base de datos. Igual los hitos de arista.
 
 Todavía salen mal unos pocos casos:
 
@@ -194,4 +197,4 @@ Un fichero de texto con el formato de la [Base de datos MMS](base-de-datos-mms.m
 | AREA | En planta: la de su eje por su ancho en una barrera o un muro; la de su planta en un poste, en un paso superior o en un túnel. |
 | DIST_EJE | La distancia en planta a la línea: la media a lo largo en una barrera o un muro; la de su pie en una farola o una señal; la media de la de sus puntos en un cartel, en un paso superior o en un túnel. |
 
-Las filas van por tipo de objeto, en este orden: farolas, pasos superiores y túneles, barreras, carteles, señales y muros. Dentro de cada tipo van ordenadas por PK. Son los mismos objetos que el vectorial.
+Las filas van por tipo de objeto, en este orden: farolas, pasos superiores y túneles, barreras, carteles, señales, hitos de arista, bolardos y muros. Dentro de cada tipo van ordenadas por PK. Son los mismos objetos que el vectorial.

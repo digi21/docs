@@ -46,6 +46,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
   * the top and the toe of the slopes;
   * the axis of each safety barrier and of each wall, with its prism (at its foot at the bottom, and at its top);
   * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana/README.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
+  * each bollard and each delineator post: a prism from the ground to its top and a point at its foot;
   * each sign gantry, cantilever sign or sign on posts: the prism of each post that reaches the ground (from its foot to
     where the sign board or its arm starts), the prism of its sign board (adjoining panels, a single one) and that of each arm
     or stretch of beam, and a point between its posts;
@@ -57,7 +58,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
     beam, the crosshead of a hammerhead pier) belongs to the deck. Whatever the classification leaves in the overpass class,
     such as the crown of a tree next to the deck, comes out as part of the overpass.
 * **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm,
-  a web page): one row per safety barrier, wall, street light, sign, sign on posts and overpass or tunnel. See [below](#the-inventory-database).
+  a web page): one row per safety barrier, wall, street light, sign, sign on posts, bollard, delineator post and overpass or tunnel. See [below](#the-inventory-database).
 
 ## The dialog box
 
@@ -121,6 +122,8 @@ By default, those of the MDTopX class catalogue.
 | Sign | SENAL |
 | Sign gantry or sign on posts | CARTEL |
 | Overpass or tunnel (outline) | PUENTE |
+| Bollard | BOLARD |
+| Delineator post | HITO |
 
 ## The street lights, the signs and the signs on posts
 
@@ -154,7 +157,7 @@ A traffic cone also comes out as bollard.
 
 A delineator post (taller and with a thinner profile), a bush, a loose branch or what touches a safety barrier are not bollards.
 
-The bollards only change the class of their points: they do not go to the vector data nor to the database. Neither do the delineator posts.
+In the vector data, each bollard is a prism from the ground to its top with a point at its foot, and it has its row in the database. So do the delineator posts.
 
 A few cases still come out wrong:
 
@@ -195,4 +198,4 @@ A text file with the format of the [MMS database](base-de-datos-mms.md) of vecto
 | AREA | In plan: the length of its axis times its width for a safety barrier or a wall; the area of its plan for a post, an overpass or a tunnel. |
 | DIST_EJE | The distance in plan to the line: the mean along it for a safety barrier or a wall; that of its foot for a street light or a sign; the mean of that of its points for a sign on posts, a gantry, an overpass or a tunnel. |
 
-The rows are grouped by type of object, in this order: street lights, overpasses and tunnels, safety barriers, signs on posts, signs and walls. Within each type they are sorted by chainage. They are the same objects as in the vector data.
+The rows are grouped by type of object, in this order: street lights, overpasses and tunnels, safety barriers, signs on posts, signs, delineator posts, bollards and walls. Within each type they are sorted by chainage. They are the same objects as in the vector data.
