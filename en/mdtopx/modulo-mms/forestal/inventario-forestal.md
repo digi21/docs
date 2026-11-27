@@ -1,6 +1,6 @@
 # Forest inventory
 <!-- id: inventario-forestal -->
-<!-- origen: fb0f56c09ccb6801ec4f8b8887d19d86fe079f6f -->
+<!-- origen: b77635e649bc71bbe9a8d9d9b4970fd78181ff38 -->
 
 [Forestry](./)
 
@@ -8,7 +8,7 @@ Takes the inventory of the trees in a forest point cloud. It finds each tree wit
 
 Works with a terrestrial-only cloud (terrestrial scanner or SLAM), a drone-only cloud or a fusion of both.
 
-It is on the **LiDAR classification** tab, **Forestry** panel, **Forest inventory** button. It will replace the [Trees](clasificar-arboles.md) and [Trunks](clasificar-troncos.md) tools of the same panel, which remain available while it is being validated.
+It is on the **LiDAR classification** tab, **Forestry** panel, **Forest inventory** button. It replaces the [Trees](clasificar-arboles.md) and [Trunks](clasificar-troncos.md) tools of the same panel, which are no longer on the ribbon.
 
 Next to it, the **Forest report** button produces the report, the vector drawing and the DTM with objects of a cloud that has already been through the inventory and may have been corrected by hand, without searching for the trees again or changing the cloud. See [Forest report](#forest-report-from-the-already-classified-cloud).
 

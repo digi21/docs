@@ -7,7 +7,7 @@ Hace el inventario de los árboles de una nube de puntos de bosque. Encuentra ca
 
 Funciona con una nube solo terrestre (escáner terrestre o SLAM), solo de dron o con la fusión de las dos.
 
-Está en la cinta **Clasificar LiDAR**, panel **Forestal**, botón **Inventario forestal**. Va a sustituir a las herramientas [Árboles](clasificar-arboles.md) y [Troncos](clasificar-troncos.md) del mismo panel, que siguen disponibles mientras se valida.
+Está en la cinta **Clasificar LiDAR**, panel **Forestal**, botón **Inventario forestal**. Sustituye a las herramientas [Árboles](clasificar-arboles.md) y [Troncos](clasificar-troncos.md) del mismo panel, que ya no están en la cinta.
 
 Junto a él, el botón **Informe forestal** saca el informe, el vectorial y el MDT con objetos de una nube que ya pasó por el inventario y que se ha podido corregir a mano, sin volver a buscar los árboles ni cambiar la nube. Ver [Informe forestal](#informe-forestal-desde-la-nube-ya-clasificada).
 

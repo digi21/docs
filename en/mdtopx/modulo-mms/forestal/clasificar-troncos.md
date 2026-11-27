@@ -1,5 +1,7 @@
 # Classify trunks
 <!-- id: clasificar-troncos -->
-<!-- origen: 77a50c8d5208411cd52234336157b33f9ba0954f -->
+<!-- origen: bd901ae1e513054edae44b310898c0c75bafa448 -->
 
 [MMS Forestry tab](./)
+
+This tool is no longer on the ribbon: the [Forest inventory](inventario-forestal.md) replaces it.
