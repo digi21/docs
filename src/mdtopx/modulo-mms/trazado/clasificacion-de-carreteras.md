@@ -40,15 +40,17 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 * **El vectorial** (opcional), en un documento nuevo:
   * los límites de la calzada y del otro asfalto;
   * las líneas de los carriles, continuas y discontinuas;
-  * el eje;
+  * el eje: uno solo, el de la calzada por la que va la trayectoria (o el eje dado), de punta a punta y siempre por la misma
+    referencia (ver [abajo](#el-eje));
   * el fondo de las cunetas;
   * la cabeza y el pie de los taludes;
   * el eje de cada barrera y de cada muro, con su prisma (abajo, en su pie, y arriba, en su cima);
   * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana/README.md): el prisma de su fuste, el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
   * cada bolardo y cada hito de arista: un prisma del suelo a su cima y un punto en su pie;
   * cada flecha y cada ceda el paso: el contorno de su figura de la Norma 8.2-IC, puesto donde está (ver
-    [abajo](#las-flechas-y-el-ceda-el-paso)); lo demás de la marca vial superficial (cebreados, letras), el contorno de cada
-    mancha;
+    [abajo](#las-flechas-y-el-ceda-el-paso));
+  * cada cebreado: su zona y sus bandas, regularizadas (ver [abajo](#los-cebreados));
+  * lo demás de la marca vial superficial (letras, manchas), el contorno de cada mancha;
   * cada pórtico, banderola o cartel sobre postes: el prisma de cada poste que llega al suelo (de su pie a donde empieza la
     placa o su brazo), el de su placa (los paneles juntos, uno solo) y el de cada brazo o tramo de viga, y un punto en medio de
     sus postes;
@@ -205,10 +207,17 @@ pintura cubre la mitad o más de ella y casi toda la pintura de su alrededor cae
 a las alas de la punta (o al ramal de la de salida, o a la barba de la de fin de carril) y no seguir más allá de sus extremos:
 así, un trazo de una línea discontinua o una banda de un cebreado no salen como flecha.
 
-Con la casilla de la forma media, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
-(puestos unos sobre otros), si hay tres o más; si no, con la figura de la norma.
+Las flechas suelen estar pintadas en todos los carriles. Por eso, junto a cada flecha reconocida se mira cada carril seguido al
+suyo (entre dos líneas de carril de 2,5 a 4,6 m) que no tenga flecha a su altura: si tiene algo de pintura de marca
+superficial (0,2 m² o más), se pone la flecha que mejor la explica. La de 16 m puede ser recta o de salida hacia cualquier
+lado: es de salida si su ramal tiene pintura. Basta con que la pintura cubra una parte de la figura (la clasificación deja
+fuera de la marca vial parte de algunas), pero casi toda la de su alrededor tiene que caer dentro.
 
-Lo que no se reconoce (cebreados, letras, manchas) sale con el código LB_S, con su contorno.
+Con la casilla de la forma media, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
+(puestos unos sobre otros; sin las de los demás carriles, con poca pintura), si hay tres o más; si no, con la figura de la
+norma.
+
+Lo que no se reconoce (letras, manchas) sale con el código LB_S, con su contorno.
 
 Todavía no se reconocen:
 
@@ -216,6 +225,35 @@ Todavía no se reconocen:
 * una flecha o un ceda el paso del que la clasificación deja como marca superficial menos de la mitad de la pintura: sale el
   contorno de lo que hay;
 * una flecha girada más de 4° respecto a la carretera.
+
+## Los cebreados
+
+La clasificación deja como marca vial superficial solo trozos de las bandas de un cebreado (sus bordes, sus vértices), pero
+se repiten con un paso fijo. Con esa periodicidad se ajustan las bandas y se dibujan enteras:
+
+* La zona del cebreado: la pintura sin reconocer de 2 m² o más y 12 m o más de largo, entre las dos líneas que la encierran.
+* Sus bandas: paralelas (todas con el mismo ángulo) o en chevrones (en V, con el vértice en el eje de la zona), con el
+  ángulo, el paso a lo largo y la fase en que la pintura se repite más; su ancho, el de la pintura plegada por el paso. Se
+  ajustan por tramos de unos 24 m, y los seguidos que casan, juntos.
+
+Salen la zona (código ZCEBRA) y cada banda (código CEBREA), recortada por la zona.
+
+Límites:
+
+* donde solo se ve un brazo de cada chevrón (lo otro, tapado o sin puntos), salen bandas paralelas;
+* dos cebreados distintos seguidos (chevrones y luego bandas paralelas) pueden salir como uno solo.
+
+## El eje
+
+El eje sale uno solo, de punta a punta: el de la calzada por la que va la trayectoria (o el eje dado). Donde se pierde un
+trozo (una isleta que separa unos carriles, la nariz de un ramal, un paso), se rellena. Y va siempre por la misma referencia:
+por el centro del carril central, si casi todo es de un número impar de carriles, o por la línea central, si es par. Donde
+hay un carril de más o de menos, sigue por el mismo carril o la misma línea, sin saltar. Donde faltan sus marcas, sigue
+paralelo a las demás.
+
+Las demás calzadas (la otra calzada de una autovía en el corredor) tienen su eje aparte, si tienen 200 m o más.
+
+Límite: si la trayectoria pasa de una calzada a otra cruzando la mediana, el eje puede saltar de una a otra.
 
 ## La base de datos del inventario
 

@@ -41,15 +41,17 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 * **The vector data** (optional), in a new document:
   * the limits of the carriageway and of the other asphalt;
   * the lane lines, continuous and dashed;
-  * the axis;
+  * the axis: a single one, that of the carriageway the trajectory (or the given axis) runs along, from end to end and
+    always along the same reference (see [below](#the-axis));
   * the bottom of the ditches;
   * the top and the toe of the slopes;
   * the axis of each safety barrier and of each wall, with its prism (at its foot at the bottom, and at its top);
   * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana/README.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
   * each bollard and each delineator post: a prism from the ground to its top and a point at its foot;
   * each arrow and each give way triangle: the outline of its figure of the 8.2-IC Standard, placed where it is (see
-    [below](#the-arrows-and-the-give-way-triangles)); the rest of the area road marking (hatched areas, letters), the
-    outline of each patch;
+    [below](#the-arrows-and-the-give-way-triangles));
+  * each hatched area: its zone and its bands, regularized (see [below](#the-hatched-areas));
+  * the rest of the area road marking (letters, patches), the outline of each patch;
   * each sign gantry, cantilever sign or sign on posts: the prism of each post that reaches the ground (from its foot to
     where the sign board or its arm starts), the prism of its sign board (adjoining panels, a single one) and that of each arm
     or stretch of beam, and a point between its posts;
@@ -206,10 +208,17 @@ the paint covers half of it or more and almost all the paint around it falls ins
 of the head (or the branch of the exit arrow, or the barb of the end of lane arrow) and must not go on beyond its ends: so a
 dash of a broken line or a band of a hatched area do not come out as an arrow.
 
-With the mean shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
-(laid one on top of the other), if there are three or more; otherwise, with the figure of the standard.
+Arrows are usually painted in all the lanes. So, next to each recognized arrow, each lane adjoining its own (between two lane
+lines 2.5 to 4.6 m apart) that has no arrow at its height is checked: if it has some area road marking paint (0.2 m² or
+more), the arrow that best explains it is placed. The 16 m one can be straight or an exit arrow towards either side: it is
+an exit arrow if its branch has paint. It is enough for the paint to cover part of the figure (the classification leaves part
+of some out of the road marking), but almost all the paint around it must fall inside.
 
-What is not recognized (hatched areas, letters, patches) comes out with the LB_S code, with its outline.
+With the mean shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
+(laid one on top of the other; without those of the other lanes, with little paint), if there are three or more; otherwise,
+with the figure of the standard.
+
+What is not recognized (letters, patches) comes out with the LB_S code, with its outline.
 
 Not yet recognized:
 
@@ -217,6 +226,37 @@ Not yet recognized:
 * an arrow or a give way triangle of which the classification leaves less than half of the paint as area road marking: the
   outline of what there is comes out;
 * an arrow turned more than 4° with respect to the road.
+
+## The hatched areas
+
+The classification leaves only pieces of the bands of a hatched area (their edges, their vertices) as area road marking, but
+they repeat with a fixed spacing. With that periodicity the bands are fitted and drawn whole:
+
+* The zone of the hatched area: the unrecognized paint of 2 m² or more and 12 m or more long, between the two lines that
+  enclose it.
+* Its bands: parallel (all with the same angle) or chevrons (V-shaped, with the vertex on the axis of the zone), with the
+  angle, the spacing along the road and the phase in which the paint repeats the most; their width, that of the paint folded
+  by the spacing. They are fitted in stretches of about 24 m, and the consecutive ones that match, together.
+
+The zone (code ZCEBRA) and each band (code CEBREA), clipped by the zone, come out.
+
+Limits:
+
+* where only one arm of each chevron can be seen (the other, hidden or without points), parallel bands come out;
+* two different hatched areas one after the other (chevrons and then parallel bands) can come out as a single one.
+
+## The axis
+
+The axis comes out as a single one, from end to end: that of the carriageway the trajectory (or the given axis) runs along.
+Where a stretch is lost (an island separating some lanes, the nose of a slip road, an overpass), it is filled in. And it
+always follows the same reference: the center of the central lane, if almost everything has an odd number of lanes, or the
+central line, if it is even. Where there is an extra or a missing lane, it follows the same lane or the same line, without
+jumping. Where its markings are missing, it goes on parallel to the others.
+
+The other carriageways (the other carriageway of a dual carriageway in the corridor) have their own axis, if they are 200 m
+long or more.
+
+Limit: if the trajectory goes from one carriageway to the other crossing the median, the axis can jump from one to the other.
 
 ## The inventory database
 
