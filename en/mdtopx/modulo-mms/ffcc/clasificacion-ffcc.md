@@ -176,3 +176,13 @@ The balise, the cable pit and the cabinet are classified whole: what lies in the
 A tuft of grass (it has few points per voxel), a stone, a round bush and the foot of a bollard or of a bin are not trackside objects.
 
 What already had the signal class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a signal now becomes unclassified, but only where a trackside signal could be (from 0.55 to 5.25 m from the axis of a track and up to about 7.5 m high). What was a track peg, a balise or a cable pit, in the whole strip where they are searched for.
+
+## Tunnels
+
+* **What a tunnel is**: a stretch of track closed above and at the sides (a vault or a slab, with its side walls) 20 m long or more. A shorter one is an overpass, except under a vault (its roof changes height across the track): from 6 m, it is a tunnel. A flat-roofed underpass is not, even with haunches in its corners.
+
+* **Its class**: the lining, 0.2 m or less from the contour of its section, is tunnel; what is attached to it on the inside, up to 1 m (cables, trays, brackets), tunnel elements. Outside the contour, 3 m or more from the portals, the lining that the section does not capture (the joints between rings, a recess, a niche) is also tunnel. What lies less than 10 cm above the foot of the side walls (the floor and its ditches) is the track bed, with its own classes.
+
+* **The portals**: the headwall (the wall of the portal above and around the vault, across the track, also hanging over it in an underpass) and the walls of the portal, along the track, are wall.
+
+The back of a niche more than 1 m from the contour stays unclassified, and a flat roof with very rounded corners is taken as a slab.

@@ -175,3 +175,13 @@ La baliza, la caja de registro y el armario se clasifican enteros: lo que hay en
 No son objetos de la vía una mata de hierba (tiene pocos puntos por vóxel), una piedra, una mata redonda ni el pie de una pilona o de una papelera.
 
 Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale como señal pasa a sin clasificar, pero solo donde podría haber una señal de la vía (de 0,55 a 5,25 m del eje de una vía y hasta unos 7,5 m de alto). Lo que era piquete, baliza o caja de registro, en toda la franja donde se buscan.
+
+## Los túneles
+
+* **Qué es un túnel**: un tramo de vía cerrado por encima y a los lados (una bóveda o una losa, con sus hastiales) de 20 m o más. Uno más corto es un paso superior, salvo bajo una bóveda (su techo cambia de altura a lo ancho de la vía): desde 6 m, es un túnel. Un paso de techo plano no lo es, aunque tenga cartelas en las esquinas.
+
+* **Su clase**: el revestimiento, a 0,2 m o menos del contorno de su sección, es túnel; lo que va pegado a él por dentro, hasta 1 m (cables, bandejas, soportes), elementos del túnel. Por fuera del contorno, a 3 m o más de las bocas, el revestimiento que la sección no recoge (las juntas entre anillos, un rebaje, un nicho) también es túnel. Lo que queda a menos de 10 cm sobre el pie de los hastiales (la solera y sus cunetas) es la plataforma de la vía, con sus propias clases.
+
+* **Las bocas**: el frente (la pared de la boca encima y alrededor de la bóveda, de través a la vía, también colgado sobre ella en un paso) y los muros de la boca, a lo largo de la vía, son muro.
+
+El fondo de un nicho a más de 1 m del contorno queda sin clasificar, y un techo plano con las esquinas muy redondeadas se toma por una losa.
