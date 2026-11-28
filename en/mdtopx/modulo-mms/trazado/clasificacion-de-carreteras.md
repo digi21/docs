@@ -133,6 +133,8 @@ By default, those of the MDTopX class catalogue.
 | Delineator post | HITO |
 | Arrow | FLECHA |
 | Give way triangle | CEDA |
+| Band of a hatched area | CEBREA |
+| Zone of a hatched area | ZCEBRA |
 | Other area road marking (outline) | LB_S |
 
 ## The street lights, the signs and the signs on posts

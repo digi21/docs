@@ -132,6 +132,8 @@ Por defecto, las del catálogo de clases de MDTopX.
 | Hito de arista | HITO |
 | Flecha | FLECHA |
 | Ceda el paso | CEDA |
+| Banda de un cebreado | CEBREA |
+| Zona de un cebreado | ZCEBRA |
 | Otra marca vial superficial (contorno) | LB_S |
 
 ## Las farolas, las señales y los carteles
