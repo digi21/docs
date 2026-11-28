@@ -226,7 +226,10 @@ Todavía no se reconocen:
 * las flechas de giro («a la derecha», «de frente o a la derecha»);
 * una flecha o un ceda el paso del que la clasificación deja como marca superficial menos de la mitad de la pintura: sale el
   contorno de lo que hay;
-* una flecha girada más de 4° respecto a la carretera.
+* una flecha girada más de 4° respecto a la carretera;
+* de una flecha de otro carril de la que solo hay pintura en la punta, la posición a lo largo no se sabe con precisión: se
+  pone a la altura de la de al lado y, si va por detrás de ella, puede salir hasta 0,8 m adelantada; y si está girada respecto
+  a ella hasta 1°, sale con su giro.
 
 ## Los cebreados
 
@@ -234,16 +237,22 @@ La clasificación deja como marca vial superficial solo trozos de las bandas de 
 se repiten con un paso fijo. Con esa periodicidad se ajustan las bandas y se dibujan enteras:
 
 * La zona del cebreado: la pintura sin reconocer de 2 m² o más y 12 m o más de largo, entre las dos líneas que la encierran.
+  Su pintura tiene que cruzarla (ocupar buena parte de su ancho o más de 1 m de través): una línea discontinua entre dos
+  líneas cercanas no es un cebreado.
 * Sus bandas: paralelas (todas con el mismo ángulo) o en chevrones (en V, con el vértice en el eje de la zona), con el
   ángulo, el paso a lo largo y la fase en que la pintura se repite más; su ancho, el de la pintura plegada por el paso. Se
-  ajustan por tramos de unos 24 m, y los seguidos que casan, juntos.
+  ajustan por tramos de unos 24 m, y los seguidos que casan, juntos; cada uno se alarga luego por sus extremos mientras la
+  pintura siga cayendo en sus bandas (hasta la punta de una cuña).
 
 Salen la zona (código ZCEBRA) y cada banda (código CEBREA), recortada por la zona.
 
 Límites:
 
 * donde solo se ve un brazo de cada chevrón (lo otro, tapado o sin puntos), salen bandas paralelas;
-* dos cebreados distintos seguidos (chevrones y luego bandas paralelas) pueden salir como uno solo.
+* dos cebreados distintos seguidos (chevrones y luego bandas paralelas) pueden salir como uno solo;
+* una línea discontinua pegada al final de un cebreado, con el mismo paso que sus bandas, puede quedar dentro de su zona
+  unos metros;
+* un cebreado con más de 8 m sin pintura a lo largo entre una banda y la siguiente no sale.
 
 ## El eje
 

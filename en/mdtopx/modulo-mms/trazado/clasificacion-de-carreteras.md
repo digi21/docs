@@ -227,7 +227,10 @@ Not yet recognized:
 * the turn arrows («to the right», «straight on or to the right»);
 * an arrow or a give way triangle of which the classification leaves less than half of the paint as area road marking: the
   outline of what there is comes out;
-* an arrow turned more than 4° with respect to the road.
+* an arrow turned more than 4° with respect to the road;
+* for an arrow in another lane with paint only on its head, the position along the road is not precisely known: it is
+  placed level with the one next to it and, if it is behind it, it can come out up to 0.8 m ahead; and if it is turned up
+  to 1° with respect to it, it comes out with its turn.
 
 ## The hatched areas
 
@@ -235,17 +238,22 @@ The classification leaves only pieces of the bands of a hatched area (their edge
 they repeat with a fixed spacing. With that periodicity the bands are fitted and drawn whole:
 
 * The zone of the hatched area: the unrecognized paint of 2 m² or more and 12 m or more long, between the two lines that
-  enclose it.
+  enclose it. Its paint must cross it (fill a good part of its width or more than 1 m across): a dashed line between two
+  nearby lines is not a hatched area.
 * Its bands: parallel (all with the same angle) or chevrons (V-shaped, with the vertex on the axis of the zone), with the
   angle, the spacing along the road and the phase in which the paint repeats the most; their width, that of the paint folded
-  by the spacing. They are fitted in stretches of about 24 m, and the consecutive ones that match, together.
+  by the spacing. They are fitted in stretches of about 24 m, and the consecutive ones that match, together; each one is
+  then extended at its ends while the paint keeps falling on its bands (up to the tip of a wedge).
 
 The zone (code ZCEBRA) and each band (code CEBREA), clipped by the zone, come out.
 
 Limits:
 
 * where only one arm of each chevron can be seen (the other, hidden or without points), parallel bands come out;
-* two different hatched areas one after the other (chevrons and then parallel bands) can come out as a single one.
+* two different hatched areas one after the other (chevrons and then parallel bands) can come out as a single one;
+* a dashed line right after the end of a hatched area, with the same spacing as its bands, can stay inside its zone for a
+  few metres;
+* a hatched area with more than 8 m without paint along the road between one band and the next does not come out.
 
 ## The axis
 
