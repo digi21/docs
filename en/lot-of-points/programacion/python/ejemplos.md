@@ -47,7 +47,7 @@ v.SetBackgroundColor(ColorRgba.FromHex("#202020"))
 
 ## Top view of all clouds
 
-Launches **Top** and **Zoom extension**, like their **Visualization** buttons.
+The example runs the **Top** and **Zoom extents** commands, the same commands as the buttons on the **Visualization** tab.
 
 ```python
 import lop

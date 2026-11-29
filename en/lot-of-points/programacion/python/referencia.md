@@ -27,7 +27,7 @@ Each `lop.viewer` and `lop.run_command` call runs on the Lot Of Points interface
 | Identifier | Command |
 |---|---|
 | `lop.view.top`, `lop.view.bottom`, `lop.view.front`, `lop.view.back`, `lop.view.left`, `lop.view.right` | **Top**, **Bottom**, **Front**, **Back**, **Left** and **Right** views. |
-| `lop.view.zoom-extents` | **Zoom extension**. |
+| `lop.view.zoom-extents` | **Zoom extents**. |
 | `lop.view.origin` | **Go to origin**. |
 | `lop.view.deselect` | **Deselect point**. |
 | `lop.view.points`, `lop.view.spheres` | **View points** and **View spheres**: toggle point and sphere visibility, respectively. |

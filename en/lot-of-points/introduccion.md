@@ -72,7 +72,7 @@ Layer information shows **Reference system** with the known system's name or **U
 
 ## Explore and display points
 
-The **Visualization** tab contains tools to navigate the cloud and change its display. **Move camera** moves the view using a cloud point; **Orbit** rotates around the point you specify, and **Rotate camera** changes the viewing direction. **Zoom extension** frames the visible set or, if a region is isolated, that region.
+The **Visualization** tab contains tools to navigate the cloud and change its display. **Move camera** moves the view using a cloud point; **Orbit** rotates around the point you specify, and **Rotate camera** changes the viewing direction. **Zoom extents** frames the visible set or, if a region is isolated, that region.
 
 You can also navigate with mouse buttons. By default, dragging with the left button orbits, the middle button rotates the camera, and the right button moves the view. The wheel moves the camera closer or farther away, and a left double-click moves it toward the indicated point or sphere. These actions can be changed on the **Mouse** page of **Settings**, accessible through the title bar gear.
 
