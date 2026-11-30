@@ -14,6 +14,7 @@ Algorithms are documented by area:
 |---|---|
 | [Triangulation and volumes](mdtopx-triangulacion.md) | `triangulate`, `tetrahedralize`, `surface_3d`, `cut_fill_tin`. |
 | [Digital elevation models](mdtopx-mde.md) | `Grid`, shading, slopes, aspects, hypsometric tints and slope vectors. |
+| [Terrain and hydrology](mdtopx-relieve-hidrologia.md) | Hydrological breaklines (grid and triangulation), basins, hydrology grids, flood zones, ponding and 2D simulation. |
 | [Point clouds](mdtopx-nubes.md) | `PointCloud`, grid filtering, plane fitting, file splitting and filtering. |
 | [Stockpile volumes](mdtopx-acopios.md) | Ground and roof classification, walls and volumes by zone. |
 

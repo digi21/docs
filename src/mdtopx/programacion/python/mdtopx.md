@@ -14,6 +14,7 @@ Los algoritmos se documentan por áreas:
 |---|---|
 | [Triangulación y volúmenes](mdtopx-triangulacion.md) | `triangulate`, `tetrahedralize`, `surface_3d`, `cut_fill_tin`. |
 | [Modelos digitales de elevaciones](mdtopx-mde.md) | `Grid`, sombreado, pendientes, orientaciones, tintas hipsométricas y vectores de pendiente. |
+| [Relieve e hidrología](mdtopx-relieve-hidrologia.md) | Líneas de ruptura hidrológicas (rejilla y triangulación), cuencas, rejillas hidrológicas, zonas inundables, encharcamiento y simulación 2D. |
 | [Nubes de puntos](mdtopx-nubes.md) | `PointCloud`, filtrado por rejilla, ajuste de planos, troceado y filtrado de archivos. |
 | [Cubicación de acopios](mdtopx-acopios.md) | Clasificación de suelo y techo, paredes y cubicación por zonas. |
 
