@@ -1,6 +1,6 @@
 # Basins
 <!-- id: hidrologia-cuencas -->
-<!-- origen: c2e7b7f62743660eb92adec53a2b96a018f57f48 -->
+<!-- origen: 6c033f6d2f09984bbe61f0a29b5c2e95f65d215d -->
 
 [VirtuaLand Hydrology](/mdtopx/fichas-de-herramientas/ficha-de-herramientas-virtualand/virtualand-hidrologia.md)
 
@@ -20,7 +20,7 @@ The outlets are chosen in the dialog, in one of these two ways:
 * **Outlets**
   * **Automatic: the N largest basins that leave the DEM**: the number of basins (5 by default).
   * **From a file of points**: the file with the outlets; the **...** button opens the explorer to look for it.
-  * **Snap radius to the stream (0: auto)**: in metres, only for the outlets of a file. Each outlet is moved to the node with the largest accumulation within that distance, so that it falls on the stream even if it was picked beside it. With 0, the radius is two grid steps. The automatic ones are already on their stream.
+  * **Snap radius to the stream (0: auto)**: in metres, only for the outlets of a file. Each outlet is moved to the node with the largest accumulation within that distance, so that it falls on the stream even if it was picked beside it. With 0, the radius is two grid steps. The automatic ones are already on their stream. If an outlet still seems to be off the stream (within 25 m, or 10 grid steps if that is more, a node drains ten times more than the basin), the information window warns about it with the distance and what that stream drains.
 * **Stream network**
   * **Minimum stream area (0: auto)**: in square metres, the area a node has to drain to be a stream.
   * **One sub-basin per stream segment**: each basin is split into the sub-basins that drain to each segment of its stream network.
@@ -61,7 +61,7 @@ Each entity is linked to its row of the attribute table **CUENCAS**:
 | C_ESCORR | Runoff coefficient |
 | CAUDAL | Peak discharge, in m³/s |
 | ORDEN | For the sub-basins: the Strahler order of the segment that drains it |
-| AVISO | Whether the basin is outside the scope of the rational method (see below) |
+| AVISO | Whether the basin is outside the scope of the rational method, or the outlet seems to be off the stream (see below) |
 
 ## How to read the result
 
@@ -95,6 +95,8 @@ The AVISO field marks the basins where the standard does not allow this method; 
 
 * **tc<0,25h**: with a time of concentration below 0.25 hours the Témez formula does not apply; the standard requires the method of the secondary basins.
 * **A>=50km2**: the rational method is for basins of less than 50 km².
+
+Also, **fuera de cauce?** marks the given outlets that seem to lie on a hillside and not on the stream: within 25 m of the point (or 10 grid steps, if that is more) a node drains ten times more than the basin. The basin comes out the same, but it is probably not the one you wanted: increase the snap radius or move the outlet onto the stream. The information window and the report warn about it too. The automatic outlets are not checked.
 
 ## Report
 

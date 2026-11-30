@@ -19,7 +19,7 @@ Los desagües se eligen en el cuadro de diálogo, de una de estas dos formas:
 * **Desagües**
   * **Automáticos: las N cuencas mayores que salen del DEM**: el número de cuencas (5 por omisión).
   * **De un fichero de puntos**: el fichero con los desagües; el botón **...** abre el explorador para buscarlo.
-  * **Radio de ajuste al cauce (0: auto)**: en metros, solo para los desagües de un fichero. Cada desagüe se lleva al nodo de más acumulación que haya a esa distancia, para que caiga en el cauce aunque esté picado al lado. Con 0, el radio es de dos pasos de rejilla. Los automáticos ya están en su cauce.
+  * **Radio de ajuste al cauce (0: auto)**: en metros, solo para los desagües de un fichero. Cada desagüe se lleva al nodo de más acumulación que haya a esa distancia, para que caiga en el cauce aunque esté picado al lado. Con 0, el radio es de dos pasos de rejilla. Los automáticos ya están en su cauce. Si aun así un desagüe parece estar fuera del cauce (a menos de 25 m, o de 10 pasos de rejilla si son más, hay un nodo que drena diez veces más que la cuenca), la ventana de información lo avisa con la distancia y lo que drena ese cauce.
 * **Red de cauces**
   * **Área mínima de cauce (0: auto)**: en metros cuadrados, el área que tiene que drenar un nodo para ser cauce.
   * **Una subcuenca por tramo de la red**: cada cuenca se divide en las subcuencas que drenan a cada tramo de su red de cauces.
@@ -60,7 +60,7 @@ Cada entidad está enlazada con su fila de la tabla de atributos **CUENCAS**:
 | C_ESCORR | Coeficiente de escorrentía |
 | CAUDAL | Caudal, en m³/s |
 | ORDEN | De las subcuencas: el orden de Strahler del tramo que la drena |
-| AVISO | Si la cuenca está fuera del ámbito del método racional (ver abajo) |
+| AVISO | Si la cuenca está fuera del ámbito del método racional, o si el desagüe parece estar fuera del cauce (ver abajo) |
 
 ## Cómo leer el resultado
 
@@ -94,6 +94,8 @@ El campo AVISO marca las cuencas en las que la Instrucción no admite este méto
 
 * **tc<0,25h**: con un tiempo de concentración menor de 0,25 horas no se aplica la fórmula de Témez; la Instrucción pide el método de las cuencas secundarias.
 * **A>=50km2**: el método racional es para cuencas de menos de 50 km².
+
+Además, **fuera de cauce?** marca los desagües dados que parecen estar en una ladera y no en el cauce: a menos de 25 m del punto (o de 10 pasos de rejilla, si son más) hay un nodo que drena diez veces más que la cuenca. La cuenca sale igual, pero seguramente no es la que se buscaba: aumente el radio de ajuste o lleve el desagüe al cauce. La ventana de información y el informe lo avisan también. En los desagües automáticos no se mira.
 
 ## Informe
 
