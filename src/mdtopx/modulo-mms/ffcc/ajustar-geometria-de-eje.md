@@ -11,7 +11,7 @@ El mismo ajuste, con los mismos parámetros, lo hace la Clasificación FFCC cuan
 
 ## Cómo se usa
 
-Abra el dibujo con las líneas de eje. En la cinta **MMS**, grupo **FFCC**, pulse **Ajustar geometría de eje**. Rellene el cuadro de diálogo y pulse **Aceptar**.
+Abra el dibujo con las líneas de eje. En la cinta **Viales**, grupo **Generar**, pulse **Ajustar geometría de eje**. Rellene el cuadro de diálogo y pulse **Aceptar**.
 
 Se ajustan las líneas con el código indicado que tengan 20 vértices o más y midan 100 m o más. El ajuste toma los vértices de la línea como medidas. Por eso la línea tiene que ser un eje medido, con vértices densos (por ejemplo, uno por metro), y no una polilínea dibujada con pocos vértices.
 
@@ -30,11 +30,11 @@ Para guardar el trazado, guarde el documento de viales como un archivo .VIA.
 
 ## El cuadro de diálogo
 
-Al cambiar el **Tipo de vía**, los límites toman los valores por defecto de ese tipo. Los números se pueden escribir con coma o con punto decimal.
+Al cambiar el **Tipo de vía**, los límites toman los valores por defecto de ese tipo. El botón **Valores por defecto** devuelve todos los campos a los valores por defecto del tipo de vía elegido, también el código de las líneas de eje y las casillas. Los números se pueden escribir con coma o con punto decimal.
 
 | Campo | Carretera | Ferrocarril | Metro | Significado |
 |---|---|---|---|---|
-| Código de las líneas de eje | EJEVIA | EJEVIA | EJEVIA | Las líneas que se ajustan. Vacío: todas las líneas del dibujo. |
+| Código de las líneas de eje | EJECAR | EJEVIA | EJEVIA | Las líneas que se ajustan. Vacío: todas las líneas del dibujo. Por defecto, el código del eje que escribe el vectorial de ese tipo de vía: EJECAR el de la [Clasificación de carreteras](../trazado/clasificacion-de-carreteras.md#el-eje) y EJEVIA el de la Vectorial FFCC. Al cambiar el **Tipo de vía** el código no cambia; cambia con **Valores por defecto**. |
 | Radio mínimo (m) | 50 | 175 | 100 | Ninguna curva sale con un radio menor. Una curva que se queda en este límite sale resaltada en el informe. |
 | Radio máximo; por encima, recta (m) | 20.000 | 20.000 | 20.000 | Ninguna curva sale con un radio mayor: lo que es casi recto se ajusta como una recta. Una curva que se queda en este límite sale resaltada en el informe. Tiene que ser, como poco, el doble del radio mínimo. |
 | Giro mínimo (gon) | 0,25 | 0,25 | 0,25 | Si el ángulo entre dos alineaciones es menor, no hay curva entre ellas. |
