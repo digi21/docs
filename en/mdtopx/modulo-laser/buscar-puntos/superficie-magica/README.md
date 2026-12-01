@@ -127,12 +127,13 @@ With the **LiDAR point cloud** check box cleared, the cloud comes from photogram
 
 ### Very dense clouds (terrestrial scanner)
 
-A cloud is very dense when more than half of its points are in areas with more than 500 points/m², like the clouds of a terrestrial or a mobile scanner. Aerial clouds, LiDAR or photogrammetric, do not reach that density. With a very dense cloud:
+A cloud is very dense when more than half of its points are in areas with more than 500 points/m², like the clouds of a terrestrial scanner, a mobile scanner or a LiDAR on a low-flying drone. Aerial clouds taken from an aircraft, LiDAR or photogrammetric, do not reach that density. With a very dense cloud:
 
 * The tool classifies a sample of the cloud, with one point per 10 cm cube, and each point of the cloud takes the class and the object of the point of its cube. This way, a cloud of 80 million points is classified in a few minutes.
 * It does not search for bridges or roads: the terrain steps of a forest on a slope looked like bridge decks.
 * A point is not ground if it has, below it in its 10 cm column, at least 3 points more than 0.3 m below: the trunk of a tree is not ground. Those points become low, medium or high vegetation according to their height above the points below. In the first 50 cm of the trunk some ground may remain.
 * A wall has to form, with the points around it within 1 m, an almost vertical plane at least 0.8 m wide and thin compared to that width. Trunks, posts and narrow pillars do not form it and become medium vegetation. Walls more than about 35 cm thick scanned from both sides and trunks more than 1.2 m in diameter scanned from one side only may be misclassified.
+* Walls, terrace walls and façades left as vegetation or unclassified because there is no building next to them (for example, flat-roofed houses in a drone cloud, whose roof is classified as ground) become **Walls** if they form that same vertical plane along a stretch at least 2 m long and 25 cm high. Cars (a free-standing wall lower than 2 m and shorter than 5 m), trimmed hedges (free-standing, lower than 2.5 m and with a top more than 0.6 m wide), green walls if the cloud has colour, and wires do not. A tall parked van may come out as a wall and, in the dense canopies of a terrestrial scanner, some patches of leaves.
 
 Where the scanner does not see the terrain, for example under dense canopies, there is no ground to classify: the cloud only has canopy points.
 

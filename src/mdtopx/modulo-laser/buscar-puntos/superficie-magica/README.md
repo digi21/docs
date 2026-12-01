@@ -126,12 +126,13 @@ Con la casilla **Nube LiDAR** desmarcada, la nube es de una multicorrelación fo
 
 ### Nubes muy densas (escáner terrestre)
 
-Una nube es muy densa cuando más de la mitad de sus puntos están en zonas con más de 500 puntos/m², como las nubes de un escáner terrestre o de un escáner móvil. Las nubes aéreas, LiDAR o fotogramétricas, no llegan a esa densidad. Con una nube muy densa:
+Una nube es muy densa cuando más de la mitad de sus puntos están en zonas con más de 500 puntos/m², como las nubes de un escáner terrestre, de un escáner móvil o de un LiDAR en un dron que vuela bajo. Las nubes aéreas tomadas desde un avión, LiDAR o fotogramétricas, no llegan a esa densidad. Con una nube muy densa:
 
 * La herramienta clasifica una muestra de la nube, con un punto por cubo de 10 cm, y cada punto de la nube toma la clase y el objeto del punto de su cubo. Así, una nube de 80 millones de puntos se clasifica en unos minutos.
 * No busca puentes ni calzada: los escalones del terreno de un bosque en ladera parecían tableros de puente.
 * Un punto no es suelo si tiene debajo, en su columna de 10 cm, al menos 3 puntos a más de 0,3 m por debajo: el tronco de un árbol no es suelo. Esos puntos pasan a vegetación baja, media o alta según su altura sobre los puntos de debajo. En los primeros 50 cm del tronco puede quedar algo de suelo.
 * Una pared tiene que formar, con los puntos que la rodean a 1 m o menos, un plano casi vertical de al menos 0,8 m de ancho y delgado frente a ese ancho. Los troncos, los postes y los pilares estrechos no lo forman y pasan a vegetación media. Los muros de más de unos 35 cm de grueso escaneados por las dos caras y los troncos de más de 1,2 m de diámetro escaneados solo por un lado pueden clasificarse mal.
+* Los muros, los bancales y las fachadas que han quedado como vegetación o sin clasificar porque no tienen un edificio al lado (por ejemplo, las casas de cubierta plana en una nube de dron, cuya cubierta sale como suelo) pasan a **Paredes** si forman ese mismo plano vertical en un tramo de al menos 2 m de largo y 25 cm de alto. No pasan los coches (una pared exenta de menos de 2 m de alto y 5 m de largo), los setos recortados (exentos, de menos de 2,5 m de alto y con la parte de arriba de más de 0,6 m de ancho), las paredes verdes si la nube tiene color, ni los cables. Una furgoneta alta aparcada puede salir como pared y, en las copas densas de un escáner terrestre, alguna mancha de hojas.
 
 Donde el escáner no ve el terreno, por ejemplo bajo las copas densas, no hay suelo que clasificar: en la nube solo hay puntos de la copa.
 
