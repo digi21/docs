@@ -45,7 +45,7 @@ hace nada en estos casos:
 | `lop.edit.restore` | **Restaurar**, únicamente sobre una región seleccionada. |
 | `lop.edit.unisolate` | **Quitar aislamiento**, en **Vista aislada**. |
 | `lop.edit.undo`, `lop.edit.redo` | **Deshacer** y **Rehacer** de la barra de título. |
-| `lop.edit.export` | **Exportar editada**. |
+| `lop.edit.export` | **Exportar nube**. |
 | `lop.algorithm.` + identificador del algoritmo | El botón de un [algoritmo por teselas](../../algoritmos/README.md): `lop.algorithm.lop.example.height_classifier` es **Clasificar por altura**. |
 
 ## lop.viewer
@@ -276,6 +276,7 @@ Las llamadas que esperan puntos o teselas bloquean el hilo del comando y permite
 | `clouds()` | Lista de `Cloud` en orden de **Capas**, o `None` al cancelar. |
 | `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` al terminar, `None` al cancelar; lanza `ProcessTilesFailed` si falla. |
 | `load_geopackage(geopackage_file_path)` | `True` si carga el archivo como capas; `False` al cancelar o fallar. **Salida** recoge el motivo del fallo. |
+| `export_cloud(cloud_id, file_path, format="las", coordinates="world", only_isolated_points=False, target_crs_wkt=None)` | `ExportSummary` al terminar, `None` al cancelar o fallar; lanza `ValueError` o `TypeError` si un argumento no es válido. **Salida** recoge el motivo del fallo. |
 | `parameter_value(id)` | Valor del parámetro que el programa tomó al iniciar el comando; lanza `KeyError` si el identificador no existe. |
 
 `ask_point` espera un clic sobre una nube visible y ofrece al filtro `accept_point(point, cloud)`
@@ -296,6 +297,21 @@ Para convertir una máscara booleana en índices, usa `numpy.flatnonzero(mask)`.
 La función rechaza índices negativos o mayores o iguales que el número de puntos.
 La selección permanece al terminar el comando para aplicar **Borrar**, **Clasificar** o **Aislar**.
 Una lista vacía de índices limpia la selección.
+
+`export_cloud` escribe la nube `cloud_id` con sus ediciones confirmadas y sus puntos añadidos en `file_path`.
+`format` es `"las"`, `"laz"` o `"e57"`. `coordinates` es `"world"` (coordenadas del mundo, con la transformación de la nube)
+o `"original"` (coordenadas del archivo de la nube). Con `only_isolated_points=True`, la función escribe solo los puntos
+aislados del documento y falla si el documento no tiene aislamiento; con `False`, el aislamiento no limita la exportación.
+`target_crs_wkt` contiene la definición del sistema de referencia de destino en WKT (*Well-Known Text*): con `None` o `""`, la función no reproyecta las coordenadas;
+con un WKT, reproyecta cada coordenada escrita con la operación de transformación más precisa cuyas rejillas estén
+instaladas, sin mostrar cuadros, y el archivo declara ese sistema.
+La función devuelve un `ExportSummary` con `written_point_count` (puntos del archivo, incluidos los añadidos),
+`written_added_point_count`, `deleted_point_count` (puntos que las ediciones borran y que el archivo no contiene) y
+`from_level_of_detail` (`True` si lop leyó el nivel de detalle y no el archivo original). Devuelve `None` si se cancela la
+tarea o falla la exportación; el motivo del fallo va al panel **Salida**. Lanza `ValueError` si `format` o `coordinates`
+tienen otro valor, y `TypeError` si `target_crs_wkt` no es `str` ni `None`.
+Sin la licencia `lop.exportacion`, la función solo exporta una nube si el comando pertenece a una extensión de la tienda
+con el permiso de exportación de nubes y la tarea ha confirmado cambios en esa nube.
 
 ### Point, Points y Cloud
 
