@@ -1,6 +1,6 @@
 # Forest inventory
 <!-- id: inventario-forestal -->
-<!-- origen: b77635e649bc71bbe9a8d9d9b4970fd78181ff38 -->
+<!-- origen: 2893246e8c3d3d47b217526169da62a1053b3c74 -->
 
 [Forestry](./)
 
@@ -16,7 +16,7 @@ Next to it, the **Forest report** button produces the report, the vector drawing
 
 * The cloud must have its ground classified (class 2 by default; change it in **LiDAR classes...**), for example with the [Magic surface](../../modulo-laser/buscar-puntos/superficie-magica/README.md). Without ground points, no tree is found.
 * Works with an open point cloud file or with a project. The whole cloud is processed; the selection is ignored.
-* In a project, the files are chosen after the dialog and are processed together, as a single cloud: the trees on the border between two files come out whole and only once. Each file is saved with the class of its points and with its objects (in the .OBJ next to it), which requires the Laser module license. The vector drawing, the DTM with objects and the report cover all the files. The points of all of them must fit in memory at the same time.
+* In a project, the files are chosen after the dialog and are processed together, as a single cloud: the trees on the border between two files come out whole and only once. Each file is saved with the class of its points and with its objects (in the .OBJ next to it), which requires the Laser module license. The vector drawing, the DTM with objects and the report cover all the files. If the points of all of them do not fit in memory (at about 65 bytes per point, more than 60 % of the free memory), the inventory goes by parts: the points are copied to a temporary `inventario_forestal_cache` folder next to the project (about 60 bytes per point on disk), deleted at the end, and computed by tiles from there. The result is the same as with all of them in memory; it takes longer, especially on a slow disk. The forest report from the already classified cloud does need all the points in memory.
 * Everything that is not ground and lies more than 0.3 m above it is treated as vegetation, whatever its class. If the cloud has buildings, fences, vehicles or noise next to the trees, crop the cloud or delete those points first.
 * To tell the drone from the terrestrial sensor in a fusion, the points must have GPS time. See [Sensors](#sensors-terrestrial-drone-or-fusion).
 

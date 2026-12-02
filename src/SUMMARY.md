@@ -2256,6 +2256,8 @@
     * [Barra de estado](mdtopx/introduccion/barra-de-estado.md)
   * [Novedades de la versión](mdtopx/novedades-version/README.md)
     * [2026](mdtopx/novedades-version/2026/README.md)
+      * [10.11.01.05](mdtopx/novedades-version/2026/10-11-01-05.md)
+      * [10.10.30.04](mdtopx/novedades-version/2026/10-10-30-04.md)
       * [10.01.09.01](mdtopx/novedades-version/2026/10-01-09-01.md)
     * [2025](mdtopx/novedades-version/2025/README.md)
       * [9.30.02.17](mdtopx/novedades-version/2025/9-30-02-17.md)

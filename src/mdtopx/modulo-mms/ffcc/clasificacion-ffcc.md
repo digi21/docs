@@ -20,7 +20,7 @@ Hace falta la trayectoria del vehículo, o el eje de la línea, en cualquier for
 * **La clase de cada punto**, con las clases de la tabla de abajo.
 * **Puntos sintéticos** (opcional) en los huecos de los carriles (sobre el carril ajustado, como el del vectorial) y del suelo. Llevan la clase de lo que rellenan y la marca de punto sintético, de modo que en otra pasada se reconocen y se sustituyen.
 * **Objetos de «Editar objetos»**: uno por cada carril, traviesa, andén, muro, túnel, contracarril, poste de la catenaria (con su ménsula), hilo de la catenaria, mata de vegetación, techado, señal, piquete, baliza, caja de registro y armario. En un proyecto se guardan en el .OBJ de al lado de cada fichero.
-* **El vectorial** (opcional), en un documento nuevo: los ejes de los carriles y de las vías (ajustados: los dos carriles de cada vía, paralelos y sin quiebros, también por los huecos donde no se ven; un desvío o el extremo de un carril sin ver, como se siguieron), las traviesas y los contornos de los carriles y de las traviesas, los bordes de los andenes, la coronación de los muros, los perfiles de los túneles, los contracarriles, los hilos de la catenaria, las péndolas, los postes (el prisma de su planta), las ménsulas, las conexiones transversales y el prisma de cada señal, piquete, baliza, caja de registro y armario (su planta abajo y arriba, y sus cuatro aristas).
+* **El vectorial** (opcional), en un documento nuevo: los ejes de los carriles y de las vías (ajustados: los dos carriles de cada vía, paralelos y sin quiebros, también por los huecos donde no se ven; un desvío o el extremo de un carril sin ver, como se siguieron), las traviesas y los contornos de los carriles y de las traviesas, la cara de los andenes hacia la vía (un plano vertical: su borde, a la cota de su superficie, y su pie), la coronación de los muros, los perfiles de los túneles, los contracarriles, los hilos de la catenaria, las péndolas, los postes (el prisma de su planta), las ménsulas, las conexiones transversales y el prisma de cada señal, piquete, baliza, caja de registro y armario (su planta abajo y arriba, y sus cuatro aristas).
 * **El trazado** (opcional), en un documento de viales nuevo: la geometría de las vías, con su sección tipo y sus perfiles, como en [Ajustar geometría de eje](ajustar-geometria-de-eje.md).
 * **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o .htm, una página web): una fila por poste de la catenaria, pórtico, túnel, muro, señal, piquete, baliza, caja de registro, armario, andén, desvío y mata de vegetación cercana a la vía. Y en el fichero de al lado, con «_PK» antes de la extensión, una tabla por PK de cada vía con su ancho, su peralte, su entreeje, sus gálibos y la distancia a la vegetación. Ver [abajo](#la-base-de-datos-del-inventario).
 
@@ -84,7 +84,7 @@ Por defecto, las del catálogo de clases de MDTopX. Cada elemento tiene que tene
 | Eje de traviesa | TRAVIE |
 | Contorno de carril | CONCAR |
 | Contorno de traviesa | CONTRA |
-| Borde de andén | BANDEN |
+| Cara de andén (su borde y su pie) | BANDEN |
 | Coronación de muro | MURO |
 | Perfiles de túnel | TUNEL |
 | Eje de contracarril | CCARRI |
@@ -101,6 +101,16 @@ Por defecto, las del catálogo de clases de MDTopX. Cada elemento tiene que tene
 | Baliza | BALIZA |
 | Caja de registro de vía | CREGIS |
 | Armario de vía | ARMARI |
+
+## Los andenes
+
+Un andén es una superficie plana a lo largo de la vía, de 0,4 a 1,4 m sobre el carril y de 1,2 m de ancho o más y de 20 m de largo o más, con su borde a 5 m o menos del eje de la vía. Su borde se busca desde la vía: una ranura junto a él, por la que se ve más abajo, no lo corta, ni lo que se ve debajo de un andén volado sobre su refugio; lo que no es una superficie (una mata delante del andén) no es andén. La cara del andén, de su borde al pie, es andén. Sus extremos llegan hasta donde llega su losa; en el borde de un fichero, el andén sigue en el de al lado.
+
+## Los hilos de la catenaria
+
+Los trozos de un mismo hilo de una vía (el contacto o el sustentador) se unen en uno aunque entre ellos haya un tramo sin ver, si casan respecto a la vía (su descentramiento y su altura sobre el plano de rodadura): el hueco sigue la vía y pasa por los puntos del hilo que se ven en él. Un trozo a otra altura que los demás se salta; uno que va por dentro del contacto unido, a otra altura, es otro cable.
+
+Una vía sin hilo de contacto visto, junto a otra que lo tiene (en un túnel, la vía por la que va el vehículo, cuyo contacto queda sobre el escáner y apenas se ve), tiene el suyo: a la altura que dan sus pocos puntos, cerca de la del contacto de la otra, y solo donde esos puntos lo confirman. Y un hilo a la altura del sustentador de su vía, sin el contacto debajo, es el sustentador.
 
 ## La base de datos del inventario
 
@@ -180,7 +190,11 @@ Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación ur
 
 * **Qué es un túnel**: un tramo de vía cerrado por encima y a los lados (una bóveda o una losa, con sus hastiales) de 20 m o más. Uno más corto es un paso superior, salvo bajo una bóveda (su techo cambia de altura a lo ancho de la vía): desde 6 m, es un túnel. Un paso de techo plano no lo es, aunque tenga cartelas en las esquinas.
 
-* **Su clase**: el revestimiento, a 0,2 m o menos del contorno de su sección, es túnel; lo que va pegado a él por dentro, hasta 1 m (cables, bandejas, soportes), elementos del túnel. Por fuera del contorno, a 3 m o más de las bocas, el revestimiento que la sección no recoge (las juntas entre anillos, un rebaje, un nicho) también es túnel. Lo que queda a menos de 10 cm sobre el pie de los hastiales (la solera y sus cunetas) es la plataforma de la vía, con sus propias clases.
+* **Las vías**: bajo la bóveda se detectan todas, también la que en la sombra de sus carriles solo deja ver la bóveda.
+
+* **Su clase**: el revestimiento, a 0,2 m o menos del contorno de su sección, es túnel; lo que va pegado a él por dentro, hasta 1 m (cables, bandejas, soportes), elementos del túnel. Por fuera del contorno, a 3 m o más de las bocas, el revestimiento que la sección no recoge (las juntas entre anillos, un rebaje, un nicho) también es túnel. Lo que queda a menos de 10 cm sobre el pie de los hastiales (la solera y sus cunetas) es la plataforma de la vía, con sus propias clases; pero una cuneta o un canal (una cara que acaba 0,3 m o más por debajo de la vía) es muro, también bajo la bóveda y de boca a boca aunque dentro no se vea.
+
+* **Lo que cuelga del techo**: los soportes de la catenaria son ménsula: lo que cuelga 0,4 m o más por debajo del revestimiento, lo toca, va de través (no mide más a lo largo que de través), sobre la vía, de 1,5 m o menos a lo largo y a 2 m o más de las bocas. No lo es lo que corre a lo largo (los hilos, los cables, el carril conductor) ni lo que va a lo largo de la vía (una luminaria).
 
 * **Las bocas**: el frente (la pared de la boca encima y alrededor de la bóveda, de través a la vía, también colgado sobre ella en un paso) y los muros de la boca, a lo largo de la vía, son muro.
 

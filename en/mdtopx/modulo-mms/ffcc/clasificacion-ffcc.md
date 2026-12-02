@@ -21,7 +21,7 @@ The trajectory of the vehicle, or the axis of the line, is needed, in any format
 * **The class of each point**, with the classes in the table below.
 * **Synthetic points** (optional) in the gaps of the rails (on the adjusted rail, as in the vector data) and of the ground. They take the class of what they fill and the synthetic point flag, so another run recognizes and replaces them.
 * **"Edit objects" objects**: one for each rail, sleeper, platform, wall, tunnel, guard rail, catenary mast (with its cantilever), catenary wire, patch of vegetation, canopy, signal, track peg, balise, cable pit and cabinet. In a project they are saved in the .OBJ file next to each file.
-* **The vector data** (optional), in a new document: the axes of the rails and of the tracks (adjusted: the two rails of each track, parallel and without kinks, also across the gaps where they are not seen; a turnout or the end of a rail not seen, as tracked), the sleepers and the outlines of the rails and of the sleepers, the platform edges, the tops of the walls, the tunnel profiles, the guard rails, the catenary wires, the droppers, the masts (the prism of their footprint), the cantilevers, the cross connections and the prism of each signal, track peg, balise, cable pit and cabinet (its outline at the bottom and at the top, and its four edges).
+* **The vector data** (optional), in a new document: the axes of the rails and of the tracks (adjusted: the two rails of each track, parallel and without kinks, also across the gaps where they are not seen; a turnout or the end of a rail not seen, as tracked), the sleepers and the outlines of the rails and of the sleepers, the faces of the platforms towards the track (a vertical plane: their edge, at the height of their surface, and their foot), the tops of the walls, the tunnel profiles, the guard rails, the catenary wires, the droppers, the masts (the prism of their footprint), the cantilevers, the cross connections and the prism of each signal, track peg, balise, cable pit and cabinet (its outline at the bottom and at the top, and its four edges).
 * **The alignment** (optional), in a new road document: the geometry of the tracks, with their template and their profiles, as in **Fit axis geometry**.
 * **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm, a web page): one row per catenary mast, portal, tunnel, wall, signal, track peg, balise, cable pit, cabinet, platform, turnout and patch of vegetation near the track. And in the file next to it, with "_PK" before the extension, a chainage table of each track with its gauge, its cant, its track spacing, its clearances and the distance to the vegetation. See [below](#the-inventory-database).
 
@@ -85,7 +85,7 @@ By default, those of the MDTopX class catalogue. Each element must have a class 
 | Sleeper axis | TRAVIE |
 | Rail outline | CONCAR |
 | Sleeper outline | CONTRA |
-| Platform edge | BANDEN |
+| Platform face (its edge and its foot) | BANDEN |
 | Wall top | MURO |
 | Tunnel profiles | TUNEL |
 | Guard rail axis | CCARRI |
@@ -102,6 +102,16 @@ By default, those of the MDTopX class catalogue. Each element must have a class 
 | Balise | BALIZA |
 | Track cable pit | CREGIS |
 | Trackside cabinet | ARMARI |
+
+## The platforms
+
+A platform is a flat surface along the track, 0.4 to 1.4 m above the rail and 1.2 m wide or more and 20 m long or more, with its edge 5 m or less from the track axis. Its edge is searched from the track: a slot next to it, through which lower ground is seen, does not cut it, nor does what is seen under a platform overhanging its refuge; what is not a surface (a bush in front of the platform) is not platform. The face of the platform, from its edge to its foot, is platform. Its ends reach as far as its slab; at the border of a file, the platform continues in the next one.
+
+## The catenary wires
+
+The pieces of the same wire of a track (the contact wire or the messenger wire) are joined into one even if there is an unseen stretch between them, if they match relative to the track (their stagger and their height above the running plane): the gap follows the track and passes through the points of the wire seen in it. A piece at a different height from the others is skipped; one running inside the joined contact wire, at another height, is another cable.
+
+A track with no contact wire seen, next to another that has one (in a tunnel, the track the vehicle runs on, whose contact wire lies above the scanner and is hardly seen), gets its own: at the height given by its few points, close to that of the other contact wire, and only where those points confirm it. And a wire at the height of the messenger wire of its track, with no contact wire under it, is the messenger wire.
 
 ## The inventory database
 
@@ -181,7 +191,11 @@ What already had the signal class (for example, from the [urban classification](
 
 * **What a tunnel is**: a stretch of track closed above and at the sides (a vault or a slab, with its side walls) 20 m long or more. A shorter one is an overpass, except under a vault (its roof changes height across the track): from 6 m, it is a tunnel. A flat-roofed underpass is not, even with haunches in its corners.
 
-* **Its class**: the lining, 0.2 m or less from the contour of its section, is tunnel; what is attached to it on the inside, up to 1 m (cables, trays, brackets), tunnel elements. Outside the contour, 3 m or more from the portals, the lining that the section does not capture (the joints between rings, a recess, a niche) is also tunnel. What lies less than 10 cm above the foot of the side walls (the floor and its ditches) is the track bed, with its own classes.
+* **The tracks**: under the vault all of them are detected, also the one that, in the shadow of its rails, only lets the vault be seen.
+
+* **Its class**: the lining, 0.2 m or less from the contour of its section, is tunnel; what is attached to it on the inside, up to 1 m (cables, trays, brackets), tunnel elements. Outside the contour, 3 m or more from the portals, the lining that the section does not capture (the joints between rings, a recess, a niche) is also tunnel. What lies less than 10 cm above the foot of the side walls (the floor and its ditches) is the track bed, with its own classes; but a ditch or a channel (a face that ends 0.3 m or more below the track) is wall, also under the vault and from portal to portal even where it is not seen inside.
+
+* **What hangs from the roof**: the catenary supports are cantilever: what hangs 0.4 m or more below the lining, touches it, runs across (it is no longer along than across), above the track, 1.5 m long or less and 2 m or more from the portals. Not what runs along (the wires, the cables, the conductor rail) nor what lies along the track (a light fitting).
 
 * **The portals**: the headwall (the wall of the portal above and around the vault, across the track, also hanging over it in an underpass) and the walls of the portal, along the track, are wall.
 

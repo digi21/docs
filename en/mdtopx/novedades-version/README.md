@@ -6,6 +6,8 @@ New features and fixes in each published version of MDTopX.
 
 ## 2026
 
+* [10.11.01.05](2026/10-11-01-05.md) — 12/1/2026 · 2 new features, 1 fix
+* [10.10.30.04](2026/10-10-30-04.md) — 11/30/2026 · 90 new features, 14 fixes
 * [10.01.09.01](2026/10-01-09-01.md) — 2/9/2026 · 5 new features, 1 fix
 
 ## 2025
