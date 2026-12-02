@@ -63,7 +63,9 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
     sale como parte del paso.
 * **El trazado del eje** (opcional, con el vectorial), en un documento de viales nuevo, sin guardar, llamado *Trazado de …*:
   la planta (rectas, clotoides y curvas circulares) y el alzado (rasantes y acuerdos) del eje del vectorial, ajustados como con
-  [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con su informe si se pide. Ver [abajo](#el-eje).
+  [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con su informe si se pide; y, medidas con los límites de la
+  calzada y las marcas de carril del vectorial, sus secciones tipo (carriles y arcenes) y su tabla de peraltes. Ver
+  [abajo](#el-eje).
 * **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o
   .htm, una página web): una fila por barrera, muro, farola, señal, cartel, bolardo, hito de arista y paso superior o túnel. Ver [abajo](#la-base-de-datos-del-inventario).
 
@@ -275,6 +277,32 @@ y con rasantes y acuerdos en alzado, y sale como un vial del trazado. El eje del
 ondulaciones (unos 10 cm), de modo que el trazado se separa de él unos decímetros; donde la carretera no sigue una geometría
 de proyecto (una incorporación, un cambio de carril, el final de un ramal), algo más. El informe del trazado dice, curva a
 curva, cuánto.
+
+### La sección tipo y el peralte
+
+Se miden con las líneas del vectorial cada 2 m de la planta ajustada. En la normal de la planta, desde el eje del vectorial,
+se toman el límite de la calzada más cercano a cada lado y las marcas de carril que hay entre ellos (dos marcas a menos de
+0,5 m son una: una línea doble). Entre dos marcas hay un carril. Lo de fuera de la última marca es arcén si mide menos de 2,5 m
+y carril si mide más (un carril sin línea de borde); si la marca está a menos de 30 cm del límite, no hay arcén.
+
+* **Secciones tipo**: una por tramo con los mismos carriles y arcenes, con la mediana de sus anchos. Un cambio de menos de
+  100 m pasa al tramo de al lado, y cada cambio es brusco. Si el eje pasa de la raya central al centro de un carril, la
+  sección es otra. Cada elemento (*Carril 1*, *Carril 2*…, *Arcén izquierdo*, *Arcén derecho*) se guarda en la sección
+  tipo con sus distancias al eje.
+* **Peralte**: el de cada lado del eje es la pendiente de una recta desde el eje con las cotas de las marcas; la del límite
+  solo cuenta en un lado sin marcas, porque puede ser la de un bordillo. En cada curva vale la mediana de su arco; en las
+  rectas, el bombeo, la mediana de cada recta. La tabla de peraltes del vial, *Peralte medido*, lleva el bombeo de la recta en
+  el principio y el final de cada curva con clotoide y el peralte del arco en el círculo. En una curva sin clotoide, el paso
+  del bombeo al peralte es una rampa en la recta. Entre los dos arcos de una curva compuesta, no hay bombeo.
+
+El informe del trazado trae la tabla de los tramos, la del peralte de cada curva (con el bombeo de antes y de después) y la
+gráfica del peralte medido a cada lado frente al de la tabla. Resalta una curva con el borde interior más alto que el exterior.
+
+Límites: el peralte supone la cumbre en el eje. Si el eje va por el centro de un carril y la cumbre está en la raya central,
+el lado de la raya sale sesgado. Sin límite de la calzada a un lado no hay sección en ese punto, pero sí peralte si hay
+marcas a los dos lados. Si más allá del límite más cercano siguen marcas de carril, ese límite es el de una isleta dentro de
+la calzada y el borde es el siguiente; en una salida o una incorporación, el ramal puede quedar dentro de la sección. Las
+cuñas de un carril de aceleración o de deceleración entran en su tramo: su carril sale más estrecho de lo que es.
 
 ## La base de datos del inventario
 

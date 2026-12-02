@@ -64,8 +64,9 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
     such as the crown of a tree next to the deck, comes out as part of the overpass.
 * **The alignment of the axis** (optional, with the vector data), in a new road document, not saved, called *Path of …*:
   the plan (straights, clothoids and circular curves) and the vertical alignment (grades and vertical curves)
-  of the axis of the vector data, fitted as with **Fit axis geometry**, with its report if requested. See
-  [below](#the-axis).
+  of the axis of the vector data, fitted as with **Fit axis geometry**, with its report if requested; and, measured with the
+  carriageway limits and the lane markings of the vector data, its typical sections (lanes and shoulders) and its superelevation
+  table. See [below](#the-axis).
 * **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm,
   a web page): one row per safety barrier, wall, street light, sign, sign on posts, bollard, delineator post and overpass or tunnel. See [below](#the-inventory-database).
 
@@ -278,6 +279,36 @@ in plan, and with grades and vertical curves in elevation, and comes out as a ro
 data is a measured line with its undulations (about 10 cm), so the alignment separates from it a few decimetres; where the road
 does not follow a design geometry (a merge, a lane change, the end of a slip road), somewhat more. The alignment report says,
 curve by curve, how much.
+
+### The typical section and the superelevation
+
+They are measured with the lines of the vector data every 2 m of the fitted plan. On the normal to the plan, from the axis of
+the vector data, the nearest carriageway limit on each side and the lane markings between them are taken (two markings less
+than 0.5 m apart are one: a double line). Between two markings there is a lane. What lies outside the last marking is a
+shoulder if it measures less than 2.5 m and a lane if it measures more (a lane without an edge line); if the marking is less
+than 30 cm from the limit, there is no shoulder.
+
+* **Typical sections**: one per stretch with the same lanes and shoulders, with the median of their widths. A change shorter
+  than 100 m goes to the neighbouring stretch, and every change is abrupt. If the axis moves from the centre line to the
+  centre of a lane, the section is another one. Each element (*Carril 1*, *Carril 2*…, *Arcén izquierdo*, *Arcén derecho*)
+  is stored in the typical section with its distances to the axis.
+* **Superelevation**: that of each side of the axis is the slope of a straight line from the axis through the heights of the
+  markings; that of the limit only counts on a side without markings, because it may be the top of a kerb. In each curve it is
+  the median of its arc; on the straights, the crossfall, the median of each straight. The superelevation table of the road,
+  *Peralte medido*, has the crossfall of the straight at the start and end of each curve with clothoids and the
+  superelevation of the arc on the circle. In a curve without clothoids, the change from crossfall to superelevation is a ramp
+  on the straight. Between the two arcs of a compound curve there is no crossfall.
+
+The alignment report includes the table of the stretches, that of the superelevation of each curve (with the crossfall before
+and after) and the graph of the superelevation measured on each side against that of the table. It highlights a curve whose
+inner edge is higher than the outer one.
+
+Limits: the superelevation assumes the crown is on the axis. If the axis runs along the centre of a lane and the crown is on
+the centre line, the side of the centre line comes out biased. Without a carriageway limit on one side there is no section at
+that point, but there is superelevation if there are markings on both sides. If lane markings continue beyond the nearest
+limit, that limit belongs to an island inside the carriageway and the edge is the next one; at an exit or an entry, the slip
+road may end up inside the section. The tapers of an acceleration or deceleration lane go into its stretch: its lane comes out
+narrower than it is.
 
 ## The inventory database
 

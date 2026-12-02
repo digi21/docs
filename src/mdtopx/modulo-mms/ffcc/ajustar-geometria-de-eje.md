@@ -5,7 +5,7 @@
 
 Ajusta la geometría de las líneas de eje de un dibujo y la escribe como un trazado. En planta ajusta rectas, clotoides y curvas circulares; en alzado, rasantes unidas por acuerdos parabólicos. Por ejemplo, sirve con los ejes de las vías que genera la Vectorial FFCC.
 
-Sirve para vías de ferrocarril y de metro y para carreteras. En ferrocarril y en metro, si el dibujo tiene los carriles, la rasante va en el hilo bajo y cada vía lleva su sección tipo y su peralte.
+Sirve para vías de ferrocarril y de metro y para carreteras. En ferrocarril y en metro, si el dibujo tiene los carriles, la rasante va en el hilo bajo y cada vía lleva su sección tipo y su peralte. En carretera, si el dibujo es un vectorial de carreteras (con los límites de la calzada y las marcas de carril), cada vial lleva su sección tipo, con sus carriles y arcenes, y su peralte.
 
 El mismo ajuste, con los mismos parámetros, lo hace la Clasificación FFCC cuando se marca **Trazado con su geometría y sección tipo (.VIA)**. Ver [Desde la Clasificación FFCC](#desde-la-clasificación-ffcc).
 
@@ -22,6 +22,7 @@ Se ajustan las líneas con el código indicado que tengan 20 vértices o más y 
   * el alzado: rasantes y acuerdos parabólicos, cada uno con su Kv;
   * el tipo de vía (carretera, ferrocarril o metro);
   * en ferrocarril y en metro, con los carriles: la sección tipo, con el ancho de vía, y el peralte de las curvas medido en los carriles;
+  * en carretera, con las líneas de la calzada de un vectorial de carreteras: una sección tipo por tramo, con sus carriles y arcenes, y la tabla de peraltes medida. Las líneas son las de los códigos de **Límite de calzada**, **Carril, línea continua** y **Carril, línea discontinua** de la tabla de códigos de la [Clasificación de carreteras](../trazado/clasificacion-de-carreteras.md);
   * los perfiles transversales y el longitudinal. Ver [Perfiles de las vías](#perfiles-de-las-vías).
 * **El informe del trazado** (opcional): una página HTML con cada parámetro, su precisión y la bondad del ajuste. Se abre en el navegador al acabar. Se escribe junto al dibujo, con el nombre *&lt;dibujo&gt; informe del trazado.html*. Si el dibujo no se ha guardado nunca, va a la carpeta temporal. Ver [Informe del trazado](informe-del-trazado.md).
 * **Un resumen** en la ventana de información: el número de ejes, de curvas (cuántas con clotoide) y de acuerdos, y la diferencia máxima entre el trazado escrito y el calculado, en planta y en la rasante. Esa diferencia comprueba que el trazado reproduce el cálculo y tiene que ser muy pequeña. También dice cuántos perfiles transversales se han hecho y con qué hilos, y qué ejes no se han podido ajustar y por qué.
@@ -57,6 +58,7 @@ Los valores del cuadro de diálogo se guardan para la próxima vez. Son los mism
 * **Planta**: el ajuste busca el número de alineaciones que mejor explica el eje, sin dar por buena una curva o una clotoide que el ruido del eje ya explica. Las clotoides de entrada y de salida de una curva pueden ser distintas. Una curva puede ser compuesta (dos radios seguidos). Los puntos que no son del eje (de una vía contigua, de un desvío) no tiran del trazado. Si un extremo del eje es basura, se descarta, hasta 100 m en cada extremo. El informe dice cuánto se ha descartado.
 * **Alzado**: la rasante se ajusta sobre la planta ya ajustada. Cada vértice tiene que explicar más que la ondulación admisible de la vía. Un acuerdo que llega al extremo de los datos se mide con la parte que se ve; su vértice y la pendiente del lado cortado pueden quedar sin determinar.
 * **Sección tipo** (ferrocarril y metro, con los carriles): el ancho de vía se mide entre los hilos, por tramos, y cada tramo toma su ancho nominal. La sección tipo del trazado es de vía única, con el ancho nominal que cubre más longitud entre todas las vías. El peralte de las curvas se mide como la diferencia de cota entre los dos hilos y se escribe en la tabla de peraltes de cada vial.
+* **Sección tipo** (carretera, con las líneas de la calzada): se mide como en la [Clasificación de carreteras](../trazado/clasificacion-de-carreteras.md#la-sección-tipo-y-el-peralte).
 
 ## Perfiles de las vías
 
