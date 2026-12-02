@@ -13,7 +13,7 @@ El mismo ajuste, con los mismos parámetros, lo hace la Clasificación FFCC cuan
 
 Abra el dibujo con las líneas de eje. En la cinta **Viales**, grupo **Generar**, pulse **Ajustar geometría de eje**. Rellene el cuadro de diálogo y pulse **Aceptar**.
 
-Se ajustan las líneas con el código indicado que tengan 20 vértices o más y midan 100 m o más. El ajuste toma los vértices de la línea como medidas. Por eso la línea tiene que ser un eje medido, con vértices densos (por ejemplo, uno por metro), y no una polilínea dibujada con pocos vértices.
+Se ajustan las líneas con el código indicado que tengan 20 vértices o más y midan 100 m o más. El ajuste toma los puntos de la línea como medidas. Donde dos vértices seguidos están a más de 1,5 m, la línea se parte para que no haya más de 1 m entre puntos: los ejes de un vectorial vienen simplificados (el de la [Clasificación de carreteras](../trazado/clasificacion-de-carreteras.md#el-eje), con un vértice cada 10-15 m en las rectas). Aun así, la línea tiene que ser un eje medido y no una polilínea dibujada con pocos vértices: entre dos vértices lejanos, el eje es una recta.
 
 ## Qué genera
 
