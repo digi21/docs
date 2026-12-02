@@ -61,6 +61,9 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
     uno de 1,5 m puede no salir. Lo que cuelga del tablero sin llegar al suelo (una viga de borde, el dintel de una pila de
     martillo) es del tablero. Lo que la clasificación deje en la clase del techo, como la copa de un árbol junto al tablero,
     sale como parte del paso.
+* **El trazado del eje** (opcional, con el vectorial), en un documento de viales nuevo, sin guardar, llamado *Trazado de …*:
+  la planta (rectas, clotoides y curvas circulares) y el alzado (rasantes y acuerdos) del eje del vectorial, ajustados como con
+  [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con su informe si se pide. Ver [abajo](#el-eje).
 * **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o
   .htm, una página web): una fila por barrera, muro, farola, señal, cartel, bolardo, hito de arista y paso superior o túnel. Ver [abajo](#la-base-de-datos-del-inventario).
 
@@ -72,14 +75,15 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 | Conservar lo que ya esté clasificado | Los puntos que ya tienen una clase (ni 0 ni 1) no se tocan. |
 | Puntos sintéticos en los huecos de la calzada (tras los vehículos) | Añade los puntos sintéticos. Los de una pasada anterior se sustituyen. |
 | Vectorial | Genera el vectorial en un documento nuevo. |
+| Trazado con su geometría (.VIA) | Con el vectorial, ajusta su eje y lo abre como trazado en un documento de viales nuevo. El botón **Parámetros…** abre el cuadro de [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con el tipo de vía carretera y el código del eje de la tabla de códigos; sus valores son los mismos que los de esa herramienta. |
 | Base de datos del inventario (BBDD MMS) | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web con la misma tabla. Se puede pedir sin el vectorial. |
 | Flechas y ceda el paso con la forma media de los del fichero | En el vectorial, cada flecha y cada ceda el paso con la forma media de los de su tipo en el fichero, si hay tres o más, en lugar de la figura de la norma. |
 | Clases LiDAR... | La clase de cada elemento. Ver la tabla de abajo. |
 | Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver la tabla de abajo. |
 | Valores por defecto | Vuelve a los valores por defecto de las casillas del cuadro (no a los de las clases ni a los de los códigos, que tienen su propio botón en su tabla). |
 
-En **Vectorial de carreteras** solo están la trayectoria, la base de datos, la casilla de la forma media y los botones de las
-clases y los códigos.
+En **Vectorial de carreteras** solo están la trayectoria, el trazado, la base de datos, la casilla de la forma media y los
+botones de las clases y los códigos.
 
 ### Las clases
 
@@ -265,6 +269,12 @@ paralelo a las demás.
 Las demás calzadas (la otra calzada de una autovía en el corredor) tienen su eje aparte, si tienen 200 m o más.
 
 Límite: si la trayectoria pasa de una calzada a otra cruzando la mediana, el eje puede saltar de una a otra.
+
+Con **Trazado con su geometría (.VIA)**, cada eje de 100 m o más se ajusta con rectas, clotoides y curvas circulares en planta,
+y con rasantes y acuerdos en alzado, y sale como un vial del trazado. El eje del vectorial es una línea medida con sus
+ondulaciones (unos 10 cm), de modo que el trazado se separa de él unos decímetros; donde la carretera no sigue una geometría
+de proyecto (una incorporación, un cambio de carril, el final de un ramal), algo más. El informe del trazado dice, curva a
+curva, cuánto.
 
 ## La base de datos del inventario
 

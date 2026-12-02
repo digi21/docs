@@ -62,6 +62,10 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
     narrow footbridge), and one of 1.5 m may not come out. Whatever hangs from the deck without reaching the ground (an edge
     beam, the crosshead of a hammerhead pier) belongs to the deck. Whatever the classification leaves in the overpass class,
     such as the crown of a tree next to the deck, comes out as part of the overpass.
+* **The alignment of the axis** (optional, with the vector data), in a new road document, not saved, called *Path of …*:
+  the plan (straights, clothoids and circular curves) and the vertical alignment (grades and vertical curves)
+  of the axis of the vector data, fitted as with **Fit axis geometry**, with its report if requested. See
+  [below](#the-axis).
 * **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm,
   a web page): one row per safety barrier, wall, street light, sign, sign on posts, bollard, delineator post and overpass or tunnel. See [below](#the-inventory-database).
 
@@ -73,14 +77,15 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 | Keep what is already classified | The points that already have a class (neither 0 nor 1) are not touched. |
 | Synthetic points in the gaps of the carriageway (behind the vehicles) | Adds the synthetic points. Those of a previous pass are replaced. |
 | Vector | Generates the vector data in a new document. |
+| Alignment with its geometry (.VIA) | With the vector data, fits its axis and opens it as an alignment in a new road document. The **Parameters…** button opens the dialog box of **Fit axis geometry**, with the road type of track and the axis code of the code table; its values are the same as those of that tool. |
 | Inventory database (MMS database) | Writes the inventory database to the file below (choose it with the **...** button): a .txt or, with extension .html or .htm, a web page with the same table. It can be requested without the vector data. |
 | Arrows and give way markings with the mean shape of those in the file | In the vector data, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
 | LiDAR classes... | The class of each element. See the table below. |
 | Vector codes... | The code of each element of the vector data and of the database. See the table below. |
 | Default values | Returns the check boxes of the dialog box to their default values (not the classes nor the codes, which have their own button in their table). |
 
-In **Road vector** there are only the trajectory, the database, the mean shape check box and the buttons of the classes and
-of the codes.
+In **Road vector** there are only the trajectory, the alignment, the database, the mean shape check box and the buttons of the
+classes and of the codes.
 
 ### The classes
 
@@ -267,6 +272,12 @@ The other carriageways (the other carriageway of a dual carriageway in the corri
 long or more.
 
 Limit: if the trajectory goes from one carriageway to the other crossing the median, the axis can jump from one to the other.
+
+With **Alignment with its geometry (.VIA)**, each axis of 100 m or more is fitted with straights, clothoids and circular curves
+in plan, and with grades and vertical curves in elevation, and comes out as a road of the alignment. The axis of the vector
+data is a measured line with its undulations (about 10 cm), so the alignment separates from it a few decimetres; where the road
+does not follow a design geometry (a merge, a lane change, the end of a slip road), somewhat more. The alignment report says,
+curve by curve, how much.
 
 ## The inventory database
 
