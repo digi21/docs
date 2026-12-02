@@ -139,7 +139,31 @@ The program saves local changes in `<nube>.edits.log` beside the original, inclu
 
 The title bar contains **Undo**, **Redo** and **History**, to the left of **Settings**. **Undo** and **Redo** are disabled when no edit can be undone or redone. **History** shows “No edits recorded yet.” if there are no events. If an edit assigns a class absent from **Classifications**, that class is added to the panel.
 
-Click **Export edited** to obtain a LAS file with changes to a local cloud. Export reads the original file; remote clouds are excluded from its options.
+### Export cloud
+
+**Export cloud**, in the title bar, writes an open cloud with its confirmed edits and added points to a LAS, LAZ (compressed LAS) or E57 file. The original file does not change.
+
+The command offers local clouds and remote (Azure) clouds whose catalog allows exporting them. For a remote cloud, the export reads the catalog again before writing to check the permission, and reads the points from the remote cloud's level of detail. If you cancel the export of a remote cloud, it can take about 3 minutes to stop, because each pending read makes up to 3 attempts of 60 seconds.
+
+With the `lop.exportacion` license, you can export local clouds and remote clouds whose catalog allows exporting them. Without the `lop.exportacion` license, the dialog offers only the clouds whose confirmed edits were made, during the current run of lop, by a task of a store extension with the cloud export permission; a cloud without confirmed edits is not offered. If there is no cloud to export, lop shows the license-required notice.
+
+To export a cloud, follow these steps:
+
+1. Click **Export cloud** in the title bar.
+2. Choose the cloud in **Cloud** and the file type in **Format**: LAS (.las), LAZ (.laz, compressed LAS) or E57 (.e57).
+3. If the local cloud has a `.transform.json` file, choose one of these options in **Coordinates**: "Oriented: with the transformation of the .transform.json file (world coordinates)" or "Original: those of the cloud file".
+4. Check the **Target reference system**. It is initially the cloud's system; with original coordinates, the row shows "Reference system of the original file (not reprojected)". Click **Change…** to open the reference system selector.
+5. Click **Export** and choose the file path.
+
+The **Change…** selector accepts projected, geographic and foot-based systems, but not a local or unknown system. If the cloud has no known reference system, the **Change…** button is disabled and the row shows the reason: "The cloud has no known reference system, so the export cannot reproject its coordinates." If the target system is equivalent to the source system, lop does not reproject the coordinates.
+
+If the target reference system is not equivalent to the source system, lop reprojects every written coordinate, including those of added points, and the file declares the target system. For example, a cloud in ETRS89 / UTM zone 29N (EPSG:25829) can be exported to ETRS89 / UTM zone 30N (EPSG:25830). If there are several transformation operations (for example, from ED50 to ETRS89), lop shows the list with the most accurate first and those of unknown accuracy last. If the chosen operation needs a grid file that is not installed, lop downloads it.
+
+Exporting a local LAS or LAZ file to LAS or LAZ keeps the original's point format, extra bytes and variable length records (VLR).
+
+When reprojecting to LAS or LAZ, lop automatically chooses the scale of each axis. If the target system uses the same unit as the source system, lop starts from the original's scale; if it uses another unit (degrees or feet), lop starts from the largest power of ten that does not exceed the original's scale converted to that unit: 1e-9 degrees for a scale of 0.001 m. In both cases, lop multiplies the scale by 10 until all points fit in the 32-bit integers of the LAS format.
+
+If the export is cancelled or fails, lop does not leave an empty file at the chosen path.
 
 [Tile-based commands](algoritmos/README.md) can also change classes and delete points. Each chooses which clouds to process and can include hidden ones. During `process_tiles`, the user cannot close reserved clouds, but can open others and close unreserved clouds. Built-in command buttons requiring a document are disabled when no cloud is open.
 

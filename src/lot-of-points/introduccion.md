@@ -244,8 +244,54 @@ La barra de título contiene **Deshacer**, **Rehacer** e **Historial**, a la izq
 **Historial** muestra «Todavía no hay ediciones registradas.» si no tiene eventos.
 Si una edición asigna una clase que no aparecía en **Clasificaciones**, el panel incorpora esa clase.
 
-Pulsa **Exportar editada** para obtener un archivo LAS con los cambios de una nube local.
-La exportación lee el archivo original; el comando excluye las nubes remotas de sus opciones.
+### Exportar nube
+
+**Exportar nube**, en la barra de título, escribe una nube abierta con sus ediciones confirmadas y sus puntos añadidos
+en un archivo LAS, LAZ (LAS comprimido) o E57. El archivo original no cambia.
+
+El comando ofrece las nubes locales y las nubes remotas (Azure) cuyo catálogo permite exportarlas. En una nube remota,
+la exportación vuelve a leer el catálogo antes de escribir para comprobar el permiso, y lee los puntos del nivel de detalle de la nube remota.
+Si cancelas la exportación de una nube remota, puede tardar unos 3 minutos en detenerse, porque cada lectura pendiente
+hace hasta 3 intentos de 60 segundos.
+
+Con la licencia `lop.exportacion` se pueden exportar las nubes locales y las remotas cuyo catálogo permite exportarlas.
+Sin la licencia `lop.exportacion`, el cuadro ofrece solo
+las nubes cuyas ediciones confirmadas ha hecho, durante la ejecución actual de lop, una tarea de una extensión de la
+tienda con el permiso de exportación de nubes; una nube sin ediciones confirmadas no se ofrece. Si no hay ninguna nube
+que exportar, lop muestra el aviso de licencia necesaria.
+
+Para exportar una nube, sigue estos pasos:
+
+1. Pulsa **Exportar nube** en la barra de título.
+2. Elige la nube en **Nube** y el tipo de archivo en **Formato**: LAS (.las), LAZ (.laz, LAS comprimido) o E57 (.e57).
+3. Si la nube local tiene un archivo `.transform.json`, elige en **Coordenadas** una de estas opciones:
+   «Orientadas: con la transformación del .transform.json (coordenadas del mundo)» u
+   «Originales: las del archivo de la nube».
+4. Comprueba el **Sistema de referencia de destino**. Inicialmente es el sistema de la nube; con coordenadas originales,
+   la fila muestra «Sistema del archivo original (sin reproyectar)». Pulsa **Cambiar…** para abrir el selector de
+   sistemas de referencia.
+5. Pulsa **Exportar** y elige la ruta del archivo.
+
+El selector de **Cambiar…** admite sistemas proyectados, geográficos y en pies, pero no un sistema local ni desconocido.
+Si la nube no tiene un sistema de referencia conocido, el botón **Cambiar…** está desactivado y la fila muestra el motivo:
+«La nube no tiene un sistema de referencia conocido, así que la exportación no puede reproyectar sus coordenadas.»
+Si el sistema de destino es equivalente al de origen, lop no reproyecta las coordenadas.
+
+Si el sistema de referencia de destino no es equivalente al de origen, lop reproyecta cada coordenada escrita, incluidas las de los puntos añadidos, y el archivo
+declara el sistema de destino. Por ejemplo, una nube en ETRS89 / UTM zona 29N (EPSG:25829) se puede exportar a
+ETRS89 / UTM zona 30N (EPSG:25830). Si hay varias operaciones de transformación (por ejemplo, de ED50 a ETRS89),
+lop muestra la lista con las más precisas primero y las de precisión desconocida al final. Si la operación elegida necesita
+una rejilla que no está instalada, lop la descarga.
+
+Una exportación de un archivo LAS o LAZ local a LAS o LAZ conserva el formato de punto, los bytes extra y los registros de
+longitud variable (VLR, *variable length records*) del original.
+
+Al reproyectar a LAS o LAZ, lop elige automáticamente la escala de cada eje. Si el sistema de destino usa la misma unidad
+que el de origen, parte de la escala del original; si usa otra unidad (grados o pies), parte de la mayor potencia de diez
+que no supera la escala del original convertida a esa unidad: 1e-9 grados para una escala de 0,001 m. En los dos casos,
+lop multiplica la escala por 10 hasta que todos los puntos caben en los enteros de 32 bits del formato LAS.
+
+Si la exportación se cancela o falla, lop no deja un archivo vacío en la ruta elegida.
 
 Los [comandos por teselas](algoritmos/README.md) también pueden modificar clases y borrar puntos.
 Cada comando elige qué nubes procesa y puede incluir las ocultas. Durante `process_tiles`, el usuario

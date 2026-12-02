@@ -73,8 +73,8 @@ Los botones se deshabilitan cuando no hay una edición que deshacer o rehacer.
 **Historial**, junto a esos botones, muestra los eventos; si no hay ninguno, muestra
 «Todavía no hay ediciones registradas.».
 
-El archivo original conserva su contenido. Para generar un archivo LAS (formato de intercambio de nubes de puntos) con los cambios de una nube local,
-usa **Exportar editada**. Un comando puede cargar un GeoPackage como capas mediante `load_geopackage`.
+El archivo original conserva su contenido. Para generar un archivo LAS, LAZ o E57 (formatos de intercambio de nubes de puntos) con los cambios de una nube,
+usa [**Exportar nube**](../introduccion.md#exportar-nube). Un comando puede cargar un GeoPackage como capas mediante `load_geopackage`.
 
 Un fallo de cálculo descarta los resultados de esa llamada. Un error al guardar puede dejar el evento
 confirmado en algunas nubes; el programa conserva esos cambios y permite deshacerlos.

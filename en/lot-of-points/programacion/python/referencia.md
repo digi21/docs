@@ -41,7 +41,7 @@ Each `lop.viewer` and `lop.run_command` call runs on the Lot Of Points interface
 | `lop.edit.restore` | **Restore**, only on a selected region. |
 | `lop.edit.unisolate` | **Show everything**, on **Isolated view**. |
 | `lop.edit.undo`, `lop.edit.redo` | Title bar **Undo** and **Redo**. |
-| `lop.edit.export` | **Export edited**. |
+| `lop.edit.export` | **Export cloud**. |
 | `lop.algorithm.` + algorithm identifier | A [tile-based algorithm](../../algoritmos/README.md) button: `lop.algorithm.lop.example.height_classifier` is **Classify by height**. |
 
 ## lop.viewer
@@ -246,6 +246,7 @@ The program supplies the host to the command function and keeps it valid during 
 | `clouds()` | List of `Cloud` in **Layers** order, or `None` on cancellation. |
 | `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` on completion, `None` on cancellation; throws `ProcessTilesFailed` on failure. |
 | `load_geopackage(geopackage_file_path)` | `True` if loaded as layers; `False` on cancellation or failure. **Output** records failure reasons. |
+| `export_cloud(cloud_id, file_path, format="las", coordinates="world", only_isolated_points=False, target_crs_wkt=None)` | `ExportSummary` on completion, `None` on cancellation or failure; throws `ValueError` or `TypeError` if an argument is invalid. **Output** records failure reasons. |
 | `parameter_value(id)` | Parameter value read when the command started; throws `KeyError` if the identifier does not exist. |
 
 `ask_point` waits for a click on a visible cloud and offers `accept_point(point, cloud)` undeleted candidates within 0.05 cloud units of the clicked point. The filter receives candidates from all open clouds, including hidden ones, nearest first. It returns `True` to accept and `False` to try the next; filter exceptions propagate to the command. Without a filter, the nearest visible-cloud point is accepted. If no candidate qualifies, the program waits for another click. The query respects isolation.
@@ -253,6 +254,8 @@ The program supplies the host to the command function and keeps it valid during 
 `points_in_sphere` accepts a `Point` or `(x, y, z)` sequence as center. Radius must be finite and at least 0, in cloud units. With `cloud_ids=None` or an empty list, visible clouds are queried. Explicit identifiers query specified clouds still open, including hidden ones. The query retrieves full detail, applies edits and isolation, and excludes deleted points.
 
 `select_points` receives integer indices into a `points_in_sphere` result. Use `numpy.flatnonzero(mask)` to convert a Boolean mask to indices. Negative indices or those at least as large as the point count are rejected. Selection remains when the command ends for **Delete**, **Classify** or **Isolate**. An empty index list clears selection.
+
+`export_cloud` writes the cloud `cloud_id` with its confirmed edits and added points to `file_path`. `format` is `"las"`, `"laz"` or `"e57"`. `coordinates` is `"world"` (world coordinates, with the cloud's transformation) or `"original"` (the coordinates of the cloud file). With `only_isolated_points=True`, the function writes only the document's isolated points and fails if the document has no isolation; with `False`, isolation does not limit the export. `target_crs_wkt` contains the target reference system definition in WKT (*Well-Known Text*): with `None` or `""`, the function does not reproject the coordinates; with a WKT, it reprojects every written coordinate with the most accurate transformation operation whose grid files are installed, without showing dialogs, and the file declares that system. The function returns an `ExportSummary` with `written_point_count` (points in the file, added points included), `written_added_point_count`, `deleted_point_count` (points that the edits delete and the file does not contain) and `from_level_of_detail` (`True` if lop read the level of detail instead of the original file). It returns `None` if the task is cancelled or the export fails; the reason for a failure goes to the **Output** panel. It throws `ValueError` if `format` or `coordinates` has another value, and `TypeError` if `target_crs_wkt` is neither `str` nor `None`. Without the `lop.exportacion` license, the function exports a cloud only if the command belongs to a store extension with the cloud export permission and the task has confirmed changes in that cloud.
 
 ### Point, Points and Cloud
 

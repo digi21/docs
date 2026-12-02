@@ -47,7 +47,7 @@ Each `process_tiles` call that commits point changes records an editing event. T
 
 Click **Undo** or **Redo** on the title bar to move through edits. The buttons are disabled when there is no edit to undo or redo. **History**, beside those buttons, displays events; if there are none, it displays “No edits recorded yet.”
 
-The original file retains its contents. To generate a LAS file (a point cloud interchange format) with the changes to a local cloud, use **Export edited**. A command can load a GeoPackage as layers through `load_geopackage`.
+The original file retains its contents. To generate a LAS, LAZ or E57 file (point cloud interchange formats) with the changes to a cloud, use [**Export cloud**](../introduccion.md#export-cloud). A command can load a GeoPackage as layers through `load_geopackage`.
 
 A calculation failure discards the results of that call. A saving error can leave the event committed in some clouds; the program retains those changes and allows undo.
 
