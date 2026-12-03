@@ -11,7 +11,7 @@ La herramienta podrá ser llamada sin tener ningún archivo abierto o desde el [
 
 Los elementos curvos que se pueden definir son de dos tipos:
 
-![Elementos de una curva circular](../../../images/Circulo.gif)
+![Elementos de una curva circular](../../../images/circulo.gif)
 
 * **Circular**: Si se elige este tipo de curva, los parámetros que lo pueden definir son:
   * _Radio_: Valor del radio en metros.
@@ -26,7 +26,7 @@ No todas las combinaciones tienen solución, como por ejemplo si se eligen como 
 
 ![Cuadro de diálogo Calcula curvas espirales](../../../images/image-89.png)
 
-![Elementos de una clotoide](../../../images/ClotoideYCirculo.gif)
+![Elementos de una clotoide](../../../images/clotoideycirculo.gif)
 
 * **Con clotoide**: Si se elige este tipo de curva, los parámetros que lo pueden definir son:
   * _Radio_: Radio del cálculo central, medido en metros.
