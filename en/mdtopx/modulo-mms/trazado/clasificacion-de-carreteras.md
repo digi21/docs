@@ -289,8 +289,9 @@ shoulder if it measures less than 2.5 m and a lane if it measures more (a lane w
 than 30 cm from the limit, there is no shoulder.
 
 * **Typical sections**: one per stretch with the same lanes and shoulders, with the median of their widths. A change shorter
-  than 100 m goes to the neighbouring stretch, and every change is abrupt. If the axis moves from the centre line to the
-  centre of a lane, the section is another one. Each element (*Carril 1*, *Carril 2*…, *Arcén izquierdo*, *Arcén derecho*)
+  than 100 m goes to the neighbouring stretch. Between two stretches, the section changes from one to the other over 50 m,
+  centred on the change (on a stretch shorter than 100 m, over half its length). If the axis moves from the centre line to
+  the centre of a lane, the section is another one. Each element (*Carril 1*, *Carril 2*…, *Arcén izquierdo*, *Arcén derecho*)
   is stored in the typical section with its distances to the axis.
 * **Superelevation**: that of each side of the axis is the slope of a straight line from the axis through the heights of the
   markings; that of the limit only counts on a side without markings, because it may be the top of a kerb. In each curve it is

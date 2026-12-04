@@ -286,7 +286,8 @@ se toman el límite de la calzada más cercano a cada lado y las marcas de carri
 y carril si mide más (un carril sin línea de borde); si la marca está a menos de 30 cm del límite, no hay arcén.
 
 * **Secciones tipo**: una por tramo con los mismos carriles y arcenes, con la mediana de sus anchos. Un cambio de menos de
-  100 m pasa al tramo de al lado, y cada cambio es brusco. Si el eje pasa de la raya central al centro de un carril, la
+  100 m pasa al tramo de al lado. Entre dos tramos, la sección pasa de una a otra en 50 m, centrados en el cambio (en un
+  tramo de menos de 100 m, en la mitad de su longitud). Si el eje pasa de la raya central al centro de un carril, la
   sección es otra. Cada elemento (*Carril 1*, *Carril 2*…, *Arcén izquierdo*, *Arcén derecho*) se guarda en la sección
   tipo con sus distancias al eje.
 * **Peralte**: el de cada lado del eje es la pendiente de una recta desde el eje con las cotas de las marcas; la del límite
