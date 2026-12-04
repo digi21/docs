@@ -112,6 +112,8 @@ Los trozos de un mismo hilo de una vía (el contacto o el sustentador) se unen e
 
 Una vía sin hilo de contacto visto, junto a otra que lo tiene (en un túnel, la vía por la que va el vehículo, cuyo contacto queda sobre el escáner y apenas se ve), tiene el suyo: a la altura que dan sus pocos puntos, cerca de la del contacto de la otra, y solo donde esos puntos lo confirman. Y un hilo a la altura del sustentador de su vía, sin el contacto debajo, es el sustentador.
 
+Una péndola se lleva lo que hay entre el contacto y el sustentador a 8 cm o menos de ella de través y a 20 cm o menos a lo largo (el sistema de cartografía móvil alarga a lo largo lo vertical); junto a un poste (a 1,5 m o menos), a 8 cm también a lo largo: lo de al lado es de su ménsula.
+
 ## La base de datos del inventario
 
 Sale de la nube con sus clases: las que acaba de poner la clasificación o, sin clasificar (o en **Vectorial FFCC**), las que ya tenían los puntos, también las corregidas a mano. En un proyecto, de todos los ficheros elegidos a la vez: un muro que sigue de un fichero al siguiente es una sola fila. El PK es la distancia a lo largo de la línea (la trayectoria o el eje) desde su principio.

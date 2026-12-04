@@ -113,6 +113,8 @@ The pieces of the same wire of a track (the contact wire or the messenger wire) 
 
 A track with no contact wire seen, next to another that has one (in a tunnel, the track the vehicle runs on, whose contact wire lies above the scanner and is hardly seen), gets its own: at the height given by its few points, close to that of the other contact wire, and only where those points confirm it. And a wire at the height of the messenger wire of its track, with no contact wire under it, is the messenger wire.
 
+A dropper takes what lies between the contact wire and the messenger wire 8 cm or less from it across the track and 20 cm or less along it (the mobile mapping system stretches vertical things along the track); next to a mast (1.5 m or less), 8 cm along it too: what is beside it belongs to its cantilever.
+
 ## The inventory database
 
 It comes from the point cloud with its classes: those the classification has just set or, without classifying (or in **Railway vector**), those the points already had, also the ones corrected by hand. In a project, from all the chosen files at once: a wall that continues from one file to the next is a single row. The chainage is the distance along the line (the trajectory or the axis) from its start.
