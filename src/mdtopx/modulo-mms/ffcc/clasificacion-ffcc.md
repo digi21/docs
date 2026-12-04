@@ -186,6 +186,12 @@ No son objetos de la vía una mata de hierba (tiene pocos puntos por vóxel), un
 
 Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale como señal pasa a sin clasificar, pero solo donde podría haber una señal de la vía (de 0,55 a 5,25 m del eje de una vía y hasta unos 7,5 m de alto). Lo que era piquete, baliza o caja de registro, en toda la franja donde se buscan.
 
+## La vegetación
+
+Es vegetación lo que queda sin otra clase a 0,25 m o más sobre el suelo y tiene la forma de una copa, de un arbusto o de una mata (sus puntos, repartidos en el espacio), con las ramas de dentro y de fuera y los troncos que hay debajo; no la obra, aunque tenga esquinas: un muro, una valla de malla, un murete o un armario.
+
+Una valla de alambre con postes no es vegetación, aunque sus alambres sean ralos o tenga una mata pegada: se queda con la clase que tenía. Es una valla una fila de cuatro postes o más (columnas finas, llenas de 0,3 a 0,8 m sobre el suelo y de 0,8 a 2 m de alto) a entre 1,2 y 6,5 m uno de otro (también si falta alguno), con la cima a la misma altura, en línea (también si la valla gira) y con el alambre de arriba de un poste al siguiente, sin nada a sus lados justo debajo de él (la hierba alta no cuenta). No son una valla un seto ni una fila de árboles. Un trozo de valla tapado por una mata alta puede seguir saliendo como vegetación.
+
 ## Los túneles
 
 * **Qué es un túnel**: un tramo de vía cerrado por encima y a los lados (una bóveda o una losa, con sus hastiales) de 20 m o más. Uno más corto es un paso superior, salvo bajo una bóveda (su techo cambia de altura a lo ancho de la vía): desde 6 m, es un túnel. Un paso de techo plano no lo es, aunque tenga cartelas en las esquinas.

@@ -187,6 +187,12 @@ A tuft of grass (it has few points per voxel), a stone, a round bush and the foo
 
 What already had the signal class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a signal now becomes unclassified, but only where a trackside signal could be (from 0.55 to 5.25 m from the axis of a track and up to about 7.5 m high). What was a track peg, a balise or a cable pit, in the whole strip where they are searched for.
 
+## Vegetation
+
+Vegetation is what is left without another class 0.25 m or more above the ground and has the shape of a tree crown, a shrub or a bush (its points, spread out in space), with the branches inside and outside it and the trunks below; not built structures, even with corners: a wall, a mesh fence, a low wall or a cabinet.
+
+A wire fence with posts is not vegetation, even if its wires are sparse or a bush is pressed against it: it keeps the class it had. A fence is a row of four posts or more (thin columns, full from 0.3 to 0.8 m above the ground and 0.8 to 2 m high) 1.2 to 6.5 m apart (also if one is missing), with their tops at the same height, in line (also if the fence turns) and with the top wire from one post to the next, with nothing at its sides just below it (tall grass does not count). A hedge or a row of trees is not a fence. A stretch of fence covered by a tall bush can still come out as vegetation.
+
 ## Tunnels
 
 * **What a tunnel is**: a stretch of track closed above and at the sides (a vault or a slab, with its side walls) 20 m long or more. A shorter one is an overpass, except under a vault (its roof changes height across the track): from 6 m, it is a tunnel. A flat-roofed underpass is not, even with haunches in its corners.
