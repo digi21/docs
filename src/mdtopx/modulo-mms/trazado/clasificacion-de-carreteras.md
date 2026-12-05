@@ -64,8 +64,8 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 * **El trazado del eje** (opcional, con el vectorial), en un documento de viales nuevo, sin guardar, llamado *Trazado de …*:
   la planta (rectas, clotoides y curvas circulares) y el alzado (rasantes y acuerdos) del eje del vectorial, ajustados como con
   [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con su informe si se pide; y, medidas con los límites de la
-  calzada y las marcas de carril del vectorial, sus secciones tipo (carriles y arcenes) y su tabla de peraltes. Ver
-  [abajo](#el-eje).
+  calzada y las marcas de carril del vectorial, sus secciones tipo (carriles y arcenes) y su tabla de peraltes; y sus perfiles
+  transversales y longitudinal, con el terreno de la nube. Ver [abajo](#el-eje).
 * **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o
   .htm, una página web): una fila por barrera, muro, farola, señal, cartel, bolardo, hito de arista y paso superior o túnel. Ver [abajo](#la-base-de-datos-del-inventario).
 
@@ -304,6 +304,24 @@ el lado de la raya sale sesgado. Sin límite de la calzada a un lado no hay secc
 marcas a los dos lados. Si más allá del límite más cercano siguen marcas de carril, ese límite es el de una isleta dentro de
 la calzada y el borde es el siguiente; en una salida o una incorporación, el ramal puede quedar dentro de la sección. Las
 cuñas de un carril de aceleración o de deceleración entran en su tramo: su carril sale más estrecho de lo que es.
+
+### Los perfiles
+
+Cada vial del trazado lleva sus perfiles, como el de la [Clasificación FFCC](../ffcc/ajustar-geometria-de-eje.md#perfiles-de-las-vías):
+
+* **Transversales**: uno cada 10 m de PK, de 10 m a cada lado del eje, que son la distancia y los anchos por defecto de los
+  perfiles transversales de un documento de viales. La rasante de cada transversal pasa por los límites de la calzada y las
+  marcas de carril que corta, para que la guitarra dé la distancia al eje y la cota de cada línea. Dos líneas a menos de 5 cm
+  son una. Si a un lado no hay ninguna, la rasante pasa también por el eje, a la cota del longitudinal.
+* **Longitudinal**: la rasante del eje.
+* **Terreno**: en cada transversal, de un lado al otro, y en el longitudinal, en el eje. Sale de los puntos de suelo de la
+  nube clasificada, en celdas de 25 cm: la calzada, los arcenes, las cunetas, los taludes y lo que la clasificación rellenó bajo
+  los coches. Donde no hay puntos de suelo, como en una sombra, no hay terreno. Con el terreno, el vial tiene también masas.
+
+El resumen dice cuántos transversales hay, cuántos cortan alguna línea de la calzada y cuántos llevan terreno.
+
+Límites: con el texto de la guitarra por defecto, de dos líneas a menos de 1 m (un arcén estrecho entre la línea de borde y el
+límite de la calzada) puede rotularse solo una. Un escalón, como un bordillo, se reparte en el ancho de una celda.
 
 ## La base de datos del inventario
 

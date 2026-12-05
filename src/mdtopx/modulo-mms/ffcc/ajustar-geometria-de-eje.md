@@ -27,7 +27,7 @@ Se ajustan las líneas con el código indicado que tengan 20 vértices o más y 
   * en carretera, con la casilla **Sección tipo y peralte, con las líneas de la calzada** y esas líneas en el dibujo: una sección tipo por tramo, con sus carriles y arcenes y una transición de 50 m entre cada dos, y la tabla de peraltes medida;
   * los perfiles transversales y el longitudinal. Ver [Perfiles de las vías](#perfiles-de-las-vías).
 * **El informe del trazado** (opcional): una página HTML con cada parámetro, su precisión y la bondad del ajuste. Se abre en el navegador al acabar. Se escribe junto al dibujo, con el nombre *&lt;dibujo&gt; informe del trazado.html*. Si el dibujo no se ha guardado nunca, va a la carpeta temporal. Ver [Informe del trazado](informe-del-trazado.md).
-* **Un resumen** en la ventana de información: el número de ejes, de curvas (cuántas con clotoide) y de acuerdos, y la diferencia máxima entre el trazado escrito y el calculado, en planta y en la rasante. Esa diferencia comprueba que el trazado reproduce el cálculo y tiene que ser muy pequeña. También dice cuántos perfiles transversales se han hecho y con qué hilos, y qué ejes no se han podido ajustar y por qué.
+* **Un resumen** en la ventana de información: el número de ejes, de curvas (cuántas con clotoide) y de acuerdos, y la diferencia máxima entre el trazado escrito y el calculado, en planta y en la rasante. Esa diferencia comprueba que el trazado reproduce el cálculo y tiene que ser muy pequeña. También dice cuántos perfiles transversales se han hecho y con qué hilos o con qué líneas de la calzada, y qué ejes no se han podido ajustar y por qué.
 
 Para guardar el trazado, guarde el documento de viales como un archivo .VIA.
 
@@ -74,8 +74,10 @@ Cada vial del trazado lleva sus perfiles:
   * Si en un PK falta un hilo, se pone a partir del otro, con el ancho de la vía y su peralte.
   * Si faltan los dos (un hueco en los carriles), se ponen los dos a cada lado del eje: el bajo a la cota de la rasante y el otro con el peralte.
   * Sin carriles no hay transversales, salvo en los túneles.
+* **Transversales** (carretera, con los límites de la calzada y las marcas de carril): uno cada 10 m de PK, con la rasante por
+  las líneas que corta cada uno. Ver [Clasificación de carreteras](../trazado/clasificacion-de-carreteras.md#los-perfiles).
 * **Longitudinal**: la rasante del eje.
-* **Terreno**: solo en el trazado de la Clasificación FFCC, que tiene la nube. El terreno sale del modelo del suelo de la clasificación, con la plataforma, el balasto y los taludes. Lo llevan cada transversal y el longitudinal, en el eje. Con el terreno, el vial tiene también masas. El trazado de Ajustar geometría de eje no tiene nube y sus perfiles van sin terreno. Si hay transversales, el resumen lo dice.
+* **Terreno**: solo en el trazado de la Clasificación FFCC y en el de la Clasificación o el Vectorial de carreteras, que tienen la nube. El terreno sale del modelo del suelo de la clasificación, con la plataforma, el balasto y los taludes; en carretera, de los puntos de suelo de la nube clasificada. Lo llevan cada transversal y el longitudinal, en el eje. Con el terreno, el vial tiene también masas. El trazado de Ajustar geometría de eje no tiene nube y sus perfiles van sin terreno. Si hay transversales, el resumen lo dice.
 * **Túneles**: solo en el trazado de la Clasificación FFCC. Cada túnel lleva:
   * su contorno en la sección tipo;
   * un perfil transversal por cada bloque medido, con el contorno medido (el techo) y el de la sección tipo, para compararlos;

@@ -66,7 +66,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
   the plan (straights, clothoids and circular curves) and the vertical alignment (grades and vertical curves)
   of the axis of the vector data, fitted as with **Fit axis geometry**, with its report if requested; and, measured with the
   carriageway limits and the lane markings of the vector data, its typical sections (lanes and shoulders) and its superelevation
-  table. See [below](#the-axis).
+  table; and its cross sections and longitudinal profile, with the terrain of the point cloud. See [below](#the-axis).
 * **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm,
   a web page): one row per safety barrier, wall, street light, sign, sign on posts, bollard, delineator post and overpass or tunnel. See [below](#the-inventory-database).
 
@@ -310,6 +310,26 @@ that point, but there is superelevation if there are markings on both sides. If 
 limit, that limit belongs to an island inside the carriageway and the edge is the next one; at an exit or an entry, the slip
 road may end up inside the section. The tapers of an acceleration or deceleration lane go into its stretch: its lane comes out
 narrower than it is.
+
+### The profiles
+
+Each road of the alignment carries its profiles, like that of the railway classification:
+
+* **Cross sections**: one every 10 m of chainage, 10 m to each side of the axis, which are the default spacing and widths of the
+  cross sections of a road document. The grade line of each cross section goes through the carriageway limits and the lane
+  markings it crosses, so that the profile table gives the distance to the axis and the elevation of each line. Two lines less
+  than 5 cm apart are one. If there is none on one side, the grade line also goes through the axis, at the elevation of the
+  longitudinal profile.
+* **Longitudinal profile**: the grade line of the axis.
+* **Terrain**: on each cross section, from one side to the other, and on the longitudinal profile, along the axis. It comes from
+  the ground points of the classified point cloud, in 25 cm cells: the carriageway, the shoulders, the ditches, the slopes and
+  what the classification filled in under the cars. Where there are no ground points, as in a shadow, there is no terrain. With
+  the terrain, the road also has volumes.
+
+The summary says how many cross sections there are, how many cross some carriageway line and how many have terrain.
+
+Limits: with the default text of the profile table, of two lines less than 1 m apart (a narrow shoulder between the edge line
+and the carriageway limit) only one may be labelled. A step, such as a kerb, is spread over the width of a cell.
 
 ## The inventory database
 
