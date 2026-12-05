@@ -317,8 +317,16 @@ Cada vial del trazado lleva sus perfiles, como el de la [Clasificación FFCC](..
 * **Terreno**: en cada transversal, de un lado al otro, y en el longitudinal, en el eje. Sale de los puntos de suelo de la
   nube clasificada, en celdas de 25 cm: la calzada, los arcenes, las cunetas, los taludes y lo que la clasificación rellenó bajo
   los coches. Donde no hay puntos de suelo, como en una sombra, no hay terreno. Con el terreno, el vial tiene también masas.
+* **Pasos superiores y túneles**: donde hay techo sobre el eje (la cara inferior del tablero que mide el vectorial, sin sus
+  pilas), hay un paso. Uno de 100 m o menos se llama *Paso superior N*; uno más largo, *Túnel N*. El nombre lleva su gálibo
+  mínimo: el menor, cada metro, entre la cara inferior y la rasante de la calzada (recta de una línea a la siguiente). Cada
+  paso lleva su techo en el longitudinal y transversales en su entrada, en su salida y cada 2,5 m bajo él, con el techo en
+  trozos (las pilas lo cortan). Con **Gálibo** marcado en la configuración de la
+  [guitarra](../../herramientas-mdt/perfiles/guitarra.md), la guitarra da el gálibo; y la fila de los puntos del longitudinal
+  marca la entrada y la salida de cada paso (*E.PS1* y *S.PS1*, *E.T1* y *S.T1*).
 
-El resumen dice cuántos transversales hay, cuántos cortan alguna línea de la calzada y cuántos llevan terreno.
+El resumen dice cuántos transversales hay, cuántos cortan alguna línea de la calzada, cuántos llevan terreno y qué pasos
+superiores y túneles hay, con su gálibo mínimo.
 
 Límites: con el texto de la guitarra por defecto, de dos líneas a menos de 1 m (un arcén estrecho entre la línea de borde y el
 límite de la calzada) puede rotularse solo una. Un escalón, como un bordillo, se reparte en el ancho de una celda.

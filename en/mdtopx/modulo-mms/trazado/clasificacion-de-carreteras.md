@@ -325,8 +325,16 @@ Each road of the alignment carries its profiles, like that of the railway classi
   the ground points of the classified point cloud, in 25 cm cells: the carriageway, the shoulders, the ditches, the slopes and
   what the classification filled in under the cars. Where there are no ground points, as in a shadow, there is no terrain. With
   the terrain, the road also has volumes.
+* **Overpasses and tunnels**: where there is a ceiling over the axis (the underside of the deck measured by the vector data,
+  without its piers), there is a passage. One of 100 m or less is called *Paso superior N* (overpass); a longer one, *Túnel N*
+  (tunnel). The name carries its minimum clearance: the smallest one, every metre, between the underside and the grade line of
+  the carriageway (straight from one line to the next). Each one carries its ceiling in the longitudinal profile and cross
+  sections at its entry, at its exit and every 2.5 m under it, with the ceiling in pieces (the piers cut it). With
+  **Clearance** checked in the profile table settings, the profile table gives the clearance; and the points row of the
+  longitudinal profile marks the entry and the exit of each passage (*E.PS1* and *S.PS1*, *E.T1* and *S.T1*).
 
-The summary says how many cross sections there are, how many cross some carriageway line and how many have terrain.
+The summary says how many cross sections there are, how many cross some carriageway line, how many have terrain and which
+overpasses and tunnels there are, with their minimum clearance.
 
 Limits: with the default text of the profile table, of two lines less than 1 m apart (a narrow shoulder between the edge line
 and the carriageway limit) only one may be labelled. A step, such as a kerb, is spread over the width of a cell.
