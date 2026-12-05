@@ -139,3 +139,7 @@ El PK de cada fila es su distancia a lo largo de la línea (desde su principio) 
 
 * El PK no se toma todavía de un trazado (.VIA): es la distancia a lo largo de la línea más el PK inicial.
 * La catenaria que no está clasificada (o que lo está con otra clase) cuenta como obstáculo en el pantógrafo, salvo la que está a 10 cm de un hilo detectado.
+
+## Desde Python
+
+La misma medición, y el gálibo límite y el del pantógrafo de la Instrucción Ferroviaria de Gálibos calculados por fórmulas, están en el paquete de Python `mdtopx`: ver [Gálibos de ferrocarril](../../programacion/python/mdtopx-galibos-ferrocarril.md).

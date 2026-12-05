@@ -2971,6 +2971,7 @@
         * [Relieve e hidrología](mdtopx/programacion/python/mdtopx-relieve-hidrologia.md)
         * [Nubes de puntos](mdtopx/programacion/python/mdtopx-nubes.md)
         * [Cubicación de acopios](mdtopx/programacion/python/mdtopx-acopios.md)
+        * [Gálibos de ferrocarril](mdtopx/programacion/python/mdtopx-galibos-ferrocarril.md)
       * [mdtopx.io](mdtopx/programacion/python/mdtopx-io.md)
       * [mdtopx.io.pointcloud](mdtopx/programacion/python/mdtopx-io-pointcloud.md)
       * [mdtopx.io.vector](mdtopx/programacion/python/mdtopx-io-vector.md)
