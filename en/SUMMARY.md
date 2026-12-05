@@ -2625,6 +2625,7 @@
       * [Road document information](mdtopx/modulo-viales/general/informacion-del-documento-viales.md)
       * [Compute curves](mdtopx/modulo-viales/general/calcula-curvas.md)
       * [Label road](mdtopx/modulo-viales/general/rotular-vial.md)
+      * [Filter cross sections](mdtopx/modulo-viales/general/filtrar-transversales.md)
     * [Template cross sections](mdtopx/modulo-viales/secciones-tipo/README.md)
       * [Template list](mdtopx/modulo-viales/secciones-tipo/listado-secciones-tipo.md)
       * [Template cross section](mdtopx/modulo-viales/secciones-tipo/seccion-tipo.md)

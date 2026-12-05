@@ -2646,6 +2646,7 @@
       * [Información del documento viales](mdtopx/modulo-viales/general/informacion-del-documento-viales.md)
       * [Calcula curvas](mdtopx/modulo-viales/general/calcula-curvas.md)
       * [Rotular vial](mdtopx/modulo-viales/general/rotular-vial.md)
+      * [Filtrar transversales](mdtopx/modulo-viales/general/filtrar-transversales.md)
     * [Secciones Tipo](mdtopx/modulo-viales/secciones-tipo/README.md)
       * [Listado secciones tipo](mdtopx/modulo-viales/secciones-tipo/listado-secciones-tipo.md)
       * [Sección tipo](mdtopx/modulo-viales/secciones-tipo/seccion-tipo.md)
