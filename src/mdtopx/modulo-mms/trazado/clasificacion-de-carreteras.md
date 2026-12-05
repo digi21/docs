@@ -331,6 +331,18 @@ superiores y túneles hay, con su gálibo mínimo.
 Límites: con el texto de la guitarra por defecto, de dos líneas a menos de 1 m (un arcén estrecho entre la línea de borde y el
 límite de la calzada) puede rotularse solo una. Un escalón, como un bordillo, se reparte en el ancho de una celda.
 
+### Los códigos
+
+El trazado se dibuja con estos códigos (sus colores, los de la lista de códigos; un código que no está en ella sale gris):
+
+* **Planta**: el eje, *EJETRA*; con **Sección tipo** (Ver), el borde de la calzada, *BORCAL*, la separación de los carriles,
+  *SEPCAR*, y el borde del arcén, *BORARC*; las marcas y los textos de PK, los de **Rotular trazado**.
+* **Perfiles**: la rasante, el terreno y los techos de los pasos superiores y los túneles, los de la configuración de los perfiles.
+
+El panel de **Propiedades** del documento de viales los muestra en dos grupos, *Códigos existentes* (los que están en la lista de
+códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Uno que no está se da de alta, con su color, con el botón de añadir
+del panel. La lista de códigos distingue mayúsculas: un trazado hecho antes del 05/12/2026 tiene el eje con *EjeTra*.
+
 ## La base de datos del inventario
 
 Un fichero de texto con el formato de la [Base de datos MMS](base-de-datos-mms.md) de un vectorial: una cabecera y una fila por objeto, con las columnas siguientes. Con extensión .html o .htm, una página web con una tabla de las mismas columnas y los mismos valores, para abrirla con el navegador o con una hoja de cálculo.

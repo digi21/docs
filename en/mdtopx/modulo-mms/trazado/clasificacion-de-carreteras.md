@@ -339,6 +339,18 @@ overpasses and tunnels there are, with their minimum clearance.
 Limits: with the default text of the profile table, of two lines less than 1 m apart (a narrow shoulder between the edge line
 and the carriageway limit) only one may be labelled. A step, such as a kerb, is spread over the width of a cell.
 
+### The codes
+
+The alignment is drawn with these codes (their colours, those of the code list; a code that is not in it comes out grey):
+
+* **Plan**: the axis, *EJETRA*; with **Typical section** (View), the carriageway edge, *BORCAL*, the lane separation, *SEPCAR*, and
+  the shoulder edge, *BORARC*; the chainage marks and labels, those of **Label road**.
+* **Profiles**: the grade line, the terrain and the ceilings of the overpasses and tunnels, those of the profile settings.
+
+The **Properties** panel of the road document shows them in two groups, *Existing codes* (those in the code list) and *Not existing
+codes*, with what each one draws. One that is not in the list is added, with its colour, with the add button of the
+panel. The code list is case sensitive: an alignment made before 05/12/2026 has the axis with *EjeTra*.
+
 ## The inventory database
 
 A text file with the format of the [MMS database](base-de-datos-mms.md) of vector data: a header and one row per object, with the following columns. With extension .html or .htm, a web page with a table of the same columns and the same values, to open with the browser or with a spreadsheet.
