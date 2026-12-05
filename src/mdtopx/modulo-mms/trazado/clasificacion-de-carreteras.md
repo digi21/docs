@@ -79,12 +79,12 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 | Vectorial | Genera el vectorial en un documento nuevo. |
 | Trazado con su geometría (.VIA) | Con el vectorial, ajusta su eje y lo abre como trazado en un documento de viales nuevo. El botón **Parámetros…** abre el cuadro de [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con el tipo de vía carretera y el código del eje de la tabla de códigos; sus valores son los mismos que los de esa herramienta. |
 | Base de datos del inventario (BBDD MMS) | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web con la misma tabla. Se puede pedir sin el vectorial. |
-| Flechas y ceda el paso con la forma media de los del fichero | En el vectorial, cada flecha y cada ceda el paso con la forma media de los de su tipo en el fichero, si hay tres o más, en lugar de la figura de la norma. |
+| Flechas y ceda el paso con la forma medida en la nube (sin marcar: la figura de la norma) | En el vectorial, marcada, cada flecha y cada ceda el paso con la forma medida en la nube: la media de los de su tipo en el fichero, si hay tres o más. Sin marcar, con la figura de la norma 8.2-IC. |
 | Clases LiDAR... | La clase de cada elemento. Ver la tabla de abajo. |
 | Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver la tabla de abajo. |
 | Valores por defecto | Vuelve a los valores por defecto de las casillas del cuadro (no a los de las clases ni a los de los códigos, que tienen su propio botón en su tabla). |
 
-En **Vectorial de carreteras** solo están la trayectoria, el trazado, la base de datos, la casilla de la forma media y los
+En **Vectorial de carreteras** solo están la trayectoria, el trazado, la base de datos, la casilla de la forma medida y los
 botones de las clases y los códigos.
 
 ### Las clases
@@ -221,7 +221,7 @@ superficial (0,2 m² o más), se pone la flecha que mejor la explica. La de 16 m
 lado: es de salida si su ramal tiene pintura. Basta con que la pintura cubra una parte de la figura (la clasificación deja
 fuera de la marca vial parte de algunas), pero casi toda la de su alrededor tiene que caer dentro.
 
-Con la casilla de la forma media, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
+Con la casilla de la forma medida, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
 (puestos unos sobre otros; sin las de los demás carriles, con poca pintura), si hay tres o más; si no, con la figura de la
 norma.
 

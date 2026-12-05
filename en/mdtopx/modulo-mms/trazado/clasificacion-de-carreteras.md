@@ -80,12 +80,12 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 | Vector | Generates the vector data in a new document. |
 | Alignment with its geometry (.VIA) | With the vector data, fits its axis and opens it as an alignment in a new road document. The **Parameters…** button opens the dialog box of **Fit axis geometry**, with the road type of track and the axis code of the code table; its values are the same as those of that tool. |
 | Inventory database (MMS database) | Writes the inventory database to the file below (choose it with the **...** button): a .txt or, with extension .html or .htm, a web page with the same table. It can be requested without the vector data. |
-| Arrows and give way markings with the mean shape of those in the file | In the vector data, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
+| Arrows and give way markings with the shape measured in the point cloud (unchecked: the figure of the standard) | In the vector data, when checked, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
 | LiDAR classes... | The class of each element. See the table below. |
 | Vector codes... | The code of each element of the vector data and of the database. See the table below. |
 | Default values | Returns the check boxes of the dialog box to their default values (not the classes nor the codes, which have their own button in their table). |
 
-In **Road vector** there are only the trajectory, the alignment, the database, the mean shape check box and the buttons of the
+In **Road vector** there are only the trajectory, the alignment, the database, the measured shape check box and the buttons of the
 classes and of the codes.
 
 ### The classes
@@ -222,7 +222,7 @@ more), the arrow that best explains it is placed. The 16 m one can be straight o
 an exit arrow if its branch has paint. It is enough for the paint to cover part of the figure (the classification leaves part
 of some out of the road marking), but almost all the paint around it must fall inside.
 
-With the mean shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
+With the measured shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
 (laid one on top of the other; without those of the other lanes, with little paint), if there are three or more; otherwise,
 with the figure of the standard.
 
