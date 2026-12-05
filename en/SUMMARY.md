@@ -2744,7 +2744,7 @@
       * [Find points on walls](mdtopx/modulo-laser/buscar-puntos/buscar-puntos-en-paredes.md)
       * [Ground only](mdtopx/modulo-laser/buscar-puntos/solo-suelo.md)
       * [Magic Surface](mdtopx/modulo-laser/buscar-puntos/superficie-magica/README.md)
-        * [LiDAR codes](mdtopx/modulo-laser/buscar-puntos/superficie-magica/codigos-lidar.md)
+        * [LiDAR classes](mdtopx/modulo-laser/buscar-puntos/superficie-magica/codigos-lidar.md)
       * [Find neighbors](mdtopx/modulo-laser/buscar-puntos/buscar-vecinos.md)
       * [Find points by infrared](mdtopx/modulo-laser/buscar-puntos/buscar-puntos-segun-infrarrojo.md)
       * [Find gaps](mdtopx/modulo-laser/buscar-puntos/buscar-huecos.md)

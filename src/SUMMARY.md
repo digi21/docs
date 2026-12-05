@@ -2768,7 +2768,7 @@
       * [Buscar puntos en Paredes](mdtopx/modulo-laser/buscar-puntos/buscar-puntos-en-paredes.md)
       * [Solo Suelo](mdtopx/modulo-laser/buscar-puntos/solo-suelo.md)
       * [Superficie mágica](mdtopx/modulo-laser/buscar-puntos/superficie-magica/README.md)
-        * [Códigos LiDAR](mdtopx/modulo-laser/buscar-puntos/superficie-magica/codigos-lidar.md)
+        * [Clases LiDAR](mdtopx/modulo-laser/buscar-puntos/superficie-magica/codigos-lidar.md)
       * [Buscar vecinos](mdtopx/modulo-laser/buscar-puntos/buscar-vecinos.md)
       * [Buscar puntos según infrarrojo](mdtopx/modulo-laser/buscar-puntos/buscar-puntos-segun-infrarrojo.md)
       * [Buscar huecos](mdtopx/modulo-laser/buscar-puntos/buscar-huecos.md)
