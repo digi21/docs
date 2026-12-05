@@ -19,10 +19,10 @@ Hace falta la trayectoria del vehículo, o el eje de la línea, en cualquier for
 
 * **La clase de cada punto**, con las clases de la tabla de abajo.
 * **Puntos sintéticos** (opcional) en los huecos de los carriles (sobre el carril ajustado, como el del vectorial) y del suelo. Llevan la clase de lo que rellenan y la marca de punto sintético, de modo que en otra pasada se reconocen y se sustituyen.
-* **Objetos de «Editar objetos»**: uno por cada carril, traviesa, andén, muro, túnel, contracarril, poste de la catenaria (con su ménsula), hilo de la catenaria, mata de vegetación, techado, señal, piquete, baliza, caja de registro y armario. En un proyecto se guardan en el .OBJ de al lado de cada fichero.
-* **El vectorial** (opcional), en un documento nuevo: los ejes de los carriles y de las vías (ajustados: los dos carriles de cada vía, paralelos y sin quiebros, también por los huecos donde no se ven; un desvío o el extremo de un carril sin ver, como se siguieron), las traviesas y los contornos de los carriles y de las traviesas, la cara de los andenes hacia la vía (un plano vertical: su borde, a la cota de su superficie, y su pie), la coronación de los muros, los perfiles de los túneles, los contracarriles, los hilos de la catenaria, las péndolas, los postes (el prisma de su planta), las ménsulas, las conexiones transversales y el prisma de cada señal, piquete, baliza, caja de registro y armario (su planta abajo y arriba, y sus cuatro aristas).
+* **Objetos de «Editar objetos»**: uno por cada carril, traviesa, andén, muro, túnel, contracarril, poste de la catenaria (con su ménsula), hilo de la catenaria, mata de vegetación, techado, señal, piquete, baliza, caja de registro, armario y farola. En un proyecto se guardan en el .OBJ de al lado de cada fichero.
+* **El vectorial** (opcional), en un documento nuevo: los ejes de los carriles y de las vías (ajustados: los dos carriles de cada vía, paralelos y sin quiebros, también por los huecos donde no se ven; un desvío o el extremo de un carril sin ver, como se siguieron), las traviesas y los contornos de los carriles y de las traviesas, la cara de los andenes hacia la vía (un plano vertical: su borde, a la cota de su superficie, y su pie), la cara de los muros (un plano vertical: su coronación y su pie, que siguen la pendiente; el de un muro de andén, en su losa), los perfiles de los túneles, los contracarriles, los hilos de la catenaria, las péndolas, los postes (el prisma de su planta), las ménsulas, las conexiones transversales y el prisma de cada señal, piquete, baliza, caja de registro, armario y farola (su planta abajo y arriba, y sus cuatro aristas).
 * **El trazado** (opcional), en un documento de viales nuevo: la geometría de las vías, con su sección tipo y sus perfiles, como en [Ajustar geometría de eje](ajustar-geometria-de-eje.md).
-* **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o .htm, una página web): una fila por poste de la catenaria, pórtico, túnel, muro, señal, piquete, baliza, caja de registro, armario, andén, desvío y mata de vegetación cercana a la vía. Y en el fichero de al lado, con «_PK» antes de la extensión, una tabla por PK de cada vía con su ancho, su peralte, su entreeje, sus gálibos y la distancia a la vegetación. Ver [abajo](#la-base-de-datos-del-inventario).
+* **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o .htm, una página web): una fila por poste de la catenaria, pórtico, túnel, muro, señal, piquete, baliza, caja de registro, armario, farola, andén, desvío y mata de vegetación cercana a la vía. Y en el fichero de al lado, con «_PK» antes de la extensión, una tabla por PK de cada vía con su ancho, su peralte, su entreeje, sus gálibos y la distancia a la vegetación. Ver [abajo](#la-base-de-datos-del-inventario).
 
 ## El cuadro de diálogo
 
@@ -74,6 +74,7 @@ Por defecto, las del catálogo de clases de MDTopX. Cada elemento tiene que tene
 | Baliza | 116 |
 | Caja de registro de vía | 117 |
 | Armario de vía | 118 |
+| Farola | 81 |
 
 ### Los códigos del vectorial
 
@@ -85,7 +86,7 @@ Por defecto, las del catálogo de clases de MDTopX. Cada elemento tiene que tene
 | Contorno de carril | CONCAR |
 | Contorno de traviesa | CONTRA |
 | Cara de andén (su borde y su pie) | BANDEN |
-| Coronación de muro | MURO |
+| Cara de muro (su coronación y su pie) | MURO |
 | Perfiles de túnel | TUNEL |
 | Eje de contracarril | CCARRI |
 | Contorno de contracarril | CONCCA |
@@ -101,6 +102,7 @@ Por defecto, las del catálogo de clases de MDTopX. Cada elemento tiene que tene
 | Baliza | BALIZA |
 | Caja de registro de vía | CREGIS |
 | Armario de vía | ARMARI |
+| Farola | FAROLA |
 
 ## Los andenes
 
@@ -155,7 +157,7 @@ Los metros de una fila son los que tienen su centro de 5 m antes a 5 m después 
 
 ## Los postes de la catenaria
 
-Un poste es una columna llena de 1,5 a 5 m sobre el plano de la vía, a entre 1,2 y 4 m del eje de la vía más cercana y más alta que el hilo de contacto, con su ménsula hasta el hilo (el más cercano que va sobre una vía; en un desvío, si la ménsula sostiene también la catenaria de la otra vía, a 0,8 m o menos detrás de ese hilo, hasta ella). Sin ménsula, también es poste si tiene pegados (a 0,6 m o menos) dos cables de la catenaria o más, vistos en 20 m o más, es fino (su lado menor, de 0,45 m o menos) y no tiene una copa a su alrededor: los postes de los feeders, o uno con señales que lleva sus cables. También es poste, sin ménsula, uno en el que acaban dos hilos de la catenaria o más, vistos en 3 m o más, con su extremo a 1,5 m o menos de él y sin que sigan al otro lado (un árbol que tapa los cables no es un poste): un poste de anclaje o de compensación. Su equipo (lo unido a él a 1,2 m o menos, desde 0,5 m sobre el plano de la vía, y lo que cuelga debajo: los contrapesos y las ruedas; no lo pegado a él que no sube de 2,5 m y abarca más de 0,6 m, como un matorral, un seto o un armario) sale como poste, y sus riendas (también dos una sobre otra), como otros cables. Un poste sin ménsula pegado a él (un contrapeso que llena sus columnas) es el mismo poste. Un poste con ménsula en el que acaban dos hilos o más así, sin copa a su alrededor (uno de compensación que sostiene también la catenaria de otra vía), lleva también su equipo y sus riendas. Una farola o una señal alta pegadas a dos cables de la catenaria también salen poste.
+Un poste es una columna llena de 1,5 a 5 m sobre el plano de la vía, a entre 1,2 y 4 m del eje de la vía más cercana y más alta que el hilo de contacto, con su ménsula hasta el hilo (el más cercano que va sobre una vía; en un desvío, si la ménsula sostiene también la catenaria de la otra vía, a 0,8 m o menos detrás de ese hilo, hasta ella). Sin ménsula, también es poste si tiene pegados (a 0,6 m o menos) dos cables de la catenaria o más, vistos en 20 m o más, es fino (su lado menor, de 0,45 m o menos) y no tiene una copa a su alrededor: los postes de los feeders, o uno con señales que lleva sus cables. También es poste, sin ménsula, uno en el que acaban dos hilos de la catenaria o más, vistos en 3 m o más, con su extremo a 1,5 m o menos de él y sin que sigan al otro lado (un árbol que tapa los cables no es un poste): un poste de anclaje o de compensación. Su equipo (lo unido a él a 1,2 m o menos, desde 0,5 m sobre el plano de la vía, y lo que cuelga debajo: los contrapesos y las ruedas; no lo pegado a él que no sube de 2,5 m y abarca más de 0,6 m, como un matorral, un seto o un armario) sale como poste, y sus riendas (también dos una sobre otra), como otros cables. Un poste sin ménsula pegado a él (un contrapeso que llena sus columnas) es el mismo poste. Un poste con ménsula en el que acaban dos hilos o más así, sin copa a su alrededor (uno de compensación que sostiene también la catenaria de otra vía), lleva también su equipo y sus riendas. Una farola o una señal alta pegadas a dos cables de la catenaria también salen poste. Donde una vía se parte (en un paso entablado, con un carril enrasado que no se ve), su eje sigue, hasta 15 m, por el carril que se ve: el poste de ese tramo no se pierde.
 
 ## Las señales de la vía
 
@@ -189,6 +191,12 @@ La baliza, la caja de registro y el armario se clasifican enteros: lo que hay en
 No son objetos de la vía una mata de hierba (tiene pocos puntos por vóxel), una piedra, una mata redonda ni el pie de una pilona o de una papelera.
 
 Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale como señal pasa a sin clasificar, pero solo donde podría haber una señal de la vía (de 0,55 a 5,25 m del eje de una vía y hasta unos 7,5 m de alto). Lo que era piquete, baliza o caja de registro, en toda la franja donde se buscan.
+
+## Las farolas
+
+Es farola un poste fino (de 0,35 m o menos) de 3 m de alto o más sobre lo que pisa (en un andén, su losa), con un brazo arriba de 0,5 m o más (la luminaria) o de 9 m o más sin él, lejos de los postes de la catenaria y a 3,5 m o más del eje de cualquier vía (más cerca van los postes de la catenaria y las señales). No son farolas un árbol (su copa es gruesa), un pilar de una marquesina o de una estación bajo tierra (bajo un techado o la bóveda de un túnel, a 1 m o menos sobre su cima, o pegado a ellos) ni lo que va pegado a un muro.
+
+Lo que ya era farola (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale pasa a sin clasificar, pero solo en el corredor de las vías.
 
 ## La vegetación
 
