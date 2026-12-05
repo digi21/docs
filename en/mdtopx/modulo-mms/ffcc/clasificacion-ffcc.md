@@ -107,6 +107,8 @@ By default, those of the MDTopX class catalogue. Each element must have a class 
 
 A platform is a flat surface along the track, 0.4 to 1.4 m above the rail and 1.2 m wide or more and 20 m long or more, with its edge 5 m or less from the track axis. Its edge is searched from the track: a slot next to it, through which lower ground is seen, does not cut it, nor does what is seen under a platform overhanging its refuge; what is not a surface (a bush in front of the platform) is not platform. The face of the platform, from its edge to its foot, is platform. Its ends reach as far as its slab; at the border of a file, the platform continues in the next one.
 
+The wall at the outer edge of a platform (a wall 2 m high or more standing on its slab, along the track) is wall, also its top leaning outwards, even if something is seen behind it or the cloud ends at it.
+
 ## The catenary wires
 
 The pieces of the same wire of a track (the contact wire or the messenger wire) are joined into one even if there is an unseen stretch between them, if they match relative to the track (their stagger and their height above the running plane): the gap follows the track and passes through the points of the wire seen in it. A piece at a different height from the others is skipped; one running inside the joined contact wire, at another height, is another cable.

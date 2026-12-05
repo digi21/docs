@@ -106,6 +106,8 @@ Por defecto, las del catálogo de clases de MDTopX. Cada elemento tiene que tene
 
 Un andén es una superficie plana a lo largo de la vía, de 0,4 a 1,4 m sobre el carril y de 1,2 m de ancho o más y de 20 m de largo o más, con su borde a 5 m o menos del eje de la vía. Su borde se busca desde la vía: una ranura junto a él, por la que se ve más abajo, no lo corta, ni lo que se ve debajo de un andén volado sobre su refugio; lo que no es una superficie (una mata delante del andén) no es andén. La cara del andén, de su borde al pie, es andén. Sus extremos llegan hasta donde llega su losa; en el borde de un fichero, el andén sigue en el de al lado.
 
+El muro del borde de fuera de un andén (una pared de 2 m de alto o más sobre su losa, a lo largo de la vía) es muro, también su remate inclinado hacia fuera, aunque se vea algo detrás de él o la nube acabe en él.
+
 ## Los hilos de la catenaria
 
 Los trozos de un mismo hilo de una vía (el contacto o el sustentador) se unen en uno aunque entre ellos haya un tramo sin ver, si casan respecto a la vía (su descentramiento y su altura sobre el plano de rodadura): el hueco sigue la vía y pasa por los puntos del hilo que se ven en él. Un trozo a otra altura que los demás se salta; uno que va por dentro del contacto unido, a otra altura, es otro cable.
