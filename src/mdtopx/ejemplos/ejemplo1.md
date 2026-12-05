@@ -1,35 +1,46 @@
-# Ejemplo 1: Curvado a partir de una nube de puntos
+# Ejemplo 1: Curvado a partir de un taquimétrico
 <!-- id: ejemplo1 -->
 
 [Ejemplos](/mdtopx/ejemplos/)
 
+Este ejemplo se abre desde el botón **?**, opción **Ejemplos**. En el cuadro de los ejemplos, el botón **Abrir datos iniciales** abre los ficheros de la carpeta *datos* y el botón **Abrir resultados esperados** abre los de la carpeta *resultados*.
+
+* Categoría: Curvado.
+* Nivel: Básico.
+* Duración: 5 minutos.
+
 ## Objetivo
 
-Obtener el curvado de una zona a partir de un taquimétrico.
+Obtener las curvas de nivel de una zona a partir de los puntos de un levantamiento taquimétrico, recortadas por el límite de la zona.
 
 ## Ficheros iniciales
 
-* RADIA.PTS: Fichero con formato TopCal, y con los puntos tomados en un taquimétrico de cuya zona se quiere obtener un curvado.
-* LIMITE.DXF: Fichero con formato DXF de AutoCad, con el límite de la zona que se quiere curvar. Está compuesto simplemente por una línea cerrada.
+En la carpeta *datos*:
+
+* *Radia.pts*: puntos del taquimétrico en formato TopCal.
+* *limite.DXF*: límite de la zona que se quiere curvar. Es una línea cerrada.
 
 ## Proceso
 
-* Cargar el fichero RADIA.PTS en pantalla. Para ello utilice la orden [Abrir](../operaciones-con-archivos/abrir-archivo.md) del menú del [Botón MDTopX](../introduccion/boton-de-mdtopx.md), seleccionando el tipo de archivos TopCal.
-* En pantalla se podrá ver una nube de puntos con dos textos indicando el número y la cota.
-* Llamar a la orden [Triangulación](../como/como-triangulacion.md) de la ficha de herramientas [Herramientas MDT](/mdtopx/herramientas-mdt/), que generará un modelo digital del terreno con los datos tomados en el taquimétrico. El fichero sólo está compuesto por puntos, por lo que no tendrá líneas de ruptura. Se genera un modelo digital compuesto por multitud de triángulos visibles en pantalla.
+1. Abra los datos iniciales con el botón **Abrir datos iniciales**. Se abren dos ventanas: los puntos (*Radia.pts*) y el límite (*limite.DXF*). Active la ventana de *Radia.pts*.
+2. Triangule los puntos: pestaña **Herramientas MDT**, grupo **TIN**, botón **Triangular**. Los puntos no tienen líneas de ruptura, así que basta con aceptar el cuadro. Se crea un modelo digital del terreno con multitud de triángulos. Vea [Triangulación](../como/como-triangulacion.md).
 
-![cuadro de diálogo Triangulación](../../images/pantalla1-ejemplo1.jpg)
+   ![cuadro de diálogo Triangulación](../../images/pantalla1-ejemplo1.jpg)
 
-* Con este archivo activo, llamar a la orden [Curvado](../como/como-curvado.md) de la ficha de herramientas [Herramientas MDT](/mdtopx/herramientas-mdt/). En el campo fichero con límite se deberá introducir el nombre del fichero DXF que contenía el límite de la zona a curvar. Se genera un curvado que se podrá salvar posteriormente en el formato deseado.
+3. Con la ventana de la triangulación activa, calcule el curvado: pestaña **Herramientas MDT**, grupo **Productos civil**, botón **Curvado**. Indique la equidistancia y, como límite, el fichero *limite.DXF* de la carpeta *datos*. Vea [Curvado](../como/como-curvado.md).
 
-![cuadro de diálogo Curvado](../../images/pantalla4-ejemplo1.jpg)
+   ![cuadro de diálogo Curvado](../../images/pantalla4-ejemplo1.jpg)
 
-## Ficheros resultantes
+4. Compare su curvado con el resultado esperado (botón **Abrir resultados esperados**). Puede guardarlo en BIN, DXF o DGN.
 
-* TRIANGULACION DE RADIA: Fichero con el modelo digital del terreno y formato propio de MDTop.
+## Resultados esperados
 
-![fichero con triangulación](../../images/pantalla3-ejemplo1.jpg)
+* *Triangulación de Radia*: el modelo digital del terreno, en el formato propio de MDTopX.
 
-* CURVADO DE TRIANGULACION DE RADIA: Fichero con formato dibujo con las curvas de nivel. Este archivo podrá ser salvado para su edición en formato BIN de DIGI, DXF de AutoCad o DGN de MicroStation.
+  ![triangulación de Radia](../../images/pantalla3-ejemplo1.jpg)
 
-![fichero con curvado](../../images/pantalla5-ejemplo1.jpg)
+* *Curvado de Triangulación de Radia*: las curvas de nivel dentro del límite.
+
+  ![curvado de la triangulación de Radia](../../images/pantalla5-ejemplo1.jpg)
+
+En la carpeta *resultados* está el curvado esperado: *Curvado de Triangulación de Radia.BIN*.

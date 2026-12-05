@@ -1,34 +1,40 @@
-# Example 6: Calculate a platform
+# Example 6: Calculation of a platform with its slopes
 <!-- id: ejemplo-6-calculo-de-una-plataforma -->
-<!-- origen: e12bc93c15aa921bdca9ee572ba444226106a591 -->
+<!-- origen: d9dd0905de88f90cd9cb2206f9a1af401886ec2d -->
 
 [Examples](/mdtopx/ejemplos/)
 
+This example is opened from the help button **?**, option **Examples**. In the examples dialog box, the **Open initial data** button opens the terrain in the *datos* folder. This example has no results to compare with: you obtain them by following the process.
+
+* Category: Civil engineering.
+* Level: Intermediate.
+* Duration: 10 minutes.
+
 ## Objective
 
-Generate the digital model of a platform projected onto the original digital terrain model.
+Project a platform (earthwork pad) onto the digital terrain model, with slopes and berms, and calculate the earthwork volumes.
 
-## Input file
+## Initial files
 
-* Terreno original.mdt: MDT file containing the original terrain model.
-* límite explanacion.bin: BIN file containing the platform boundary.
+In the *datos* folder:
 
-## Procedure
+* *Terreno original.MDT*: the digital model of the original terrain.
+* *limite explanacion.bin*: the boundary of the platform, in Digi BIN format.
 
-* Load terreno original.mdt using [Open](../operaciones-con-archivos/abrir-archivo.md) from the [MDTopX button](../introduccion/boton-de-mdtopx.md), selecting MDT files.
-* Run [Platforms](../herramientas-mdt/plataformas.md) on the [DTM tools](/mdtopx/herramientas-mdt/) tab. Set límite explanacion.bin as the platform file.
-* Specify that the file contains the platform boundary.
-* Specify cut 1-2 and fill 1-2. For both, include a half-meter-wide berm every 4 meters.
-* Enable volume calculation.
+## Process
 
-![Platforms dialog](../../images/image-180.png)
+1. Open the terrain with the **Open initial data** button.
+2. Calculate the platform: **DTM tools** tab, **Civil products** group, **Platforms** button. Enter *limite explanacion.bin*, in the *datos* folder, as the platform file, and indicate that it is the boundary of the platform. See [Platforms](../herramientas-mdt/plataformas.md).
+3. In the same dialog box, set a 1-2 slope in cut and in fill, with a berm half a metre wide every 4 metres in both, and turn on the volume calculation.
 
-## Output files
+   ![Platforms dialog box](../../images/image-180.png)
 
-* Plataforma de Terreno original.mdt: MDTop native file containing the digital terrain model with the projected platform. Not included to save space.
+## Expected results
 
-![Platform on original terrain](../../images/image-181.png)
+* *Plataforma de Terreno original*: the digital model with the platform and its slopes.
 
-* Cubicacion de Plataforma de Terreno original.mdt: MDTop native volume calculation comparing the original and projected DTMs. Not included to save space.
+  ![Platform on the original terrain](../../images/image-181.png)
 
-![Platform volume calculation](../../images/image-182.png)
+* *Cubicación de Plataforma de Terreno original*: the comparison with the original terrain (cut and fill).
+
+  ![Volumes of the platform](../../images/image-182.png)

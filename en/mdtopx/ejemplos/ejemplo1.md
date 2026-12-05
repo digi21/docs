@@ -1,36 +1,47 @@
-# Example 1: Contouring from a point cloud
+# Example 1: Contouring from a tacheometric survey
 <!-- id: ejemplo1 -->
-<!-- origen: d59b62f4044abbe6e1451d79845f790961e3dce2 -->
+<!-- origen: f00a7e2d69d22df919f2ef16b3578810152290ca -->
 
 [Examples](/mdtopx/ejemplos/)
 
+This example is opened from the help button **?**, option **Examples**. In the examples dialog box, the **Open initial data** button opens the files in the *datos* folder and the **Open expected results** button opens those in the *resultados* folder.
+
+* Category: Contouring.
+* Level: Basic.
+* Duration: 5 minutes.
+
 ## Objective
 
-Generate contours for an area from a tachymetric survey.
+Obtain the contour lines of an area from the points of a tacheometric survey, clipped by the boundary of the area.
 
-## Input files
+## Initial files
 
-* RADIA.PTS: TopCal file containing surveyed points in the area to contour.
-* LIMITE.DXF: AutoCad DXF file containing the area's boundary as a single closed line.
+In the *datos* folder:
 
-## Procedure
+* *Radia.pts*: the survey points in TopCal format.
+* *limite.DXF*: the boundary of the area to contour. It is a closed line.
 
-* Load RADIA.PTS using [Open](../operaciones-con-archivos/abrir-archivo.md) from the [MDTopX button](../introduccion/boton-de-mdtopx.md), selecting TopCal files.
-* The screen displays a point cloud with two text labels for each point: its number and elevation.
-* Run [Triangulate](../como/como-triangulacion.md) on the [DTM tools](/mdtopx/herramientas-mdt/) tab to generate a digital terrain model from the survey. The file contains only points, so there are no breaklines. The resulting digital model contains many triangles visible on screen.
+## Process
 
-![Triangulation dialog](../../images/pantalla1-ejemplo1.jpg)
+1. Open the initial data with the **Open initial data** button. Two windows open: the points (*Radia.pts*) and the boundary (*limite.DXF*). Activate the *Radia.pts* window.
+2. Triangulate the points: **DTM tools** tab, **TIN** group, **Triangulate** button. The points have no breaklines, so just accept the dialog box. A digital terrain model with many triangles is created. See [Triangulation](../como/como-triangulacion.md).
 
-* With this file active, run [Contours](../como/como-curvado.md) on the [DTM tools](/mdtopx/herramientas-mdt/) tab. For the boundary file, enter the DXF containing the area boundary. The resulting contours can be saved in your chosen format.
+   ![Triangulation dialog box](../../images/pantalla1-ejemplo1.jpg)
 
-![Contouring dialog](../../images/pantalla4-ejemplo1.jpg)
+3. With the triangulation window active, calculate the contours: **DTM tools** tab, **Civil products** group, **Contours** button. Enter the contour interval and, as the boundary, the *limite.DXF* file in the *datos* folder. See [Contouring](../como/como-curvado.md).
 
-## Output files
+   ![Contouring dialog box](../../images/pantalla4-ejemplo1.jpg)
 
-* TRIANGULACION DE RADIA: digital terrain model in MDTop's native format.
+4. Compare your contours with the expected result (**Open expected results** button). You can save them as BIN, DXF or DGN.
 
-![Triangulation file](../../images/pantalla3-ejemplo1.jpg)
+## Expected results
 
-* CURVADO DE TRIANGULACION DE RADIA: drawing file containing contour lines. Save it for editing as DIGI BIN, AutoCad DXF or MicroStation DGN.
+* *Triangulación de Radia*: the digital terrain model, in the native MDTopX format.
 
-![Contour file](../../images/pantalla5-ejemplo1.jpg)
+  ![Triangulation of Radia](../../images/pantalla3-ejemplo1.jpg)
+
+* *Curvado de Triangulación de Radia*: the contour lines inside the boundary.
+
+  ![Contours of the triangulation of Radia](../../images/pantalla5-ejemplo1.jpg)
+
+The *resultados* folder contains the expected contours: *Curvado de Triangulación de Radia.BIN*.

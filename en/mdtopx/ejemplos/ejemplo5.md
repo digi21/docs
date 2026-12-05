@@ -1,34 +1,42 @@
-# Example 5: Contouring from existing contours
+# Example 5: Denser contours from existing contours
 <!-- id: ejemplo5 -->
-<!-- origen: b0cc0c5e75775b06be024b7fabd062a355062ad9 -->
+<!-- origen: 77b745ce27c1337e55ec3e109917ff65856cfd0a -->
 
 [Examples](/mdtopx/ejemplos/)
 
+This example is opened from the help button **?**, option **Examples**. In the examples dialog box, the **Open initial data** button opens the file in the *datos* folder. This example has no results to compare with: you obtain them by following the process.
+
+* Category: Contouring.
+* Level: Basic.
+* Duration: 5 minutes.
+
 ## Objective
 
-Generate five-meter contours for an area compiled using only five- and twenty-five-meter contours.
+Obtain the contours of an area with a 5 metre interval from a photogrammetric plot that only has contours every 25 metres.
 
-## Input file
+## Initial file
 
-* 78.BIN: DIGI BIN file containing photogrammetric compilation.
+In the *datos* folder:
 
-## Procedure
+* *78.bin*: the photogrammetric plot, in Digi BIN format.
 
-* Load 78.BIN using [Open](../operaciones-con-archivos/abrir-archivo.md) from the [MDTopX button](../introduccion/boton-de-mdtopx.md), selecting DIGI files.
-* Run [Triangulate](../como/como-triangulacion.md) on the [DTM tools](/mdtopx/herramientas-mdt/) tab to generate a digital terrain model from the mapping. Select which lines are breaklines and which lines to use to calculate the model.
+## Process
 
-![Triangulation dialog](../../images/pantalla1-ejemplo5.jpg)
+1. Open the initial data with the **Open initial data** button.
+2. Triangulate the plot: **DTM tools** tab, **TIN** group, **Triangulate** button. In the dialog box you can choose which lines are breaklines and which ones go into the model. See [Triangulation](../como/como-triangulacion.md).
 
-* Run [Contours](../como/como-curvado.md) on the [DTM tools](../fichas-de-herramientas/ficha-de-herramientas-mdt/) tab and set the output contour interval to five meters.
+   ![Triangulation dialog box](../../images/pantalla1-ejemplo5.jpg)
 
-![Contouring dialog](../../images/pantalla3-ejemplo5.jpg)
+3. With the triangulation active, calculate the contours: **DTM tools** tab, **Civil products** group, **Contours** button, with a 5 metre interval. See [Contouring](../como/como-curvado.md).
 
-## Output files
+   ![Contouring dialog box](../../images/pantalla3-ejemplo5.jpg)
 
-* TRIANGULACION DE 78.MDT: digital terrain model in MDTop's native format. Not included to save space.
+## Expected results
 
-![Triangulation file](../../images/pantalla2-ejemplo5.jpg)
+* *Triangulación de 78*: the digital terrain model.
 
-* CURVADO DE 78: drawing containing the new contours. Save it for editing as DIGI BIN, AutoCad DXF or MicroStation DGN.
+  ![Triangulation of 78](../../images/pantalla2-ejemplo5.jpg)
 
-![Contour file](../../images/pantalla4-ejemplo5.jpg)
+* *Curvado de Triangulación de 78*: the contours every 5 metres, which follow the 25 metre contours of the plot. You can save them as BIN, DXF or DGN.
+
+  ![Contours every 5 metres](../../images/pantalla4-ejemplo5.jpg)
