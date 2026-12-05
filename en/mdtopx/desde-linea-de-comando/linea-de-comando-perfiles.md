@@ -1,6 +1,6 @@
 # Profiles
 <!-- id: linea-de-comando-perfiles -->
-<!-- origen: 0d4fc4e2220d5cc7be84dcef122fb278e0222739 -->
+<!-- origen: edf35910ae5d16dae2d113cbda947775036d3e6b -->
 
 [Profiles](/mdtopx/como/como-perfiles.md)
 
@@ -121,6 +121,8 @@ The following fields, with the **Transversal\_** prefix, configure cross profile
 * **Transversal\_EscalaVertical**: Cross profile vertical scale denominator. Default: 500.
 
 MDTopX reads the data band, presentation and projection type of cross profiles from the **Guitarra\_**, **Presenta\_** and **Tipo\_** fields, the same ones that longitudinal profiles use. MDTopX does not read fields with the **Transversal\_Guitarra\_**, **Transversal\_Presenta\_** or **Transversal\_Tipo\_** prefix.
+
+If a profile falls partly outside the limits of the digital model, MDTopX calculates it anyway (as when answering **Yes** to the question that the interface asks), writes the warning to MDTopX.LOG and ends with exit code 2.
 
 If the file omits a field, MDTopX uses the value stored in its preferences. On an installation with no stored preferences, that value is the default shown for each field.
 

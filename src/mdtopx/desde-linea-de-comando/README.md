@@ -61,7 +61,7 @@ Con una orden de MDTopX de esta página, el proceso `MDTopX.exe` termina con un 
 | --- | --- | --- |
 | 0 | MDTopX no ha registrado ningún error ni aviso. | La orden ha terminado sin que MDTopX registre errores ni avisos. |
 | 1 | MDTopX ha registrado algún error. | Faltan argumentos obligatorios. La licencia no es válida. MDTopX no puede abrir el archivo de entrada, incluido un patrón con comodines sin ninguna coincidencia. La orden es `/ORTOFOTO`. Hay un error de lectura, de escritura o de cálculo. `/AGREGA` no ha unido ningún archivo. La orden no corresponde al tipo del archivo de entrada (por ejemplo, `/TRI` sobre un archivo MDT). Falla el arranque de MDTopX antes de que empiece la orden. |
-| 2 | MDTopX ha registrado algún aviso y ningún error. | `/AGREGA` ha unido algún archivo y no ha unido otro. `/REF` no ha podido cargar alguna referencia. |
+| 2 | MDTopX ha registrado algún aviso y ningún error. | `/AGREGA` ha unido algún archivo y no ha unido otro. `/REF` no ha podido cargar alguna referencia. `/PER` o `/CUB` han calculado perfiles que se salen en parte de los límites del modelo digital. |
 
 * Si MDTopX ha registrado errores y avisos, el código es 1.
 * Los mensajes informativos no cambian el código. Tampoco lo cambian los avisos de licencia del arranque (fin del soporte técnico y fin del alquiler), porque MDTopX los escribe antes de empezar a ejecutar la orden.
