@@ -208,8 +208,16 @@ To distribute the address to many computers, use the `SERVIDOR_LICENCIAS` proper
 If the `SERVIDOR_LICENCIAS` property is specified, the Digi3D.AI installer writes the `ServidorLocal` registry value during the installation. To configure the server address when deploying Digi3D.AI through group policies, use this property. Run the following command in a console opened with **Run as administrator**:
 
 ```powershell
-msiexec /i SetupDigi3DAIx64_en-US.msi SERVIDOR_LICENCIAS=http://server:21021
+msiexec /i SetupDigi3DAIx64.msi SERVIDOR_LICENCIAS=http://server:21021
 ```
+
+The `SetupDigi3DAIx64.msi` package installs Digi3D.AI in Spanish. To install Digi3D.AI in English, add `TRANSFORMS=:1033`, which applies the English language transform contained in the package itself:
+
+```powershell
+msiexec /i SetupDigi3DAIx64.msi TRANSFORMS=:1033 SERVIDOR_LICENCIAS=http://server:21021
+```
+
+To upgrade with `msiexec` a Digi3D.AI installed in English, also specify `TRANSFORMS=:1033`; without that property, the new version is installed in Spanish.
 
 * The installer writes the address as it is, without checking or correcting it. The server address has to start with `http://` or `https://` and cannot include a path (one trailing slash is accepted); Digi3D.AI, MDTopX and Topcal21 reject the value if it does not have that format.
 * If you omit the property, the installer does not change the `ServidorLocal` value.

@@ -207,8 +207,16 @@ Para distribuir la dirección a muchos ordenadores, usa la propiedad `SERVIDOR_L
 Si se indica la propiedad `SERVIDOR_LICENCIAS`, el instalador de Digi3D.AI escribe el valor `ServidorLocal` del registro durante la instalación. Para configurar la dirección del servidor al desplegar Digi3D.AI mediante directivas de grupo, usa esta propiedad. Ejecuta el siguiente comando en una consola abierta con **Ejecutar como administrador**:
 
 ```powershell
-msiexec /i SetupDigi3DAIx64_es-ES.msi SERVIDOR_LICENCIAS=http://servidor:21021
+msiexec /i SetupDigi3DAIx64.msi SERVIDOR_LICENCIAS=http://servidor:21021
 ```
+
+El paquete `SetupDigi3DAIx64.msi` instala Digi3D.AI en español. Para instalar Digi3D.AI en inglés, añade `TRANSFORMS=:1033`, que aplica la transformación de idioma inglesa que contiene el propio paquete:
+
+```powershell
+msiexec /i SetupDigi3DAIx64.msi TRANSFORMS=:1033 SERVIDOR_LICENCIAS=http://servidor:21021
+```
+
+Para actualizar con `msiexec` un Digi3D.AI instalado en inglés, indica también `TRANSFORMS=:1033`; sin esa propiedad, la versión nueva se instala en español.
 
 * El instalador escribe la dirección tal cual, sin comprobarla ni corregirla. La dirección del servidor tiene que empezar por `http://` o `https://` y no puede llevar ruta (se admite una barra final); Digi3D.AI, MDTopX y Topcal21 rechazan el valor si no cumple ese formato.
 * Si omites la propiedad, el instalador no cambia el valor `ServidorLocal`.
