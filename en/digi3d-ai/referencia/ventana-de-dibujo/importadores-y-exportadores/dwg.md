@@ -71,6 +71,20 @@ The reference system is saved in a `.prj` file with the same name as the drawing
 
 ### Polygons and hatches
 
+How a polygon is written depends on the code's **Fill** property, in the **Style properties** category of the [Codes](../../editor-de-tablas-de-codigos/pestanas/codigos/README.md) tab of the code table editor. A code with no fill color or texture in the code table has **Fill** = **No fill**.
+
+#### Fill = No fill
+
+A polygon, or a complex element containing only polygons, is written as closed polylines, with no hatch, on the layer specified by the code translation:
+
+- Each exterior ring and each hole is written as its own closed polyline. A complex element containing only polygons is written as the polylines of all its polygons, on the complex element code's layer.
+- If all vertices of the ring have the same Z, the ring is written as a closed lightweight polyline (LWPOLYLINE) with that Z as its elevation. If the ring's vertices have different Z values, the exporter writes the ring as a closed 3D polyline (POLYLINE) with each vertex's Z. The exporter compares vertex Z values separately for each ring.
+- The **Polygons with non-constant Z** property does not apply, and no non-constant Z warnings are displayed.
+- A polygon whose exterior ring or any hole has fewer than three vertices is not written, and an error is reported.
+- When the file is read, each polyline is a closed line, not a polygon: holes and complex elements are not rebuilt.
+
+#### Fill = Color or Texture
+
 Each polygon is written as a non-associative solid-fill (`SOLID`) hatch (HATCH), on the layer specified by the code translation and with the layer's color:
 
 - Each exterior ring is one hatch loop, and each hole is another.
@@ -92,7 +106,7 @@ A single exterior loop produces a polygon with its holes. Several exterior loops
 
 ### Polygons with non-constant Z
 
-In the code table editor, the [Codes](../../editor-de-tablas-de-codigos/pestanas/codigos/README.md) tab shows **Polygons with non-constant Z** for each code, under **AutoCAD file (\*.dwg) importer/exporter**. This property determines how `.dwg` and `.dxf` files store polygons with that code, and complex elements containing only polygons, when their vertices do not all have the same Z. Vertices in exterior rings and holes of all polygons are compared, without tolerance.
+In the code table editor, the [Codes](../../editor-de-tablas-de-codigos/pestanas/codigos/README.md) tab shows **Polygons with non-constant Z** for each code, under **AutoCAD file (\*.dwg) importer/exporter**. The **Polygons with non-constant Z** property determines how `.dwg` and `.dxf` files store polygons with that code, and complex elements containing only polygons, when their vertices do not all have the same Z and the code's **Fill** property is not **No fill**. Vertices in exterior rings and holes of all polygons are compared, without tolerance.
 
 | Value | Value in the code table file | What is written |
 | :--- | :--- | :--- |
@@ -100,7 +114,7 @@ In the code table editor, the [Codes](../../editor-de-tablas-de-codigos/pestanas
 | Closed 3D polyline | `Polyline3D` | A closed 3D polyline (POLYLINE) with the Z of each exterior ring vertex. Reading the file produces a closed line, not a polygon. A polyline cannot contain holes or multiple exterior rings, so a polygon with holes and a complex element of several polygons are written as flat hatches. The first time this happens with a code while Digi3D.AI is open, Digi3D.AI displays a warning: “The polygons with holes and the complexes of several polygons with the code *code* whose vertices do not all have the same Z are saved as a hatch, which is flat: the hatch takes the Z of the first vertex. […]”. |
 | Do not export | `Reject` | The entity is not written, and an error is reported: “Unable to save in a DWG/DXF file the polygon with the code *code*: its vertices do not all have the same Z, and the code parameters indicate not to export it.” |
 
-A polygon whose vertices all have the same Z is always written as a hatch, regardless of this property.
+A polygon whose vertices all have the same Z and whose **Fill** is not **No fill** is always written as a hatch, regardless of the **Polygons with non-constant Z** value. With **Fill** = **No fill**, **Polygons with non-constant Z** does not apply (see *Fill = No fill* in *Polygons and hatches*).
 
 In the code table file, the property is the `<iodwg:polygon nonConstantZ="..."/>` element within `<iodwg:transform>`. A code table without this element uses **Flat hatch**.
 

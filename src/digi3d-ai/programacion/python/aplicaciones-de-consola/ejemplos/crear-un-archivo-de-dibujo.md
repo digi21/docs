@@ -84,7 +84,7 @@ print(f"{writer.written} entidades escritas, {writer.rejected} rechazadas")
 ```
 
 `add` devuelve `False` cuando la geometría no se escribe. Aquí se escriben todas: el exportador de
-DXF escribe el polígono como un sombreado (HATCH). `version=7` escribe un DXF de AutoCAD 2013.
+DXF escribe el polígono como una polilínea 3D cerrada, porque sin tabla de códigos ningún código tiene relleno. `version=7` escribe un DXF de AutoCAD 2013.
 
 ## Revisar los avisos del exportador
 

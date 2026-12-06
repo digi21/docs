@@ -50,8 +50,9 @@ Parameters from `version` onwards are DWG's [IMPORTATION_PARAMETERS](/digi3d-ai/
 
 Exporter behavior:
 
-- Writes each `Polygon` as a solid-fill hatch (HATCH): one loop for its boundary and one per hole. The hatch is flat: all vertices take the first vertex's Z (third example); `warnings` reports this once per code per Python process. The code's DWG **Polygons with non-constant Z** property (`<iodwg:polygon nonConstantZ="..."/>`) can write these polygons as closed 3D polylines (without holes and not in a multi-polygon `Complex`) or omit them; see [AutoCAD DWG files](/digi3d-ai/referencia/ventana-de-dibujo/importadores-y-exportadores/dwg.md).
-- Writes a polygon-only `Complex` as one hatch (fourth example), on the `Complex` code's layer: every part has that code when read back. A `Complex` with other geometries is not written: `add` returns `False` and `warnings` records the error.
+- If the code's **Fill** property is **No fill**, writes each ring of a `Polygon` (the boundary and each hole) and of each part of a `Complex` as a closed polyline, with no hatch: a lightweight polyline (LWPOLYLINE) with the ring's Z as its elevation if all its vertices have the same Z, and a 3D polyline (POLYLINE) otherwise. When the file is read, each polyline is a closed `Line`, not a `Polygon` (third and fourth examples). Without a code table (`digitab=None`), no code has a fill, so the exporter writes each ring of every polygon as a closed polyline. See [AutoCAD DWG files](/digi3d-ai/referencia/ventana-de-dibujo/importadores-y-exportadores/dwg.md#polygons-and-hatches).
+- With **Fill** other than **No fill**, writes each `Polygon` as a solid-fill hatch (HATCH): one loop for its boundary and one per hole. The hatch is flat: all vertices take the first vertex's Z; `warnings` reports this once per code per Python process. The code's DWG **Polygons with non-constant Z** property (`<iodwg:polygon nonConstantZ="..."/>`) can write `Polygon` geometries whose vertices have different Z values as closed 3D polylines (without holes and not in a multi-polygon `Complex`) or omit them; see [AutoCAD DWG files](/digi3d-ai/referencia/ventana-de-dibujo/importadores-y-exportadores/dwg.md).
+- With **Fill** other than **No fill**, writes a polygon-only `Complex` as one hatch, on the `Complex` code's layer: every part has that code when read back. A `Complex` with other geometries is not written: `add` returns `False` and `warnings` records the error.
 - Does not write a polygon with a ring of fewer than three vertices, or a geometry that would be read back as different polygons: overlapping `Complex` parts, a part inside another but outside its holes, or a hole outside its polygon. `add` returns `False`.
 - Omits geometries whose code disables export in the code table.
 - Without `iodwg:transform`, writes each code on a layer named after it and reports this in `warnings`.
@@ -85,7 +86,7 @@ True
 4 escritas, 0 rechazadas
 ```
 
-The polygon is written as a hatch.
+No code has a fill (there is no code table), so the polygon is written as a closed polyline. The polygon's vertices have different Z values (650, 652 and 655), so it is a 3D polyline (POLYLINE).
 
 ### Read and count by layer and type
 
@@ -104,7 +105,7 @@ for (capa, tipo), n in sorted(conteo.items()):
 
 ```
 010123 Point 1
-020402 Polygon 1
+020402 Line 1
 020402 Text 1
 040645 Line 1
 ```
@@ -114,7 +115,7 @@ for (capa, tipo), n in sorted(conteo.items()):
 ```python
 import digi21.io.bindouble as bind
 import digi21.io.dwg as dwg
-from digi21.base import Polygon
+from digi21.base import Line
 
 origen = bind.open("parcelas.bind")
 with dwg.create("parcelas-convertido.dwg", crs=origen.crs) as writer:
@@ -124,16 +125,16 @@ with dwg.create("parcelas-convertido.dwg", crs=origen.crs) as writer:
 print(writer.written, "escritas,", writer.rejected, "rechazadas")
 
 for geometry in dwg.open("parcelas-convertido.dwg"):
-    if isinstance(geometry, Polygon):
-        print("Polygon:", [tuple(v) for v in geometry])
+    if isinstance(geometry, Line) and geometry.closed:
+        print("Línea cerrada:", [tuple(v) for v in geometry])
 ```
 
 ```
 4 escritas, 0 rechazadas
-Polygon: [(500000.0, 4400000.0, 650.0), (500100.0, 4400000.0, 650.0), (500100.0, 4400080.0, 650.0), (500000.0, 4400000.0, 650.0)]
+Línea cerrada: [(500000.0, 4400000.0, 650.0), (500100.0, 4400000.0, 652.0), (500100.0, 4400080.0, 655.0), (500000.0, 4400000.0, 650.0)]
 ```
 
-`parcelas.bind` is created by the first [digi21.io.bindouble](bindouble.md) example. The source polygon has Z values 650, 652 and 655; the hatch is flat, so every vertex takes the first vertex's Z when read back.
+`parcelas.bind` is created by the first [digi21.io.bindouble](bindouble.md) example. The source polygon has Z values 650, 652 and 655. Without a code table, the exporter writes the source polygon as a closed 3D polyline that preserves each vertex's Z. The importer reads the resulting polyline as a closed `Line`, not a `Polygon`.
 
 ### Write a polygon with a hole and an island
 
@@ -153,19 +154,17 @@ with dwg.create("manzana.dwg", crs="EPSG:25830") as writer:
     print(writer.add(parcela))
 
 for geometry in dwg.open("manzana.dwg"):
-    print(type(geometry).__name__)
-    for parte in geometry.geometries:
-        print(" ", type(parte).__name__, "con", len(list(parte.holes)), "huecos")
+    print(type(geometry).__name__, "cerrada" if geometry.closed else "abierta", len(geometry), "vértices")
 ```
 
 ```
 True
-Complex
-  Polygon con 1 huecos
-  Polygon con 0 huecos
+Line cerrada 5 vértices
+Line cerrada 5 vértices
+Line cerrada 5 vértices
 ```
 
-The complex element becomes one hatch with three loops. On reading, the courtyard loop lies inside the block's hole, so it forms another exterior: the result is a `Complex` with two polygons.
+Without a code table, the complex element is written as three closed polylines: the block's boundary, its hole and the courtyard. The vertices of all three polylines have Z 10, so each polyline is a lightweight polyline (LWPOLYLINE) with elevation 10. When read back, each polyline is a closed `Line` with five vertices (the polyline's four plus the closing one): neither the `Polygon` with a hole nor the `Complex` is rebuilt. With a code whose fill is not **No fill**, the complex element is written as one hatch with three loops. When reading the hatch, the importer interprets the courtyard loop inside the block's hole as the exterior ring of a separate polygon: the result is a `Complex` with two polygons.
 
 ## See also
 

@@ -76,7 +76,7 @@ print(f"{writer.written} entidades escritas, {writer.rejected} rechazadas")
 4 entidades escritas, 0 rechazadas
 ```
 
-`add` returns `False` for unwritten geometries. All are written here: DXF exports polygons as HATCH entities. `version=7` writes AutoCAD 2013 DXF.
+`add` returns `False` for unwritten geometries. All four geometries in this example are written: DXF exports the polygon as a closed 3D polyline, because without a code table no code has a fill. `version=7` writes AutoCAD 2013 DXF.
 
 ## Reviewing exporter warnings
 

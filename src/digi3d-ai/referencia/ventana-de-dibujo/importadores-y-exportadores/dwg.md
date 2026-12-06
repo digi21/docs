@@ -71,6 +71,20 @@ El sistema de referencia se guarda en un archivo `.prj` con el mismo nombre que 
 
 ### Polígonos y sombreados
 
+Cómo se escribe un polígono depende de la propiedad **Rellenar** del código, en la categoría **Propiedades del estilo** de la pestaña [Códigos](../../editor-de-tablas-de-codigos/pestanas/codigos/README.md) del editor de tablas de códigos. Un código sin color ni textura de relleno en la tabla de códigos tiene **Rellenar** = **Sin relleno**.
+
+#### Rellenar = Sin relleno
+
+Un polígono, o un elemento complejo formado solo por polígonos, se escribe como polilíneas cerradas, sin sombreado, en la capa que da la traducción del código:
+
+- Cada anillo exterior y cada hueco se escribe como una polilínea cerrada propia. Un elemento complejo formado solo por polígonos se escribe como las polilíneas de todos sus polígonos, en la capa del código del elemento complejo.
+- Si todos los vértices del anillo tienen la misma Z, el anillo se escribe como una polilínea ligera (LWPOLYLINE) cerrada con esa Z como elevación. Si no, se escribe como una polilínea 3D (POLYLINE) cerrada con la Z de cada vértice. El exportador compara las Z de los vértices de cada anillo por separado.
+- La propiedad **Polígonos con Z no constante** no se aplica y no se muestran avisos de Z no constante.
+- No se escribe, y se informa del error, un polígono cuyo anillo exterior o alguno de sus huecos tiene menos de tres vértices.
+- Al leer el archivo, cada polilínea es una línea cerrada, no un polígono: los huecos y los elementos complejos no se reconstruyen.
+
+#### Rellenar = Color o Textura
+
 Cada polígono se escribe como un sombreado (HATCH) de relleno sólido (`SOLID`) sin asociar, en la capa que da la traducción del código y con el color de la capa:
 
 - Cada anillo exterior es un bucle del sombreado y cada hueco, otro bucle.
@@ -92,7 +106,7 @@ Con un único bucle exterior se crea un polígono con sus huecos. Con varios buc
 
 ### Polígonos con Z no constante
 
-En el editor de tablas de códigos, la pestaña [Códigos](../../editor-de-tablas-de-codigos/pestanas/codigos/README.md) muestra para cada código, en la categoría **Importador/Exportador de archivos AutoCAD (\*.dwg)**, la propiedad **Polígonos con Z no constante**. Esta propiedad decide cómo se escriben en los archivos `.dwg` y `.dxf` los polígonos con ese código, y los elementos complejos formados solo por polígonos, cuando sus vértices no tienen todos la misma Z. Se comparan los vértices de los anillos exteriores y de los huecos de todos los polígonos, sin tolerancia.
+En el editor de tablas de códigos, la pestaña [Códigos](../../editor-de-tablas-de-codigos/pestanas/codigos/README.md) muestra para cada código, en la categoría **Importador/Exportador de archivos AutoCAD (\*.dwg)**, la propiedad **Polígonos con Z no constante**. La propiedad **Polígonos con Z no constante** decide cómo se escriben en los archivos `.dwg` y `.dxf` los polígonos con ese código, y los elementos complejos formados solo por polígonos, cuando sus vértices no tienen todos la misma Z y la propiedad **Rellenar** del código no es **Sin relleno**. Se comparan los vértices de los anillos exteriores y de los huecos de todos los polígonos, sin tolerancia.
 
 | Valor | Valor en el archivo de la tabla de códigos | Qué se escribe |
 | :--- | :--- | :--- |
@@ -100,7 +114,7 @@ En el editor de tablas de códigos, la pestaña [Códigos](../../editor-de-tabla
 | Polilínea 3D cerrada | `Polyline3D` | Una polilínea 3D (POLYLINE) cerrada con la Z de cada vértice del anillo exterior. Al leer el archivo se obtiene una línea cerrada, no un polígono. Una polilínea no admite huecos ni varios anillos exteriores, así que un polígono con huecos y un elemento complejo de varios polígonos se escriben como sombreado plano. La primera vez que ocurre con un código mientras Digi3D.AI está abierto, Digi3D.AI muestra un aviso: «Los polígonos con huecos y los complejos de varios polígonos con el código *código* cuyos vértices no tienen todos la misma Z se almacenan como sombreado, que es plano: el sombreado toma la Z del primer vértice. […]». |
 | No exportar | `Reject` | La entidad no se escribe y se informa del error: «No se puede almacenar en un archivo DWG/DXF el polígono con el código *código*: sus vértices no tienen todos la misma Z y los parámetros del código indican que no se exporte.». |
 
-Un polígono con todos los vértices a la misma Z se escribe siempre como sombreado, tenga la propiedad el valor que tenga.
+Un polígono con todos los vértices a la misma Z y **Rellenar** distinto de **Sin relleno** se escribe siempre como sombreado, independientemente del valor de **Polígonos con Z no constante**. Con **Rellenar** = **Sin relleno**, **Polígonos con Z no constante** no se aplica (consulta *Rellenar = Sin relleno* en el apartado *Polígonos y sombreados*).
 
 En el archivo de la tabla de códigos, la propiedad es el elemento `<iodwg:polygon nonConstantZ="..."/>` dentro de `<iodwg:transform>`. Una tabla de códigos sin ese elemento usa **Sombreado plano**.
 

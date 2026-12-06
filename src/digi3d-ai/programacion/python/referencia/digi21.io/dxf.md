@@ -52,7 +52,8 @@ para DXF, en el mismo orden, y se pasan solo por nombre.
 
 Qué hace el exportador:
 
-- Escribe cada `Polygon`, y cada `Complex` formado solo por polígonos, como un sombreado (HATCH) de
+- Si la propiedad **Rellenar** del código es **Sin relleno**, escribe cada anillo de un `Polygon` o de un polígono de un `Complex` formado solo por polígonos como una polilínea cerrada, sin sombreado, igual que [digi21.io.dwg](dwg.md#create).
+- Con **Rellenar** distinto de **Sin relleno**, escribe cada `Polygon`, y cada `Complex` formado solo por polígonos, como un sombreado (HATCH) de
   relleno sólido, igual que [digi21.io.dwg](dwg.md#create). El sombreado es plano: todos los
   vértices toman la Z del primero, salvo que la propiedad **Polígonos con Z no constante** del código
   indique otro comportamiento. Un `Complex` con otras geometrías no se escribe: `add` devuelve
@@ -89,7 +90,7 @@ print(writer.written, "escritas,", writer.rejected, "rechazadas")
 4 escritas, 0 rechazadas
 ```
 
-La parcela se escribe como un sombreado.
+Ningún código tiene relleno (no hay tabla de códigos), así que la parcela se escribe como una polilínea 3D cerrada (POLYLINE), porque sus vértices tienen Z distintas.
 
 ### Leer y clasificar por tipo
 
@@ -112,11 +113,11 @@ for geometry in dxf.open("parcelas.dxf"):
 ```
 010123 Point
 040645 línea abierta 3 vértices
-020402 polígono con 0 huecos
+020402 línea cerrada 4 vértices
 020402 texto: Parcela 12
 ```
 
-`Polygon` deriva de `Line`: por eso el ejemplo comprueba primero si la geometría es de tipo `Polygon`.
+`Polygon` deriva de `Line`: por eso el ejemplo comprueba primero si la geometría es de tipo `Polygon`. La parcela se escribió sin relleno como polilínea cerrada, así que se lee como una `Line` cerrada de cuatro vértices (los tres de la polilínea y el que la cierra); solo un sombreado se lee como `Polygon`.
 
 ### Convertir un archivo BinDouble a DXF
 
@@ -138,7 +139,7 @@ print(writer.written, "escritas,", writer.rejected, "rechazadas")
 ```
 
 `parcelas.bind` es el archivo que crea el primer ejemplo de [digi21.io.bindouble](bindouble.md).
-Ninguna geometría se rechaza: el polígono se escribe como un sombreado.
+Ninguna geometría se rechaza: sin tabla de códigos, el polígono se escribe como una polilínea 3D cerrada.
 
 ### Escribir un DXF binario
 

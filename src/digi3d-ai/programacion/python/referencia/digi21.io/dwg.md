@@ -58,14 +58,14 @@ para DWG, en el mismo orden, y se pasan solo por nombre.
 
 Qué hace el exportador:
 
-- Escribe cada `Polygon` como un sombreado (HATCH) de relleno sólido: un bucle por el contorno y
-  otro por cada hueco. El sombreado es plano: todos los vértices toman la Z del primero (tercer
-  ejemplo), y `warnings` lo avisa la primera vez con cada código en el proceso de Python. La
+- Si la propiedad **Rellenar** del código es **Sin relleno**, escribe cada anillo de un `Polygon` (el contorno y cada hueco) y de cada parte de un `Complex` como una polilínea cerrada, sin sombreado: una polilínea ligera (LWPOLYLINE) con la Z del anillo como elevación si todos sus vértices tienen la misma Z, y una polilínea 3D (POLYLINE) en otro caso. Al leer el archivo, cada polilínea es una `Line` cerrada, no un `Polygon` (tercer y cuarto ejemplo). Sin tabla de códigos (`digitab=None`), ningún código tiene relleno y el exportador escribe cada anillo de todos los polígonos como una polilínea cerrada. Consulta [Archivos AutoCAD DWG](/digi3d-ai/referencia/ventana-de-dibujo/importadores-y-exportadores/dwg.md#polígonos-y-sombreados).
+- Con **Rellenar** distinto de **Sin relleno**, escribe cada `Polygon` como un sombreado (HATCH) de relleno sólido: un bucle por el contorno y
+  otro por cada hueco. El sombreado es plano: todos los vértices toman la Z del primero, y `warnings` lo avisa la primera vez con cada código en el proceso de Python. La
   propiedad **Polígonos con Z no constante** de la traducción DWG del código
   (`<iodwg:polygon nonConstantZ="..."/>`) permite escribir esos polígonos como polilínea 3D cerrada
   (los que no tienen huecos ni son un `Complex` de varios polígonos) o no escribirlos; consulta
   [Archivos AutoCAD DWG](/digi3d-ai/referencia/ventana-de-dibujo/importadores-y-exportadores/dwg.md).
-- Escribe un `Complex` formado solo por polígonos como un único sombreado (cuarto ejemplo), en la
+- Con **Rellenar** distinto de **Sin relleno**, escribe un `Complex` formado solo por polígonos como un único sombreado, en la
   capa del código del `Complex`: al releerlo, todas las partes tienen ese código. Un `Complex` con
   otras geometrías no se escribe: `add` devuelve `False` y `warnings` recoge el error.
 - No escribe, y `add` devuelve `False`, un polígono con un anillo de menos de tres vértices ni una
@@ -105,7 +105,7 @@ True
 4 escritas, 0 rechazadas
 ```
 
-El polígono se escribe como un sombreado.
+Ningún código tiene relleno (no hay tabla de códigos), así que el polígono se escribe como una polilínea cerrada. Los vértices del polígono tienen Z distintas (650, 652 y 655), así que es una polilínea 3D (POLYLINE).
 
 ### Leer y contar por capa y por tipo
 
@@ -124,7 +124,7 @@ for (capa, tipo), n in sorted(conteo.items()):
 
 ```
 010123 Point 1
-020402 Polygon 1
+020402 Line 1
 020402 Text 1
 040645 Line 1
 ```
@@ -134,7 +134,7 @@ for (capa, tipo), n in sorted(conteo.items()):
 ```python
 import digi21.io.bindouble as bind
 import digi21.io.dwg as dwg
-from digi21.base import Polygon
+from digi21.base import Line
 
 origen = bind.open("parcelas.bind")
 with dwg.create("parcelas-convertido.dwg", crs=origen.crs) as writer:
@@ -144,18 +144,18 @@ with dwg.create("parcelas-convertido.dwg", crs=origen.crs) as writer:
 print(writer.written, "escritas,", writer.rejected, "rechazadas")
 
 for geometry in dwg.open("parcelas-convertido.dwg"):
-    if isinstance(geometry, Polygon):
-        print("Polygon:", [tuple(v) for v in geometry])
+    if isinstance(geometry, Line) and geometry.closed:
+        print("Línea cerrada:", [tuple(v) for v in geometry])
 ```
 
 ```
 4 escritas, 0 rechazadas
-Polygon: [(500000.0, 4400000.0, 650.0), (500100.0, 4400000.0, 650.0), (500100.0, 4400080.0, 650.0), (500000.0, 4400000.0, 650.0)]
+Línea cerrada: [(500000.0, 4400000.0, 650.0), (500100.0, 4400000.0, 652.0), (500100.0, 4400080.0, 655.0), (500000.0, 4400000.0, 650.0)]
 ```
 
 `parcelas.bind` es el archivo que crea el primer ejemplo de [digi21.io.bindouble](bindouble.md). El
-polígono de origen tiene Z 650, 652 y 655; el sombreado es plano y el polígono releído tiene la Z del
-primer vértice en todos los vértices.
+polígono de origen tiene Z 650, 652 y 655. Sin tabla de códigos se escribe como una polilínea 3D cerrada
+que conserva la Z de cada vértice, y al leerla es una `Line` cerrada, no un `Polygon`.
 
 ### Escribir un polígono con un hueco y una isla
 
@@ -175,21 +175,23 @@ with dwg.create("manzana.dwg", crs="EPSG:25830") as writer:
     print(writer.add(parcela))
 
 for geometry in dwg.open("manzana.dwg"):
-    print(type(geometry).__name__)
-    for parte in geometry.geometries:
-        print(" ", type(parte).__name__, "con", len(list(parte.holes)), "huecos")
+    print(type(geometry).__name__, "cerrada" if geometry.closed else "abierta", len(geometry), "vértices")
 ```
 
 ```
 True
-Complex
-  Polygon con 1 huecos
-  Polygon con 0 huecos
+Line cerrada 5 vértices
+Line cerrada 5 vértices
+Line cerrada 5 vértices
 ```
 
-El complejo se escribe como un único sombreado con tres bucles. Al leerlo, el bucle del patio está
-dentro del hueco de la manzana, así que es otro exterior: el resultado es un `Complex` con dos
-polígonos.
+Sin tabla de códigos, el complejo se escribe como tres polilíneas cerradas: el contorno de la manzana, su
+hueco y el patio. Como los vértices de las tres polilíneas tienen Z 10, cada polilínea es una polilínea ligera (LWPOLYLINE) con
+elevación 10. Al leer el archivo, el importador convierte cada polilínea en una `Line` cerrada con cinco vértices (los cuatro de la
+polilínea y el que la cierra): no se reconstruyen ni el `Polygon` con hueco ni el `Complex`. Con un código
+de relleno distinto de **Sin relleno**, el complejo se escribe como un único sombreado con tres bucles. Al
+leer el sombreado, el importador interpreta el bucle del patio, situado dentro del hueco de la manzana, como el anillo exterior de otro polígono, y el resultado es
+un `Complex` con dos polígonos.
 
 ## Véase también
 

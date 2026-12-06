@@ -46,7 +46,8 @@ Parameters from `version` onwards are DXF's [IMPORTATION_PARAMETERS](/digi3d-ai/
 
 Exporter behavior:
 
-- Writes each `Polygon` and polygon-only `Complex` as a solid-fill hatch (HATCH), like [digi21.io.dwg](dwg.md#create). The hatch is flat: all vertices take the first vertex's Z, unless the code's **Polygons with non-constant Z** property specifies otherwise. A `Complex` containing other geometries is not written: `add` returns `False` and `warnings` records the error.
+- If the code's **Fill** property is **No fill**, writes each ring of a `Polygon` or of a polygon in a polygon-only `Complex` as a closed polyline, with no hatch, like [digi21.io.dwg](dwg.md#create).
+- With **Fill** other than **No fill**, writes each `Polygon` and polygon-only `Complex` as a solid-fill hatch (HATCH), like [digi21.io.dwg](dwg.md#create). The hatch is flat: all vertices take the first vertex's Z, unless the code's **Polygons with non-constant Z** property specifies otherwise. A `Complex` containing other geometries is not written: `add` returns `False` and `warnings` records the error.
 - Omits geometries whose code disables export in the code table.
 - Without `iodwg:transform`, writes each code on a layer named after it and reports this in `warnings`.
 - **Preserves** an existing matching `.prj` beside the destination instead of writing `crs`, and reports this in `warnings`.
@@ -77,7 +78,7 @@ print(writer.written, "escritas,", writer.rejected, "rechazadas")
 4 escritas, 0 rechazadas
 ```
 
-The parcel is written as a hatch.
+No code has a fill (there is no code table), so the parcel is written as a closed 3D polyline (POLYLINE), because its vertices have different Z values.
 
 ### Read and classify by type
 
@@ -100,11 +101,11 @@ for geometry in dxf.open("parcelas.dxf"):
 ```
 010123 Point
 040645 línea abierta 3 vértices
-020402 polígono con 0 huecos
+020402 línea cerrada 4 vértices
 020402 texto: Parcela 12
 ```
 
-`Polygon` derives from `Line`, so the example tests for `Polygon` first.
+`Polygon` derives from `Line`, so the example tests for `Polygon` first. The parcel was written without a fill as a closed polyline, so it is read as a closed `Line` with four vertices (the polyline's three plus the closing one); only a hatch is read as a `Polygon`.
 
 ### Convert BinDouble to DXF
 
@@ -125,7 +126,7 @@ print(writer.written, "escritas,", writer.rejected, "rechazadas")
 4 escritas, 0 rechazadas
 ```
 
-`parcelas.bind` is created by the first [digi21.io.bindouble](bindouble.md) example. No geometry is rejected: the polygon becomes a hatch.
+`parcelas.bind` is created by the first [digi21.io.bindouble](bindouble.md) example. No geometry is rejected: without a code table, the polygon is written as a closed 3D polyline.
 
 ### Write binary DXF
 
