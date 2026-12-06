@@ -1,6 +1,6 @@
 # Configuration
 <!-- id: configuracion -->
-<!-- origen: 1e7fff9233a91f7fad0f2370809c9f977cebf144 -->
+<!-- origen: 4030e95a138759bdc682e2e2e7b67f92430c9f47 -->
 
 ![Configuration dialog](../../../../images/configuracion.png)
 
@@ -62,10 +62,11 @@ Configures how arcs and circles are generated.
 
 ### AI assistant
 
-Configures the AI chat pane: each provider URL and API key, and pane behavior.
+Configures the AI chat pane: each provider URL, API key, and timeout, and pane behavior.
 
 * **[URL](asistente-de-ia/url-del-proveedor-de-ia.md)** — Base address of a provider API.
 * **[API key](asistente-de-ia/clave-de-api-del-proveedor-de-ia.md)** — Key supplied by the provider for using its API.
+* **[Receive timeout (seconds)](asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md)** — Seconds to wait for the provider response before canceling the request.
 * **[Show run_python code](asistente-de-ia/mostrar-codigo-run-python.md)** — Displays the Python code run by the assistant in the chat.
 * **[Show token counter](asistente-de-ia/mostrar-contador-de-tokens.md)** — Displays conversation token counts in the pane header.
 * **[Confirm dangerous operations](asistente-de-ia/confirmar-operaciones-peligrosas.md)** — Requests confirmation before deleting geometries, writing or deleting files, or accessing the network.

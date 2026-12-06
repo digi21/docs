@@ -1,6 +1,6 @@
 # AI assistant
 <!-- id: asistente-ia -->
-<!-- origen: fda4174df16835c8854b2e11c815b9167e30f09e -->
+<!-- origen: 51bc765fd27e1a8f32a1120ce82f84366704f72b -->
 
 ![AI chat pane with a query about the most frequent codes](../../../images/panel-chat-ia.png)
 
@@ -30,7 +30,7 @@ Select and configure a provider the first time you open the pane:
 
 Digi3D.AI saves each provider's configuration separately, so switching providers does not require reentering keys. The URL and model are saved per _Windows_ user. The API key is encrypted using _Windows_ data protection (DPAPI) at machine level: all users on the computer share it, and it does not work if copied to another computer.
 
-Accepting Configuration with a new URL or API key for the active provider makes the assistant forget the current conversation, although messages remain on screen.
+Accepting Configuration with a new URL, API key, or [timeout](../cuadros-de-dialogo/configuracion/asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md) for the active provider causes the assistant to discard the current conversation context, although messages remain on screen.
 
 **AI assistant** also contains these pane options: [Show run_python code](../cuadros-de-dialogo/configuracion/asistente-de-ia/mostrar-codigo-run-python.md), [Show token counter](../cuadros-de-dialogo/configuracion/asistente-de-ia/mostrar-contador-de-tokens.md), [Confirm dangerous operations](../cuadros-de-dialogo/configuracion/asistente-de-ia/confirmar-operaciones-peligrosas.md) and [Create chat panel at startup](../cuadros-de-dialogo/configuracion/asistente-de-ia/crear-panel-de-chat-al-iniciar.md).
 

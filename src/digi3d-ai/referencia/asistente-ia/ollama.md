@@ -89,6 +89,7 @@ estas dos formas.
    |---|---|---|
    | **CONTEXT** | `32768` o más | Repite el paso 3. |
    | **PROCESSOR** | `100% GPU` | El modelo no cabe entero en la tarjeta gráfica y la respuesta será lenta. Cierra otros programas que usen la tarjeta gráfica, como LM Studio con un modelo cargado. |
+   | **PROCESSOR** con `100% CPU` | `100% GPU` | El modelo no cabe en la memoria de la tarjeta gráfica y se ejecuta en el procesador. La primera respuesta puede tardar varios minutos. Cierra otros programas que usen la tarjeta gráfica, usa un modelo más pequeño o aumenta el [tiempo de espera](../cuadros-de-dialogo/configuracion/asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md) de Ollama. |
 
 Ollama descarga el modelo de la memoria tras unos minutos sin uso y lo vuelve a cargar con la siguiente
 petición. La primera petición después de una pausa es, por eso, más lenta.
@@ -152,4 +153,5 @@ puerto solo a la red interna.
 | *No hay ningún modelo elegido para Ollama* | Elige el modelo en el desplegable **Modelo**. |
 | La petición falla o el asistente ignora las instrucciones | El contexto es menor que 32.768 *tokens*. Comprueba la columna **CONTEXT** de `ollama ps` y repite el paso 3. |
 | El asistente responde con código en lugar de hacer la tarea | El modelo no admite el uso de herramientas. En [ollama.com/library](https://ollama.com/library), usa un modelo con la etiqueta **tools**. |
+| *se ha agotado el tiempo de espera de recepción configurado (N s)* | Ollama no ha enviado datos durante el [tiempo de espera](../cuadros-de-dialogo/configuracion/asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md) de Ollama, que por defecto es de 1800 s. Si la columna **PROCESSOR** de `ollama ps` dice `100% CPU`, el modelo se ejecuta en el procesador y la primera respuesta puede tardar varios minutos. Aumenta el **Tiempo de espera de recepción (segundos)** de Ollama en la categoría **Asistente de IA** del cuadro Configuración, o usa un modelo más pequeño. |
 | Las respuestas son muy lentas | La columna **PROCESSOR** de `ollama ps` no dice `100% GPU`: el modelo no cabe en la tarjeta gráfica. Cierra otros programas que la usen. |

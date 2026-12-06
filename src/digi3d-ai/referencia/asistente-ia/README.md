@@ -44,8 +44,10 @@ sin volver a escribir las claves. La URL y el modelo se guardan para cada usuari
 de API se guarda cifrada con la protección de datos de _Windows_ (DPAPI) a nivel de equipo: la comparten
 todos los usuarios del equipo y no sirve si se copia a otro equipo.
 
-Al aceptar el cuadro Configuración con una URL o una clave de API nuevas del proveedor activo, el
-asistente olvida la conversación en curso, aunque los mensajes siguen en pantalla.
+Al aceptar el cuadro Configuración con una URL, una clave de API o un
+[tiempo de espera](../cuadros-de-dialogo/configuracion/asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md)
+nuevos del proveedor activo, el asistente descarta el contexto de la conversación en curso, aunque los mensajes siguen
+en pantalla.
 
 La categoría **Asistente de IA** contiene además estas opciones del panel:
 [Mostrar el código de run_python](../cuadros-de-dialogo/configuracion/asistente-de-ia/mostrar-codigo-run-python.md),

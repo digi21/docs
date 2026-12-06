@@ -61,10 +61,11 @@ Configura cómo se generan los arcos y las circunferencias.
 
 ### Asistente de IA
 
-Configura el panel de chat con IA: la URL y la clave de API de cada proveedor, y el comportamiento del panel.
+Configura el panel de chat con IA: la URL, la clave de API y el tiempo de espera de cada proveedor, y el comportamiento del panel.
 
 * **[URL](asistente-de-ia/url-del-proveedor-de-ia.md)** — Dirección base de la API de un proveedor.
 * **[Clave de API](asistente-de-ia/clave-de-api-del-proveedor-de-ia.md)** — Clave que da el proveedor para usar su API.
+* **[Tiempo de espera de recepción (segundos)](asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md)** — Segundos que se espera la respuesta del proveedor antes de cancelar la petición.
 * **[Mostrar el código de run_python](asistente-de-ia/mostrar-codigo-run-python.md)** — Muestra en el chat el código Python que ejecuta el asistente.
 * **[Mostrar el contador de tokens](asistente-de-ia/mostrar-contador-de-tokens.md)** — Muestra en la cabecera del panel los tokens de la conversación.
 * **[Confirmar las operaciones peligrosas](asistente-de-ia/confirmar-operaciones-peligrosas.md)** — Pide confirmación antes de borrar geometrías, escribir o borrar archivos o acceder a la red.

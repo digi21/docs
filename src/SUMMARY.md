@@ -984,6 +984,7 @@
         * [Asistente de IA](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/asistente-de-ia/README.md)
           * [URL](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/asistente-de-ia/url-del-proveedor-de-ia.md)
           * [Clave de API](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/asistente-de-ia/clave-de-api-del-proveedor-de-ia.md)
+          * [Tiempo de espera de recepción (segundos)](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md)
           * [Mostrar el código de run_python](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/asistente-de-ia/mostrar-codigo-run-python.md)
           * [Mostrar el contador de tokens](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/asistente-de-ia/mostrar-contador-de-tokens.md)
           * [Confirmar las operaciones peligrosas](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/asistente-de-ia/confirmar-operaciones-peligrosas.md)

@@ -1,6 +1,6 @@
 # Configuring Ollama
 <!-- id: ollama -->
-<!-- origen: e2cde37cceeb401fcad5022aad5f9da4a0343d0c -->
+<!-- origen: 3eaf99d7ece52d3cf89b15b8d089a33e78812b68 -->
 
 [Ollama](https://ollama.com) is a free, open-source program that runs language models as a Windows service. With Ollama, the [AI assistant](README.md) works offline, without usage charges or sending drawing data outside your network.
 
@@ -75,6 +75,7 @@ Digi3D.AI communicates with Ollama through its OpenAI-compatible API. That API c
    | --- | --- | --- |
    | **CONTEXT** | `32768` or more | Repeat step 3. |
    | **PROCESSOR** | `100% GPU` | The whole model does not fit on the graphics card, so responses will be slow. Close other programs using the card, such as LM Studio with a loaded model. |
+   | **PROCESSOR** with `100% CPU` | `100% GPU` | The model does not fit in the graphics card memory and runs on the processor. The first response can take several minutes. Close other programs using the graphics card, use a smaller model, or increase the Ollama [timeout](../cuadros-de-dialogo/configuracion/asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md). |
 
 Ollama unloads the model after several idle minutes and reloads it for the next request. The first request after a pause is therefore slower.
 
@@ -129,4 +130,5 @@ Ollama requires no password: any computer reaching port `11434` can use the mode
 | *No model selected for Ollama* | Select a model in **Model**. |
 | The request fails or the assistant ignores instructions | Context is below 32,768 *tokens*. Check **CONTEXT** in `ollama ps` and repeat step 3. |
 | The assistant replies with code instead of performing the task | The model does not support tool use. At [ollama.com/library](https://ollama.com/library), choose one labeled **tools**. |
+| *the configured receive timeout (N s) expired* | Ollama sent no data during the Ollama [timeout](../cuadros-de-dialogo/configuracion/asistente-de-ia/tiempo-de-espera-del-proveedor-de-ia.md), which is 1800 s by default. If **PROCESSOR** in `ollama ps` shows `100% CPU`, the model runs on the processor and the first response can take several minutes. Increase Ollama's **Receive timeout (seconds)** under **AI assistant** in the Configuration dialog, or use a smaller model. |
 | Responses are very slow | **PROCESSOR** in `ollama ps` is not `100% GPU`: the model does not fit on the graphics card. Close other programs using it. |
