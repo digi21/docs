@@ -20,10 +20,10 @@ The trajectory of the vehicle, or the axis of the line, is needed, in any format
 
 * **The class of each point**, with the classes in the table below.
 * **Synthetic points** (optional) in the gaps of the rails (on the adjusted rail, as in the vector data) and of the ground. They take the class of what they fill and the synthetic point flag, so another run recognizes and replaces them.
-* **"Edit objects" objects**: one for each rail, sleeper, platform, wall, tunnel, guard rail, catenary mast (with its cantilever), catenary wire, patch of vegetation, canopy, signal, track peg, balise, cable pit and cabinet. In a project they are saved in the .OBJ file next to each file.
-* **The vector data** (optional), in a new document: the axes of the rails and of the tracks (adjusted: the two rails of each track, parallel and without kinks, also across the gaps where they are not seen; a turnout or the end of a rail not seen, as tracked), the sleepers and the outlines of the rails and of the sleepers, the faces of the platforms towards the track (a vertical plane: their edge, at the height of their surface, and their foot), the tops of the walls, the tunnel profiles, the guard rails, the catenary wires, the droppers, the masts (the prism of their footprint), the cantilevers, the cross connections and the prism of each signal, track peg, balise, cable pit and cabinet (its outline at the bottom and at the top, and its four edges).
+* **"Edit objects" objects**: one for each rail, sleeper, platform, wall, tunnel, guard rail, catenary mast (with its cantilever), catenary wire, patch of vegetation, canopy, signal, track peg, balise, cable pit, cabinet and street light. In a project they are saved in the .OBJ file next to each file.
+* **The vector data** (optional), in a new document: the axes of the rails and of the tracks (adjusted: the two rails of each track, parallel and without kinks, also across the gaps where they are not seen; a turnout or the end of a rail not seen, as tracked), the sleepers and the outlines of the rails and of the sleepers, the faces of the platforms towards the track (a vertical plane: their edge, at the height of their surface, and their foot), the faces of the walls (a vertical plane: their top and their foot, which follow the slope; that of a platform wall, on its slab), the tunnel profiles, the guard rails, the catenary wires, the droppers, the masts (the prism of their footprint), the cantilevers, the cross connections and the prism of each signal, track peg, balise, cable pit, cabinet and street light (its outline at the bottom and at the top, and its four edges).
 * **The alignment** (optional), in a new road document: the geometry of the tracks, with their template and their profiles, as in **Fit axis geometry**.
-* **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm, a web page): one row per catenary mast, portal, tunnel, wall, signal, track peg, balise, cable pit, cabinet, platform, turnout and patch of vegetation near the track. And in the file next to it, with "_PK" before the extension, a chainage table of each track with its gauge, its cant, its track spacing, its clearances and the distance to the vegetation. See [below](#the-inventory-database).
+* **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm, a web page): one row per catenary mast, portal, tunnel, wall, signal, track peg, balise, cable pit, cabinet, street light, platform, turnout and patch of vegetation near the track. And in the file next to it, with "_PK" before the extension, a chainage table of each track with its gauge, its cant, its track spacing, its clearances and the distance to the vegetation. See [below](#the-inventory-database).
 
 ## The dialog box
 
@@ -75,6 +75,7 @@ By default, those of the MDTopX class catalogue. Each element must have a class 
 | Balise | 116 |
 | Track cable pit | 117 |
 | Trackside cabinet | 118 |
+| Street light | 81 |
 
 ### The vector codes
 
@@ -86,7 +87,7 @@ By default, those of the MDTopX class catalogue. Each element must have a class 
 | Rail outline | CONCAR |
 | Sleeper outline | CONTRA |
 | Platform face (its edge and its foot) | BANDEN |
-| Wall top | MURO |
+| Wall face (its top and its foot) | MURO |
 | Tunnel profiles | TUNEL |
 | Guard rail axis | CCARRI |
 | Guard rail outline | CONCCA |
@@ -102,16 +103,21 @@ By default, those of the MDTopX class catalogue. Each element must have a class 
 | Balise | BALIZA |
 | Track cable pit | CREGIS |
 | Trackside cabinet | ARMARI |
+| Street light | FAROLA |
 
 ## The platforms
 
 A platform is a flat surface along the track, 0.4 to 1.4 m above the rail and 1.2 m wide or more and 20 m long or more, with its edge 5 m or less from the track axis. Its edge is searched from the track: a slot next to it, through which lower ground is seen, does not cut it, nor does what is seen under a platform overhanging its refuge; what is not a surface (a bush in front of the platform) is not platform. The face of the platform, from its edge to its foot, is platform. Its ends reach as far as its slab; at the border of a file, the platform continues in the next one.
+
+The wall at the outer edge of a platform (a wall 2 m high or more standing on its slab, along the track) is wall, also its top leaning outwards, even if something is seen behind it or the cloud ends at it.
 
 ## The catenary wires
 
 The pieces of the same wire of a track (the contact wire or the messenger wire) are joined into one even if there is an unseen stretch between them, if they match relative to the track (their stagger and their height above the running plane): the gap follows the track and passes through the points of the wire seen in it. A piece at a different height from the others is skipped; one running inside the joined contact wire, at another height, is another cable.
 
 A track with no contact wire seen, next to another that has one (in a tunnel, the track the vehicle runs on, whose contact wire lies above the scanner and is hardly seen), gets its own: at the height given by its few points, close to that of the other contact wire, and only where those points confirm it. And a wire at the height of the messenger wire of its track, with no contact wire under it, is the messenger wire.
+
+A dropper takes what lies between the contact wire and the messenger wire 8 cm or less from it across the track and 20 cm or less along it (the mobile mapping system stretches vertical things along the track); next to a mast (1.5 m or less), 8 cm along it too: what is beside it belongs to its cantilever.
 
 ## The inventory database
 
@@ -126,9 +132,9 @@ It comes from the point cloud with its classes: those the classification has jus
 
 A tunnel, a wall or a platform with a footprint under 1 m² is not output: it is a loose piece.
 
-**The turnouts** come from the detected tracks: where the axis of a diverging track, extended, crosses that of another one. Each one goes from the crossing (its coordinates, at the chainage of that side) to where the diverging track is already detected as a track, with its rails. **LADO** is the side of the diverging track with respect to the other one; **Z_BAJA**, the height of the axis at the crossing; **LONGITUD**, the distance along the line between both chainages; and **DIST_EJE**, that from the crossing to the line. **ALTURA** and **AREA** are 0. A crossover between two parallel tracks is two turnouts.
+**The turnouts** come from the detected tracks: where the axis of a diverging track, extended, crosses that of another one. Each one goes from the crossing (its coordinates, at the chainage of that side) to where the diverging track is already detected as a track, with its rails. **LADO** is the side of the diverging track with respect to the other one (never «Centro», even if the crossing is next to the line); **Z_BAJA**, the height of the axis at the crossing; **LONGITUD**, the distance along the line between both chainages; and **DIST_EJE**, that from the crossing to the line. **ALTURA** and **AREA** are 0. A crossover between two parallel tracks is two turnouts.
 
-**The nearby vegetation** is each patch of vegetation (its touching points, in 0.5 m cubes) with something 6 m or less horizontally from a rail, at any height (also in a gap of up to 25 m where the track was not detected: what covers it). In it, **DIST_EJE** is that minimum distance to the nearest rail (0 if there is vegetation between the rails), not the distance to the line. Only the vegetation in that 6 m band counts: of a wood next to the track, what lies in it is output.
+**The nearby vegetation** is each patch of vegetation (its touching points, in 0.5 m cubes) with something 6 m or less horizontally from a rail, at any height (also in a gap of up to 25 m where the track was not detected: what covers it). In it, **DIST_EJE** is that minimum distance to the nearest rail (0 if there is vegetation between the rails), not the distance to the line. Only the vegetation in that 6 m band counts: of a wood next to the track, what lies in it is output. A patch with a footprint under 1 m² is not output. Its **LADO** is the side of the line where it lies, even if it is next to it.
 
 The rows go by type, in that order (the turnouts and the vegetation, at the end), and within each type by chainage.
 
@@ -152,7 +158,7 @@ The metres of a row are those with their centre from 5 m before to 5 m after its
 
 ## Catenary masts
 
-A mast is a solid column 1.5 to 5 m above the track plane, between 1.2 and 4 m from the axis of the nearest track and higher than the contact wire, with its cantilever up to the wire (the nearest one running over a track; at a turnout, if the cantilever also holds the catenary of the other track, 0.8 m or less beyond that wire, up to it). Without a cantilever, it is also a mast if two or more catenary cables, seen along 20 m or more, run close to it (0.6 m or less), it is thin (its narrower side, 0.45 m or less) and there is no tree crown around it: the feeder masts, or one with signals that carries its cables. Without a cantilever, a mast where two or more catenary wires end, seen along 3 m or more, with their end 1.5 m or less from it and not continuing on the other side (a tree hiding the cables is not a mast), is also a mast: an anchor or tensioning mast. Its equipment (what is attached to it 1.2 m or less from it, from 0.5 m above the track plane, and what hangs below it: the counterweights and the pulleys; not what touches it without rising above 2.5 m and spans more than 0.6 m, such as a bush, a hedge or a cabinet) is found as mast, and its guy wires (also two, one above the other) as other cables. A mast without a cantilever touching it (a counterweight filling its columns) is the same mast. A mast with a cantilever where two or more such wires end, with no tree crown around it (a tensioning mast that also holds the catenary of another track), also gets its equipment and its guy wires. A street light or a high signal touching two catenary cables is also found as a mast.
+A mast is a solid column 1.5 to 5 m above the track plane, between 1.2 and 4 m from the axis of the nearest track and higher than the contact wire, with its cantilever up to the wire (the nearest one running over a track; at a turnout, if the cantilever also holds the catenary of the other track, 0.8 m or less beyond that wire, up to it). Without a cantilever, it is also a mast if two or more catenary cables, seen along 20 m or more, run close to it (0.6 m or less), it is thin (its narrower side, 0.45 m or less) and there is no tree crown around it: the feeder masts, or one with signals that carries its cables. Without a cantilever, a mast where two or more catenary wires end, seen along 3 m or more, with their end 1.5 m or less from it and not continuing on the other side (a tree hiding the cables is not a mast), is also a mast: an anchor or tensioning mast. Its equipment (what is attached to it 1.2 m or less from it, from 0.5 m above the track plane, and what hangs below it: the counterweights and the pulleys; not what touches it without rising above 2.5 m and spans more than 0.6 m, such as a bush, a hedge or a cabinet) is found as mast, and its guy wires (also two, one above the other) as other cables. A mast without a cantilever touching it (a counterweight filling its columns) is the same mast. A mast with a cantilever where two or more such wires end, with no tree crown around it (a tensioning mast that also holds the catenary of another track), also gets its equipment and its guy wires. A street light or a high signal touching two catenary cables is also found as a mast. Where a track splits (at a boarded level crossing, with a flush rail that is not seen), its axis continues, up to 15 m, along the rail that is seen: the mast in that stretch is not lost.
 
 ## Trackside signals
 
@@ -186,6 +192,18 @@ The balise, the cable pit and the cabinet are classified whole: what lies in the
 A tuft of grass (it has few points per voxel), a stone, a round bush and the foot of a bollard or of a bin are not trackside objects.
 
 What already had the signal class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a signal now becomes unclassified, but only where a trackside signal could be (from 0.55 to 5.25 m from the axis of a track and up to about 7.5 m high). What was a track peg, a balise or a cable pit, in the whole strip where they are searched for.
+
+## Street lights
+
+A street light is a thin post (0.35 m or less) 3 m high or more above what it stands on (on a platform, its slab), with an arm at the top of 0.5 m or more (the lamp) or 9 m high or more without it, away from the catenary masts and 3.5 m or more from the centreline of any track (the catenary masts and the signals stand closer). A tree (its crown is thick), a pillar of a canopy or of an underground station (under a canopy or a tunnel vault, 1 m or less above its top, or touching them) or anything against a wall are not street lights.
+
+What already had the street light class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a street light now becomes unclassified, but only in the track corridor.
+
+## Vegetation
+
+Vegetation is what is left without another class 0.25 m or more above the ground and has the shape of a tree crown, a shrub or a bush (its points, spread out in space), with the branches inside and outside it and the trunks below; not built structures, even with corners: a wall, a mesh fence, a low wall or a cabinet.
+
+A wire fence with posts is not vegetation, even if its wires are sparse or a bush is pressed against it: it keeps the class it had. A fence is a row of four posts or more (thin columns, full from 0.3 to 0.8 m above the ground and 0.8 to 2 m high) 1.2 to 6.5 m apart (also if one is missing), with their tops at the same height, in line (also if the fence turns) and with the top wire from one post to the next, with nothing at its sides just below it (tall grass does not count). A hedge or a row of trees is not a fence. A stretch of fence covered by a tall bush can still come out as vegetation.
 
 ## Tunnels
 

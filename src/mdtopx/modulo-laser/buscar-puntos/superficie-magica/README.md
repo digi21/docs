@@ -35,8 +35,9 @@ Parámetros:
 * **Conservar clasificaciones actuales**: La nube se clasifica siempre desde cero, pero al terminar los puntos que ya tenían una clase (cualquiera salvo 0 y 1, sin clasificar) la recuperan. Esto conserva las ediciones hechas a mano. Los puntos que ya tenían una clase distinta de 0 y 1 no entran en los objetos nuevos, y la herramienta no quita los puntos sintéticos de la ejecución anterior ni añade otros. Desmarque **Conservar clasificaciones actuales** para que todos los puntos tomen la clasificación nueva.
 * **Vectorial al terminar (huellas de edificios)**: Si está marcada, al terminar la clasificación la herramienta calcula, a partir de las clases de edificación y de suelo de los puntos, la huella de cada edificio con lados rectos y la de sus patios, a la cota del suelo, y las abre en un documento nuevo titulado «Vectorial de» seguido del título del documento de origen. Muestra en el [panel de Resultados](../../../introduccion/paneles-de-la-aplicacion/panel-resultados.md) el número de edificios, cuántos tienen lados rectos, el número de patios y el tamaño de celda. Si no hay ningún edificio, no se crea el documento, y si el cálculo falla, la clasificación se conserva. Con un proyecto, la herramienta calcula las huellas únicamente si se guardan los archivos del proyecto, y las calcula con todos los archivos a la vez. La casilla **Vectorial al terminar (huellas de edificios)** está marcada por defecto. Para calcular las huellas después de la clasificación, sin modificar las clases de los puntos, use la orden **Vectorial SM**.
 * **Clases además de las de ASPRS**: Las casillas **Puentes y pasarelas**, **Calzada y vehículos** y **Cables y apoyos** indican si la herramienta busca esas clases, que no son de la especificación LAS de la ASPRS. Cada casilla muestra entre paréntesis los códigos con que se clasifican, que se cambian con el botón [**Clases LiDAR...**](codigos-lidar.md). Si desmarca una casilla, la herramienta no busca esa clase y sus puntos quedan con la clase que les corresponda entre las demás (suelo, vegetación, edificación, otros...). Las tres casillas están marcadas por defecto. Con una nube muy densa, la herramienta no busca puentes ni calzada aunque sus casillas estén marcadas (ver [Nubes muy densas](#nubes-muy-densas-escáner-terrestre)).
+  La casilla **Bancales** busca los muros que sujetan una terraza (ver [Bancales](#bancales)). Solo actúa con una nube muy densa y está desmarcada por defecto: los bancales no son habituales y el paso cambia las paredes y el suelo de alrededor.
 * **Valores por defecto**: Pone los valores por defecto en todos los parámetros. No cambia los [códigos](codigos-lidar.md), que tienen su propio cuadro, ni las casillas **Actuar sólo en selección**, **Conservar clasificaciones actuales** y **Vectorial al terminar (huellas de edificios)**. Si algún valor del cuadro no es válido, el cuadro informa de él y conserva todos los valores.
-* [**Clases LiDAR...**](codigos-lidar.md): Abre el cuadro de diálogo donde se modifican los códigos de clasificación de Hundidos, Paredes, Aéreos, Otros, Puentes, Calzada, Vehículos, Cables y Apoyos.
+* [**Clases LiDAR...**](codigos-lidar.md): Abre el cuadro de diálogo donde se modifican los códigos de clasificación de Hundidos, Paredes, Aéreos, Otros, Puentes, Calzada, Vehículos, Cables, Apoyos y Bancales.
 
 Los valores por defecto son:
 
@@ -70,6 +71,7 @@ Cada clase se asigna con el código que tenga en el cuadro que abre el botón [*
 | Edificación | 6 | Los tejados y cubiertas. |
 | Hundidos | 7 | Los puntos muy por debajo de su entorno: errores de medida. |
 | Paredes | 91 | Las fachadas. |
+| Bancales | 96 | Los muros que sujetan una terraza, con la casilla **Bancales** y en una nube muy densa. |
 | Aéreos | 18 | Los puntos muy por encima de su entorno. |
 | Cables | 14 | Los conductores y cables de guarda de las líneas eléctricas. |
 | Apoyos | 15 | Las torres y postes de las líneas eléctricas. |
@@ -126,12 +128,19 @@ Con la casilla **Nube LiDAR** desmarcada, la nube es de una multicorrelación fo
 
 ### Nubes muy densas (escáner terrestre)
 
-Una nube es muy densa cuando más de la mitad de sus puntos están en zonas con más de 500 puntos/m², como las nubes de un escáner terrestre o de un escáner móvil. Las nubes aéreas, LiDAR o fotogramétricas, no llegan a esa densidad. Con una nube muy densa:
+Una nube es muy densa cuando más de la mitad de sus puntos están en zonas con más de 500 puntos/m², como las nubes de un escáner terrestre, de un escáner móvil o de un LiDAR en un dron que vuela bajo. Las nubes aéreas tomadas desde un avión, LiDAR o fotogramétricas, no llegan a esa densidad. Con una nube muy densa:
 
 * La herramienta clasifica una muestra de la nube, con un punto por cubo de 10 cm, y cada punto de la nube toma la clase y el objeto del punto de su cubo. Así, una nube de 80 millones de puntos se clasifica en unos minutos.
 * No busca puentes ni calzada: los escalones del terreno de un bosque en ladera parecían tableros de puente.
 * Un punto no es suelo si tiene debajo, en su columna de 10 cm, al menos 3 puntos a más de 0,3 m por debajo: el tronco de un árbol no es suelo. Esos puntos pasan a vegetación baja, media o alta según su altura sobre los puntos de debajo. En los primeros 50 cm del tronco puede quedar algo de suelo.
 * Una pared tiene que formar, con los puntos que la rodean a 1 m o menos, un plano casi vertical de al menos 0,8 m de ancho y delgado frente a ese ancho. Los troncos, los postes y los pilares estrechos no lo forman y pasan a vegetación media. Los muros de más de unos 35 cm de grueso escaneados por las dos caras y los troncos de más de 1,2 m de diámetro escaneados solo por un lado pueden clasificarse mal.
+* Los muros, los bancales y las fachadas que han quedado como vegetación o sin clasificar porque no tienen un edificio al lado (por ejemplo, las casas de cubierta plana en una nube de dron, cuya cubierta sale como suelo) pasan a **Paredes** si forman ese mismo plano vertical en un tramo de al menos 2 m de largo y 25 cm de alto. No pasan los coches (una pared exenta de menos de 2 m de alto y 5 m de largo), los setos recortados (exentos, de menos de 2,5 m de alto y con la parte de arriba de más de 0,6 m de ancho), las paredes verdes si la nube tiene color, ni los cables. Una furgoneta alta aparcada puede salir como pared y, en las copas densas de un escáner terrestre, alguna mancha de hojas.
+
+#### Bancales
+
+En una nube muy densa y con la casilla **Bancales** marcada, una pared de al menos 2 m de largo es un bancal si, en al menos la mitad de su largo, tiene a un lado suelo casi a la altura de su coronación (a entre 1 y 6 m del muro) y al otro lado suelo al menos 1 m más bajo. Los puntos del muro pasan a **Bancales**.
+
+Junto a un bancal, el suelo de la terraza de arriba quedaba como vegetación o sin clasificar: la herramienta lo comparaba con un terreno que, por encima del muro, bajaba hasta la terraza de abajo. Por eso, en los 3 m de la terraza de arriba junto al muro, la vegetación y los puntos sin clasificar se comparan solo con el suelo de esa terraza: los que están a 15 cm o menos de él pasan a suelo y los demás, a vegetación baja, media o alta según su altura sobre esa terraza.
 
 Donde el escáner no ve el terreno, por ejemplo bajo las copas densas, no hay suelo que clasificar: en la nube solo hay puntos de la copa.
 

@@ -1,33 +1,39 @@
-# Ejemplo 6: Cálculo de una plataforma
+# Ejemplo 6: Cálculo de una plataforma con sus taludes
 <!-- id: ejemplo-6-calculo-de-una-plataforma -->
 
 [Ejemplos](/mdtopx/ejemplos/)
 
+Este ejemplo se abre desde el botón **?**, opción **Ejemplos**. En el cuadro de los ejemplos, el botón **Abrir datos iniciales** abre el terreno de la carpeta *datos*. Este ejemplo no trae resultados para comparar: los obtiene usted al seguir el proceso.
+
+* Categoría: Obra civil.
+* Nivel: Intermedio.
+* Duración: 10 minutos.
+
 ## Objetivo
 
-Obtener el modelo digital de una plataforma proyectada sobre el modelo digital del terreno original.
+Proyectar una plataforma (explanación) sobre el modelo digital del terreno, con taludes y bermas, y cubicar el movimiento de tierras.
 
-## Fichero inicial
+## Ficheros iniciales
 
-* Terreno original.mdt: Fichero en formato MDT con el modelo del terreno original.
-* límite explanacion.bin: Fichero en formato BIN con el límite de la plataforma.
+En la carpeta *datos*:
+
+* *Terreno original.MDT*: el modelo digital del terreno original.
+* *limite explanacion.bin*: el límite de la plataforma, en formato BIN de Digi.
 
 ## Proceso
 
-* Cargar el fichero terreno original.mdt en pantalla. Para ello utilice la orden [Abrir](../operaciones-con-archivos/abrir-archivo.md) del menú del [Botón MDTopX](../introduccion/boton-de-mdtopx.md), seleccionando el tipo de archivos MDT.
-* Llamar a la orden [Plataforma](../herramientas-mdt/plataformas.md) de la ficha de herramientas [Herramientas MDT](/mdtopx/herramientas-mdt/). En el cuadro de diálogo introducir como fichero con la plataforma el archivo límite explanacion.bin.
-* Indicar que el tipo de fichero es el límite de la plataforma.
-* Indicar un desmonte 1-2 y terraplén 1-2. Incluir en ambos una berma cada 4 metros con un ancho de medio metro.
-* Activar la opción de cubicación.
+1. Abra el terreno con el botón **Abrir datos iniciales**.
+2. Calcule la plataforma: pestaña **Herramientas MDT**, grupo **Productos civil**, botón **Plataformas**. Indique como fichero de la plataforma *limite explanacion.bin*, de la carpeta *datos*, y que es el límite de la plataforma. Vea [Plataformas](../herramientas-mdt/plataformas.md).
+3. En el mismo cuadro, ponga talud 1-2 en desmonte y en terraplén, con una berma cada 4 metros de medio metro de ancho en los dos, y active la cubicación.
 
-![cuadro de diálogo Plataformas](../../images/image-180.png)
+   ![cuadro de diálogo Plataformas](../../images/image-180.png)
 
-## Ficheros resultantes
+## Resultados esperados
 
-* Plataforma de Terreno original.mdt: Fichero con formato propio de MDTop con el modelo digital del terreno con la plataforma proyectada. No incluido para ahorrar espacio.
+* *Plataforma de Terreno original*: el modelo digital con la plataforma y sus taludes.
 
-![plataforma de terreno original](../../images/image-181.png)
+  ![plataforma de Terreno original](../../images/image-181.png)
 
-* Cubicacion de Plataforma de Terreno original.mdt: Fichero con formato propio de MDTop con la cubicación resultado de comparar el MDT original y el proyectado. No incluido para ahorrar espacio.
+* *Cubicación de Plataforma de Terreno original*: la comparación con el terreno original (desmonte y terraplén).
 
-![cubicación de plataforma de terreno original](../../images/image-182.png)
+  ![cubicación de la plataforma](../../images/image-182.png)

@@ -121,6 +121,8 @@ Los campos siguientes, con prefijo **Transversal\_**, configuran los perfiles tr
 
 MDTopX lee los campos de la guitarra, de la presentación y del tipo de proyección de los perfiles transversales de los campos **Guitarra\_**, **Presenta\_** y **Tipo\_**, los mismos que utilizan los perfiles longitudinales. MDTopX no lee los campos con prefijo **Transversal\_Guitarra\_**, **Transversal\_Presenta\_** ni **Transversal\_Tipo\_**.
 
+Si algún perfil se sale en parte de los límites del modelo digital, MDTopX lo calcula igualmente (como al contestar **Sí** a la pregunta que hace la interfaz), escribe el aviso en MDTopX.LOG y termina con el código 2.
+
 Si el archivo no incluye un campo, MDTopX utiliza el valor que tiene guardado en sus preferencias. En una instalación sin preferencias guardadas, ese valor es el predeterminado indicado en cada campo.
 
 Es indiferente que los nombres de los campos estén en mayúsculas o en minúsculas.

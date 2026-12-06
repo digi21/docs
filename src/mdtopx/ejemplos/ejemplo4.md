@@ -1,47 +1,46 @@
-# Ejemplo 4: Obtener un mapa de tintas hipsométricas
+# Ejemplo 4: Mapa de tintas hipsométricas
 <!-- id: ejemplo4 -->
 
 [Ejemplos](/mdtopx/ejemplos/)
 
+Este ejemplo se abre desde el botón **?**, opción **Ejemplos**. En el cuadro de los ejemplos, el botón **Abrir datos iniciales** abre los ficheros de la carpeta *datos* y el botón **Abrir resultados esperados** abre los de la carpeta *resultados*.
+
+* Categoría: Mapas y visualización 3D.
+* Nivel: Básico.
+* Duración: 10 minutos.
+
 ## Objetivo
 
-Obtener el mapa de tintas hipsométricas de una cartografía.
+Obtener el mapa de tintas hipsométricas (colores por altitud, con sombreado) de una cartografía, recortado por un límite.
 
 ## Ficheros iniciales
 
-* HOJA1.DXF: Fichero con formato DXF de AutoCad, con la cartografía.
-* LIMITE.DXF: Fichero con formato DXF de AutoCad, con el límite de la zona de la cual se quiere obtener el mapa.
+En la carpeta *datos*:
+
+* *hoja1.DXF*: la cartografía.
+* *limite.DXF*: el límite de la zona de la que se quiere el mapa.
 
 ## Proceso
 
-* Cargar el fichero HOJA1.DXF en pantalla. Para ello utilice la orden [Abrir](../operaciones-con-archivos/abrir-archivo.md) del menú del [Botón MDTopX](../introduccion/boton-de-mdtopx.md), seleccionando el tipo de archivos DXF.
-* Llamar a la orden [Triangulación](../como/como-triangulacion.md) de la ficha de herramientas [Herramientas MDT](/mdtopx/herramientas-mdt/), que generará un modelo digital del terreno de la cartografía. En el cuadro de diálogo se podrán elegir qué líneas son líneas de ruptura y con qué líneas se desea calcular el modelo digital.
+1. Abra los datos iniciales con el botón **Abrir datos iniciales** y active la ventana de *hoja1.DXF*.
+2. Triangule la cartografía: pestaña **Herramientas MDT**, grupo **TIN**, botón **Triangular**. En el cuadro puede elegir qué líneas son de ruptura y cuáles entran en el modelo. Vea [Triangulación](../como/como-triangulacion.md).
 
-![cuadro de diálogo Triangulación](../../images/pantalla1-ejemplo4.jpg)
+   ![cuadro de diálogo Triangulación](../../images/pantalla1-ejemplo4.jpg)
 
-* Llamar a la orden [Tintas hipsométricas](../como/como-mapa-de-tintas-hipsometricas.md) de la ficha de herramientas [Herramientas MDT](../fichas-de-herramientas/ficha-de-herramientas-mdt/)y configurar el aspecto del mapa de tintas hipsométricas: gamas de color, sombreado, archivo con límite...
+3. Con la triangulación activa, genere el mapa: pestaña **Herramientas MDT**, grupo **Productos ráster**, botón **Tintas Hipsométricas**. Configure la gama de colores, el sombreado y, como límite, *limite.DXF*. Vea [Mapa de tintas hipsométricas](../como/como-mapa-de-tintas-hipsometricas.md).
 
-![cuadro de diálogo Tintas hipsométricas](../../images/pantalla2-ejemplo4.jpg)
+   ![cuadro de diálogo Tintas hipsométricas](../../images/pantalla2-ejemplo4.jpg)
 
-* Se genera un archivo ráster con la imagen.
+4. Se abre una imagen con el mapa. Puede guardarla en TIFF, BMP o JPEG; el fichero *.ORT* y el *.TFW* la georreferencian. Compárela con el resultado esperado (botón **Abrir resultados esperados**).
 
-## Ficheros resultantes
+## Resultados esperados
 
-* TRIANGULACION DE HOJA1.MDT: Fichero con formato propio de MDTop con el modelo digital del terreno. No incluido para ahorrar espacio.
+* *Triangulación de hoja1*: el modelo digital del terreno.
 
-![archivo con triangulación](../../images/pantalla4-ejemplo4.jpg)
+  ![triangulación de hoja1](../../images/pantalla4-ejemplo4.jpg)
 
-* TINTAS HIPSOMETRICAS DE TRIANGULACION DE HOJA1: Fichero con formato de imagen con el mapa de tintas hipsométricas. Este archivo podrá ser salvado en formato TIFF, BMP o JPEG.
+* *Tintas hipsométricas de Triangulación de hoja1*: la imagen del mapa, con su *.ORT* y su *.TFW*.
 
-![archivo con tintas hipsométricas](../../images/pantalla3-ejemplo4.jpg)
+  ![mapa de tintas hipsométricas](../../images/pantalla3-ejemplo4.jpg)
 
-* TINTAS HIPSOMETRICAS DE TRIANGULACION DE HOJA1.ORT: Fichero propio de MDTop, para facilitar la georreferenciación del archivo ráster.
-
-```ini
-[ort]
-Pixel=5.00
-X=319694.57
-Y=4814338.39
-Z=0.00
-EscalaZ=1.000000
-```
+En la carpeta *resultados* están *Triangulación de hoja1.MDT* y la imagen *Tintas hipsométricas de Triangulación de hoja1.TIF*, con sus ficheros *.ORT* y *.TFW*.

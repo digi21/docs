@@ -11,6 +11,7 @@ Estos comandos aparecen agrupados según los siguientes epígrafes:
 
 * [**Triangular**](../../como/como-triangulacion.md): Herramienta para generar un modelo digital del terreno de tipo TIN.
 * [**Productos civil**](productos-civil.md): Comandos relativos a la generación de documentos relacionados con Ingeniería Civil.
+* [**Perfiles**](perfiles-en-pantalla.md): Comandos para ver en pantalla el perfil del modelo digital a lo largo de una línea, moverlo a un lado y a otro y editar el modelo desde él.
 * [**Productos ráster**](productos-raster.md): Comandos relativos a la generación de documentos de imagen ráster.
 * [**Vista**](vista-de-mdt.md): Comandos relativos a la gestión de la vista del MDT.
 

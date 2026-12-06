@@ -1,48 +1,47 @@
-# Example 4: Obtain a hypsometric tint map
+# Example 4: Hypsometric tint map
 <!-- id: ejemplo4 -->
-<!-- origen: 51e054279492c7304cdbfd2cacd6add516d28c6d -->
+<!-- origen: 7513a160486cd2f5bf3370f20893f0dec51c999d -->
 
 [Examples](/mdtopx/ejemplos/)
 
+This example is opened from the help button **?**, option **Examples**. In the examples dialog box, the **Open initial data** button opens the files in the *datos* folder and the **Open expected results** button opens those in the *resultados* folder.
+
+* Category: Maps and 3D visualization.
+* Level: Basic.
+* Duration: 10 minutes.
+
 ## Objective
 
-Generate a hypsometric tint map from mapping data.
+Obtain the hypsometric tint map (colours by elevation, with hillshading) of a map, clipped by a boundary.
 
-## Input files
+## Initial files
 
-* HOJA1.DXF: AutoCad DXF mapping file.
-* LIMITE.DXF: AutoCad DXF boundary of the area to map.
+In the *datos* folder:
 
-## Procedure
+* *hoja1.DXF*: the map.
+* *limite.DXF*: the boundary of the area to map.
 
-* Load HOJA1.DXF using [Open](../operaciones-con-archivos/abrir-archivo.md) from the [MDTopX button](../introduccion/boton-de-mdtopx.md), selecting DXF files.
-* Run [Triangulate](../como/como-triangulacion.md) on the [DTM tools](/mdtopx/herramientas-mdt/) tab to generate a digital terrain model from the mapping. Select which lines are breaklines and which lines to use to calculate the model.
+## Process
 
-![Triangulation dialog](../../images/pantalla1-ejemplo4.jpg)
+1. Open the initial data with the **Open initial data** button and activate the *hoja1.DXF* window.
+2. Triangulate the map: **DTM tools** tab, **TIN** group, **Triangulate** button. In the dialog box you can choose which lines are breaklines and which ones go into the model. See [Triangulation](../como/como-triangulacion.md).
 
-* Run [Hypsometric](../como/como-mapa-de-tintas-hipsometricas.md) on the [DTM tools](../fichas-de-herramientas/ficha-de-herramientas-mdt/) tab and configure the map's appearance: color ranges, shading, boundary file, etc.
+   ![Triangulation dialog box](../../images/pantalla1-ejemplo4.jpg)
 
-![Hypsometric tint dialog](../../images/pantalla2-ejemplo4.jpg)
+3. With the triangulation active, generate the map: **DTM tools** tab, **Raster products** group, **Hypsometric** button. Set the colour range, the hillshading and, as the boundary, *limite.DXF*. See [Hypsometric tint map](../como/como-mapa-de-tintas-hipsometricas.md).
 
-* A raster image file is generated.
+   ![Hypsometric tints dialog box](../../images/pantalla2-ejemplo4.jpg)
 
-## Output files
+4. An image with the map is opened. You can save it as TIFF, BMP or JPEG; the *.ORT* and *.TFW* files georeference it. Compare it with the expected result (**Open expected results** button).
 
-* TRIANGULACION DE HOJA1.MDT: digital terrain model in MDTop's native format. Not included to save space.
+## Expected results
 
-![Triangulation file](../../images/pantalla4-ejemplo4.jpg)
+* *Triangulación de hoja1*: the digital terrain model.
 
-* TINTAS HIPSOMETRICAS DE TRIANGULACION DE HOJA1: hypsometric tint map image. Save it as TIFF, BMP or JPEG.
+  ![Triangulation of hoja1](../../images/pantalla4-ejemplo4.jpg)
 
-![Hypsometric tint file](../../images/pantalla3-ejemplo4.jpg)
+* *Tintas hipsométricas de Triangulación de hoja1*: the image of the map, with its *.ORT* and *.TFW* files.
 
-* TINTAS HIPSOMETRICAS DE TRIANGULACION DE HOJA1.ORT: MDTop native file providing raster georeferencing.
+  ![Hypsometric tint map](../../images/pantalla3-ejemplo4.jpg)
 
-```ini
-[ort]
-Pixel=5.00
-X=319694.57
-Y=4814338.39
-Z=0.00
-EscalaZ=1.000000
-```
+The *resultados* folder contains *Triangulación de hoja1.MDT* and the image *Tintas hipsométricas de Triangulación de hoja1.TIF*, with its *.ORT* and *.TFW* files.

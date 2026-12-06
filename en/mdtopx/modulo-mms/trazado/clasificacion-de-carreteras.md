@@ -62,6 +62,11 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
     narrow footbridge), and one of 1.5 m may not come out. Whatever hangs from the deck without reaching the ground (an edge
     beam, the crosshead of a hammerhead pier) belongs to the deck. Whatever the classification leaves in the overpass class,
     such as the crown of a tree next to the deck, comes out as part of the overpass.
+* **The alignment of the axis** (optional, with the vector data), in a new road document, not saved, called *Path of …*:
+  the plan (straights, clothoids and circular curves) and the vertical alignment (grades and vertical curves)
+  of the axis of the vector data, fitted as with **Fit axis geometry**, with its report if requested; and, measured with the
+  carriageway limits and the lane markings of the vector data, its typical sections (lanes and shoulders) and its superelevation
+  table; and its cross sections and longitudinal profile, with the terrain of the point cloud. See [below](#the-axis).
 * **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm,
   a web page): one row per safety barrier, wall, street light, sign, sign on posts, bollard, delineator post and overpass or tunnel. See [below](#the-inventory-database).
 
@@ -73,14 +78,15 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 | Keep what is already classified | The points that already have a class (neither 0 nor 1) are not touched. |
 | Synthetic points in the gaps of the carriageway (behind the vehicles) | Adds the synthetic points. Those of a previous pass are replaced. |
 | Vector | Generates the vector data in a new document. |
+| Alignment with its geometry (.VIA) | With the vector data, fits its axis and opens it as an alignment in a new road document. The **Parameters…** button opens the dialog box of **Fit axis geometry**, with the road type of track and the axis code of the code table; its values are the same as those of that tool. |
 | Inventory database (MMS database) | Writes the inventory database to the file below (choose it with the **...** button): a .txt or, with extension .html or .htm, a web page with the same table. It can be requested without the vector data. |
-| Arrows and give way markings with the mean shape of those in the file | In the vector data, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
+| Arrows and give way markings with the shape measured in the point cloud (unchecked: the figure of the standard) | In the vector data, when checked, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
 | LiDAR classes... | The class of each element. See the table below. |
 | Vector codes... | The code of each element of the vector data and of the database. See the table below. |
 | Default values | Returns the check boxes of the dialog box to their default values (not the classes nor the codes, which have their own button in their table). |
 
-In **Road vector** there are only the trajectory, the database, the mean shape check box and the buttons of the classes and
-of the codes.
+In **Road vector** there are only the trajectory, the alignment, the database, the measured shape check box and the buttons of the
+classes and of the codes.
 
 ### The classes
 
@@ -216,7 +222,7 @@ more), the arrow that best explains it is placed. The 16 m one can be straight o
 an exit arrow if its branch has paint. It is enough for the paint to cover part of the figure (the classification leaves part
 of some out of the road marking), but almost all the paint around it must fall inside.
 
-With the mean shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
+With the measured shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
 (laid one on top of the other; without those of the other lanes, with little paint), if there are three or more; otherwise,
 with the figure of the standard.
 
@@ -267,6 +273,83 @@ The other carriageways (the other carriageway of a dual carriageway in the corri
 long or more.
 
 Limit: if the trajectory goes from one carriageway to the other crossing the median, the axis can jump from one to the other.
+
+With **Alignment with its geometry (.VIA)**, each axis of 100 m or more is fitted with straights, clothoids and circular curves
+in plan, and with grades and vertical curves in elevation, and comes out as a road of the alignment. The axis of the vector
+data is a measured line with its undulations (about 10 cm), so the alignment separates from it a few decimetres; where the road
+does not follow a design geometry (a merge, a lane change, the end of a slip road), somewhat more. The alignment report says,
+curve by curve, how much.
+
+### The typical section and the superelevation
+
+They are measured with the lines of the vector data every 2 m of the fitted plan. On the normal to the plan, from the axis of
+the vector data, the nearest carriageway limit on each side and the lane markings between them are taken (two markings less
+than 0.5 m apart are one: a double line). Between two markings there is a lane. What lies outside the last marking is a
+shoulder if it measures less than 2.5 m and a lane if it measures more (a lane without an edge line); if the marking is less
+than 30 cm from the limit, there is no shoulder.
+
+* **Typical sections**: one per stretch with the same lanes and shoulders, with the median of their widths. A change shorter
+  than 100 m goes to the neighbouring stretch. Between two stretches, the section changes from one to the other over 50 m,
+  centred on the change (on a stretch shorter than 100 m, over half its length). If the axis moves from the centre line to
+  the centre of a lane, the section is another one. Each element (*Carril 1*, *Carril 2*…, *Arcén izquierdo*, *Arcén derecho*)
+  is stored in the typical section with its distances to the axis.
+* **Superelevation**: that of each side of the axis is the slope of a straight line from the axis through the heights of the
+  markings; that of the limit only counts on a side without markings, because it may be the top of a kerb. In each curve it is
+  the median of its arc; on the straights, the crossfall, the median of each straight. The superelevation table of the road,
+  *Peralte medido*, has the crossfall of the straight at the start and end of each curve with clothoids and the
+  superelevation of the arc on the circle. In a curve without clothoids, the change from crossfall to superelevation is a ramp
+  on the straight. Between the two arcs of a compound curve there is no crossfall.
+
+The alignment report includes the table of the stretches, that of the superelevation of each curve (with the crossfall before
+and after) and the graph of the superelevation measured on each side against that of the table. It highlights a curve whose
+inner edge is higher than the outer one.
+
+Limits: the superelevation assumes the crown is on the axis. If the axis runs along the centre of a lane and the crown is on
+the centre line, the side of the centre line comes out biased. Without a carriageway limit on one side there is no section at
+that point, but there is superelevation if there are markings on both sides. If lane markings continue beyond the nearest
+limit, that limit belongs to an island inside the carriageway and the edge is the next one; at an exit or an entry, the slip
+road may end up inside the section. The tapers of an acceleration or deceleration lane go into its stretch: its lane comes out
+narrower than it is.
+
+### The profiles
+
+Each road of the alignment carries its profiles, like that of the railway classification:
+
+* **Cross sections**: one every 10 m of chainage, 10 m to each side of the axis, which are the default spacing and widths of the
+  cross sections of a road document. The grade line of each cross section goes through the carriageway limits and the lane
+  markings it crosses, so that the profile table gives the distance to the axis and the elevation of each line. Two lines less
+  than 5 cm apart are one. If there is none on one side, the grade line also goes through the axis, at the elevation of the
+  longitudinal profile.
+* **Longitudinal profile**: the grade line of the axis.
+* **Terrain**: on each cross section, from one side to the other, and on the longitudinal profile, along the axis. It comes from
+  the ground points of the classified point cloud, in 25 cm cells: the carriageway, the shoulders, the ditches, the slopes and
+  what the classification filled in under the cars. Where there are no ground points, as in a shadow, there is no terrain. With
+  the terrain, the road also has volumes.
+* **Overpasses and tunnels**: where there is a ceiling over the axis (the underside of the deck measured by the vector data,
+  without its piers), there is a passage. One of 100 m or less is called *Paso superior N* (overpass); a longer one, *Túnel N*
+  (tunnel). The name carries its minimum clearance: the smallest one, every metre, between the underside and the grade line of
+  the carriageway (straight from one line to the next). Each one carries its ceiling in the longitudinal profile and cross
+  sections at its entry, at its exit and every 2.5 m under it, with the ceiling in pieces (the piers cut it). With
+  **Clearance** checked in the profile table settings, the profile table gives the clearance; and the points row of the
+  longitudinal profile marks the entry and the exit of each passage (*E.PS1* and *S.PS1*, *E.T1* and *S.T1*).
+
+The summary says how many cross sections there are, how many cross some carriageway line, how many have terrain and which
+overpasses and tunnels there are, with their minimum clearance.
+
+Limits: with the default text of the profile table, of two lines less than 1 m apart (a narrow shoulder between the edge line
+and the carriageway limit) only one may be labelled. A step, such as a kerb, is spread over the width of a cell.
+
+### The codes
+
+The alignment is drawn with these codes (their colours, those of the code list; a code that is not in it comes out grey):
+
+* **Plan**: the axis, *EJETRA*; with **Typical section** (View), the carriageway edge, *BORCAL*, the lane separation, *SEPCAR*, and
+  the shoulder edge, *BORARC*; the chainage marks and labels, those of **Label road**.
+* **Profiles**: the grade line, the terrain and the ceilings of the overpasses and tunnels, those of the profile settings.
+
+The **Properties** panel of the road document shows them in two groups, *Existing codes* (those in the code list) and *Not existing
+codes*, with what each one draws. One that is not in the list is added, with its colour, with the add button of the
+panel. The code list is case sensitive: an alignment made before 05/12/2026 has the axis with *EjeTra*.
 
 ## The inventory database
 

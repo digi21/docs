@@ -61,6 +61,11 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
     uno de 1,5 m puede no salir. Lo que cuelga del tablero sin llegar al suelo (una viga de borde, el dintel de una pila de
     martillo) es del tablero. Lo que la clasificación deje en la clase del techo, como la copa de un árbol junto al tablero,
     sale como parte del paso.
+* **El trazado del eje** (opcional, con el vectorial), en un documento de viales nuevo, sin guardar, llamado *Trazado de …*:
+  la planta (rectas, clotoides y curvas circulares) y el alzado (rasantes y acuerdos) del eje del vectorial, ajustados como con
+  [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con su informe si se pide; y, medidas con los límites de la
+  calzada y las marcas de carril del vectorial, sus secciones tipo (carriles y arcenes) y su tabla de peraltes; y sus perfiles
+  transversales y longitudinal, con el terreno de la nube. Ver [abajo](#el-eje).
 * **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o
   .htm, una página web): una fila por barrera, muro, farola, señal, cartel, bolardo, hito de arista y paso superior o túnel. Ver [abajo](#la-base-de-datos-del-inventario).
 
@@ -72,14 +77,15 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 | Conservar lo que ya esté clasificado | Los puntos que ya tienen una clase (ni 0 ni 1) no se tocan. |
 | Puntos sintéticos en los huecos de la calzada (tras los vehículos) | Añade los puntos sintéticos. Los de una pasada anterior se sustituyen. |
 | Vectorial | Genera el vectorial en un documento nuevo. |
+| Trazado con su geometría (.VIA) | Con el vectorial, ajusta su eje y lo abre como trazado en un documento de viales nuevo. El botón **Parámetros…** abre el cuadro de [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con el tipo de vía carretera y el código del eje de la tabla de códigos; sus valores son los mismos que los de esa herramienta. |
 | Base de datos del inventario (BBDD MMS) | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web con la misma tabla. Se puede pedir sin el vectorial. |
-| Flechas y ceda el paso con la forma media de los del fichero | En el vectorial, cada flecha y cada ceda el paso con la forma media de los de su tipo en el fichero, si hay tres o más, en lugar de la figura de la norma. |
+| Flechas y ceda el paso con la forma medida en la nube (sin marcar: la figura de la norma) | En el vectorial, marcada, cada flecha y cada ceda el paso con la forma medida en la nube: la media de los de su tipo en el fichero, si hay tres o más. Sin marcar, con la figura de la norma 8.2-IC. |
 | Clases LiDAR... | La clase de cada elemento. Ver la tabla de abajo. |
 | Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver la tabla de abajo. |
 | Valores por defecto | Vuelve a los valores por defecto de las casillas del cuadro (no a los de las clases ni a los de los códigos, que tienen su propio botón en su tabla). |
 
-En **Vectorial de carreteras** solo están la trayectoria, la base de datos, la casilla de la forma media y los botones de las
-clases y los códigos.
+En **Vectorial de carreteras** solo están la trayectoria, el trazado, la base de datos, la casilla de la forma medida y los
+botones de las clases y los códigos.
 
 ### Las clases
 
@@ -215,7 +221,7 @@ superficial (0,2 m² o más), se pone la flecha que mejor la explica. La de 16 m
 lado: es de salida si su ramal tiene pintura. Basta con que la pintura cubra una parte de la figura (la clasificación deja
 fuera de la marca vial parte de algunas), pero casi toda la de su alrededor tiene que caer dentro.
 
-Con la casilla de la forma media, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
+Con la casilla de la forma medida, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
 (puestos unos sobre otros; sin las de los demás carriles, con poca pintura), si hay tres o más; si no, con la figura de la
 norma.
 
@@ -265,6 +271,77 @@ paralelo a las demás.
 Las demás calzadas (la otra calzada de una autovía en el corredor) tienen su eje aparte, si tienen 200 m o más.
 
 Límite: si la trayectoria pasa de una calzada a otra cruzando la mediana, el eje puede saltar de una a otra.
+
+Con **Trazado con su geometría (.VIA)**, cada eje de 100 m o más se ajusta con rectas, clotoides y curvas circulares en planta,
+y con rasantes y acuerdos en alzado, y sale como un vial del trazado. El eje del vectorial es una línea medida con sus
+ondulaciones (unos 10 cm), de modo que el trazado se separa de él unos decímetros; donde la carretera no sigue una geometría
+de proyecto (una incorporación, un cambio de carril, el final de un ramal), algo más. El informe del trazado dice, curva a
+curva, cuánto.
+
+### La sección tipo y el peralte
+
+Se miden con las líneas del vectorial cada 2 m de la planta ajustada. En la normal de la planta, desde el eje del vectorial,
+se toman el límite de la calzada más cercano a cada lado y las marcas de carril que hay entre ellos (dos marcas a menos de
+0,5 m son una: una línea doble). Entre dos marcas hay un carril. Lo de fuera de la última marca es arcén si mide menos de 2,5 m
+y carril si mide más (un carril sin línea de borde); si la marca está a menos de 30 cm del límite, no hay arcén.
+
+* **Secciones tipo**: una por tramo con los mismos carriles y arcenes, con la mediana de sus anchos. Un cambio de menos de
+  100 m pasa al tramo de al lado. Entre dos tramos, la sección pasa de una a otra en 50 m, centrados en el cambio (en un
+  tramo de menos de 100 m, en la mitad de su longitud). Si el eje pasa de la raya central al centro de un carril, la
+  sección es otra. Cada elemento (*Carril 1*, *Carril 2*…, *Arcén izquierdo*, *Arcén derecho*) se guarda en la sección
+  tipo con sus distancias al eje.
+* **Peralte**: el de cada lado del eje es la pendiente de una recta desde el eje con las cotas de las marcas; la del límite
+  solo cuenta en un lado sin marcas, porque puede ser la de un bordillo. En cada curva vale la mediana de su arco; en las
+  rectas, el bombeo, la mediana de cada recta. La tabla de peraltes del vial, *Peralte medido*, lleva el bombeo de la recta en
+  el principio y el final de cada curva con clotoide y el peralte del arco en el círculo. En una curva sin clotoide, el paso
+  del bombeo al peralte es una rampa en la recta. Entre los dos arcos de una curva compuesta, no hay bombeo.
+
+El informe del trazado trae la tabla de los tramos, la del peralte de cada curva (con el bombeo de antes y de después) y la
+gráfica del peralte medido a cada lado frente al de la tabla. Resalta una curva con el borde interior más alto que el exterior.
+
+Límites: el peralte supone la cumbre en el eje. Si el eje va por el centro de un carril y la cumbre está en la raya central,
+el lado de la raya sale sesgado. Sin límite de la calzada a un lado no hay sección en ese punto, pero sí peralte si hay
+marcas a los dos lados. Si más allá del límite más cercano siguen marcas de carril, ese límite es el de una isleta dentro de
+la calzada y el borde es el siguiente; en una salida o una incorporación, el ramal puede quedar dentro de la sección. Las
+cuñas de un carril de aceleración o de deceleración entran en su tramo: su carril sale más estrecho de lo que es.
+
+### Los perfiles
+
+Cada vial del trazado lleva sus perfiles, como el de la [Clasificación FFCC](../ffcc/ajustar-geometria-de-eje.md#perfiles-de-las-vías):
+
+* **Transversales**: uno cada 10 m de PK, de 10 m a cada lado del eje, que son la distancia y los anchos por defecto de los
+  perfiles transversales de un documento de viales. La rasante de cada transversal pasa por los límites de la calzada y las
+  marcas de carril que corta, para que la guitarra dé la distancia al eje y la cota de cada línea. Dos líneas a menos de 5 cm
+  son una. Si a un lado no hay ninguna, la rasante pasa también por el eje, a la cota del longitudinal.
+* **Longitudinal**: la rasante del eje.
+* **Terreno**: en cada transversal, de un lado al otro, y en el longitudinal, en el eje. Sale de los puntos de suelo de la
+  nube clasificada, en celdas de 25 cm: la calzada, los arcenes, las cunetas, los taludes y lo que la clasificación rellenó bajo
+  los coches. Donde no hay puntos de suelo, como en una sombra, no hay terreno. Con el terreno, el vial tiene también masas.
+* **Pasos superiores y túneles**: donde hay techo sobre el eje (la cara inferior del tablero que mide el vectorial, sin sus
+  pilas), hay un paso. Uno de 100 m o menos se llama *Paso superior N*; uno más largo, *Túnel N*. El nombre lleva su gálibo
+  mínimo: el menor, cada metro, entre la cara inferior y la rasante de la calzada (recta de una línea a la siguiente). Cada
+  paso lleva su techo en el longitudinal y transversales en su entrada, en su salida y cada 2,5 m bajo él, con el techo en
+  trozos (las pilas lo cortan). Con **Gálibo** marcado en la configuración de la
+  [guitarra](../../herramientas-mdt/perfiles/guitarra.md), la guitarra da el gálibo; y la fila de los puntos del longitudinal
+  marca la entrada y la salida de cada paso (*E.PS1* y *S.PS1*, *E.T1* y *S.T1*).
+
+El resumen dice cuántos transversales hay, cuántos cortan alguna línea de la calzada, cuántos llevan terreno y qué pasos
+superiores y túneles hay, con su gálibo mínimo.
+
+Límites: con el texto de la guitarra por defecto, de dos líneas a menos de 1 m (un arcén estrecho entre la línea de borde y el
+límite de la calzada) puede rotularse solo una. Un escalón, como un bordillo, se reparte en el ancho de una celda.
+
+### Los códigos
+
+El trazado se dibuja con estos códigos (sus colores, los de la lista de códigos; un código que no está en ella sale gris):
+
+* **Planta**: el eje, *EJETRA*; con **Sección tipo** (Ver), el borde de la calzada, *BORCAL*, la separación de los carriles,
+  *SEPCAR*, y el borde del arcén, *BORARC*; las marcas y los textos de PK, los de **Rotular trazado**.
+* **Perfiles**: la rasante, el terreno y los techos de los pasos superiores y los túneles, los de la configuración de los perfiles.
+
+El panel de **Propiedades** del documento de viales los muestra en dos grupos, *Códigos existentes* (los que están en la lista de
+códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Uno que no está se da de alta, con su color, con el botón de añadir
+del panel. La lista de códigos distingue mayúsculas: un trazado hecho antes del 05/12/2026 tiene el eje con *EjeTra*.
 
 ## La base de datos del inventario
 

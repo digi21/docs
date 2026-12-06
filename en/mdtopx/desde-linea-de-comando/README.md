@@ -1,6 +1,6 @@
 # From the command line
 <!-- id: desde-linea-de-comando -->
-<!-- origen: cc484aed7eedc6919323ce489577eac22e972ce3 -->
+<!-- origen: 0abd3e455a2488a6c6ef3f5cef3723a2b1144bb3 -->
 
 MDTopX runs from the command line with parameters configuring the calculation. MDTopX calculation tools require the MDTopX.ini configuration file, an ASCII file with the configuration options. MDTopX looks for MDTopX.ini in the input file folder; if you specify the input file without a path, MDTopX looks for MDTopX.ini in the current working directory.
 
@@ -62,7 +62,7 @@ With an MDTopX command from this page, the `MDTopX.exe` process ends with an exi
 | --- | --- | --- |
 | 0 | MDTopX has recorded no error and no warning. | The command ended without MDTopX recording any errors or warnings. |
 | 1 | MDTopX has recorded at least one error. | Required arguments are missing. The license is not valid. MDTopX cannot open the input file, including a wildcard pattern with no match. The command is `/ORTOFOTO`. There is a read, write or calculation error. The command that adds digital terrain models has merged no file. The command does not match the type of the input file (for example, `/TRI` on an MDT file). MDTopX fails to start before the command begins. |
-| 2 | MDTopX has recorded at least one warning and no error. | The command that adds digital terrain models has merged some file and has not merged another. `/REF` could not load some reference. |
+| 2 | MDTopX has recorded at least one warning and no error. | The command that adds digital terrain models has merged some file and has not merged another. `/REF` could not load some reference. `/PER` or `/CUB` calculated profiles that fall partly outside the limits of the digital model. |
 
 * If MDTopX has recorded errors and warnings, the code is 1.
 * Informational messages do not change the code. Neither do the startup license warnings (end of technical support and end of the rental period), because MDTopX writes them before it starts running the command.

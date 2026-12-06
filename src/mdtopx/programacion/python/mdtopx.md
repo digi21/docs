@@ -17,6 +17,7 @@ Los algoritmos se documentan por áreas:
 | [Relieve e hidrología](mdtopx-relieve-hidrologia.md) | Líneas de ruptura hidrológicas (rejilla y triangulación), cuencas, rejillas hidrológicas, zonas inundables, encharcamiento y simulación 2D. |
 | [Nubes de puntos](mdtopx-nubes.md) | `PointCloud`, filtrado por rejilla, ajuste de planos, troceado y filtrado de archivos. |
 | [Cubicación de acopios](mdtopx-acopios.md) | Clasificación de suelo y techo, paredes y cubicación por zonas. |
+| [Gálibos de ferrocarril](mdtopx-galibos-ferrocarril.md) | Contornos de gálibo, gálibo límite y del pantógrafo de la Instrucción Ferroviaria de Gálibos, y medición de los gálibos de una nube (`railway_clearance`). |
 
 ## Tipos geométricos
 
