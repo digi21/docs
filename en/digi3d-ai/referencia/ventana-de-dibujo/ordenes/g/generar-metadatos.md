@@ -1,10 +1,10 @@
 # GENERATE\_METADATA
 <!-- id: generar-metadatos -->
-<!-- origen: ff004e83d0e90a68af687e6b518a378bd3619769 -->
+<!-- origen: e9571cd64cd81dc8ecd48e9add2d9e3c878bdba7 -->
 
 Creates one ISO 19139 (a standard of the International Organization for Standardization, ISO) metadata file for each layer of the files in a folder or in a list of files. Each metadata file is a copy of an Extensible Markup Language (XML) template in which the command replaces the template values with the corresponding layer data: identifier, coordinate reference system (CRS), geographic bounding box, geometry type, number of objects, character set, and dates.
 
-The command reads layers from shapefiles (`.shp`) and GeoPackage files (`.gpkg`). In a GeoPackage, the command also saves the metadata of each layer inside the file itself. File Geodatabases (`.gdb` folders) and GeoMedia files (`.mdb`) are recognized, but the command adds the error _Generating metadata from sources in \<format\> format is not available yet._ to the Tasks pane and continues with the next file.
+The command reads layers from shapefiles (`.shp`), GeoPackage files (`.gpkg`), and GeoMedia files (`.mdb`), and from File Geodatabase folders (`.gdb`). In a GeoPackage, the command also saves the metadata of each layer inside the file itself. In a File Geodatabase and in a GeoMedia file, the command only writes the XML files and does not modify the geodatabase or the GeoMedia file.
 
 ## Parameters
 
@@ -39,7 +39,7 @@ The command shows an error message, plays the error sound, and ends without crea
 
 ### Files processed by the command
 
-If the second parameter is a folder, the command processes the `.shp`, `.gpkg`, and `.mdb` files and the `.gdb` folders it contains, in alphabetical order. The command does not process the files in subfolders. Extensions are recognized in uppercase and lowercase.
+If the second parameter is a folder, the command processes the `.shp`, `.gpkg`, and `.mdb` files and the `.gdb` folders it contains, in alphabetical order. Each `.gdb` folder is processed as a File Geodatabase. The command does not process the files in other subfolders. Extensions are recognized in uppercase and lowercase.
 
 If the second parameter is a list, the command processes the files in list order. If a file in the list does not exist or does not have a supported extension, the command adds an error to the Tasks pane and continues with the next file.
 
@@ -47,7 +47,13 @@ If the second parameter is a list, the command processes the files in list order
 
 Each shapefile layer is the `.shp` file, and its name is the filename without the extension. The command writes the layer metadata in the shapefile folder, in the `<layer name>.xml` file: the metadata of `Buildings.shp` is written in `Buildings.xml`. The command does not modify the `Buildings.shp.xml` file created by ArcGIS. The metadata identifier of the layer is the layer name.
 
-Each feature table of a GeoPackage, that is, each table in `gpkg_contents` whose `data_type` is `features`, is a layer, and its name is the table name. The command writes the layer metadata in the GeoPackage folder, in the `<GeoPackage name without extension>_<layer name>.xml` file, and the layer metadata identifier is `<GeoPackage name without extension>_<table name>`, without replacing characters: the metadata of the `Roads` table of `Delivery.gpkg` is written in `Delivery_Roads.xml` with the identifier `Delivery_Roads`. In the XML filename, the command replaces with `_` the characters that Windows does not allow in a filename (`< > : " / \ | ? *`); the identifier keeps the table name unchanged.
+Each feature table of a GeoPackage, that is, each table in `gpkg_contents` whose `data_type` is `features`, is a layer, and its name is the table name. The command writes the layer metadata in the GeoPackage folder, in the `<GeoPackage name without extension>_<layer name>.xml` file, and the layer metadata identifier is `<GeoPackage name without extension>_<table name>`, without replacing characters: the metadata of the `Roads` table of `Delivery.gpkg` is written in `Delivery_Roads.xml` with the identifier `Delivery_Roads`.
+
+Each feature class of a File Geodatabase is a layer, including the feature classes inside a feature dataset, and its name is the feature class name. The command writes the layer metadata in the folder that contains the `.gdb` folder, in the `<.gdb folder name without extension>_<layer name>.xml` file, and the layer metadata identifier is `<.gdb folder name without extension>_<feature class name>`: the metadata of the `Roads` feature class of `Delivery.gdb` is written in `Delivery_Roads.xml` with the identifier `Delivery_Roads`.
+
+Each feature class of a GeoMedia file, that is, each row of the `GFeatures` table, is a layer, except text feature classes (`GeometryType` set to 5), which the command does not process. The layer name is the feature class name. The command writes the layer metadata in the GeoMedia file folder, in the `<GeoMedia file name without extension>_<layer name>.xml` file, and the layer metadata identifier is `<GeoMedia file name without extension>_<feature class name>`: the metadata of the `Roads` feature class of `Delivery.mdb` is written in `Delivery_Roads.xml` with the identifier `Delivery_Roads`.
+
+In the XML filename of a layer of a GeoPackage, a File Geodatabase, or a GeoMedia file, the command replaces with `_` the characters that Windows does not allow in a filename (`< > : " / \ | ? *`); the identifier keeps the layer name unchanged.
 
 If the metadata file already exists, the command overwrites it without asking for confirmation. If the metadata file is the template itself, the command does not overwrite it and adds an error to the Tasks pane.
 
@@ -109,6 +115,56 @@ The geometry type depends on the value of `geometry_type_name` in `gpkg_geometry
 
 The attribute character set is `utf8`.
 
+#### File Geodatabase
+
+The command reads the CRS from the geometry column definition of each feature class, both in the feature classes at the root of the geodatabase and in those inside a feature dataset. If the CRS identifier (WKID) is between 1 and 32767, inclusive, the command uses it as the EPSG code. Otherwise, the command gets the EPSG code from the WKT definition of the CRS; if the definition has no EPSG code, the command uses the `LatestWKID` value of the feature class definition when it is between 1 and 32767, inclusive. The command skips the layer and adds an error to the Tasks pane if the feature class has an unknown CRS, if the feature class definition cannot be read, or if no EPSG code can be obtained for the CRS.
+
+The number of objects is the number of rows in the feature class with geometry, excluding null geometries, empty geometries, and rows that Digi3D.AI has marked as deleted, which are the rows with a value other than 0 in the short integer `DIGI3D_DELETED` column. The geographic bounding box is calculated from the geometries of the same rows.
+
+If the layer has no geometry, the command adds a warning to the Tasks pane and writes the metadata without a geographic bounding box.
+
+The geometry type depends on the geometry type of the feature class:
+
+| Feature class geometry type | `MD_GeometricObjectTypeCode` |
+| :--- | :--- |
+| Point and Multipoint | `point` |
+| Polyline | `curve` |
+| Polygon | `surface` |
+| MultiPatch | `complex` |
+
+The attribute character set is `utf8`.
+
+#### GeoMedia
+
+The command opens the GeoMedia file in read-only mode and does not create in it the `DIGI3D_Tablas` and `DIGI3D_Eliminados` tables that the GeoMedia importer creates.
+
+The command gets the CRS from the row of the `GCoordSystem` table that the `GeometryProperties` table assigns to the geometry column of the feature class. If `GeometryProperties` assigns no CRS to the column, the command uses the first row of `GCoordSystem`, as the GeoMedia importer does. The EPSG code depends on the projection (`ProjAlgorithm`), the datum (`GeodeticDatum`), the zone (`Zone`), and the hemisphere (`Hemisphere`, in which 0 or an empty value means the northern hemisphere):
+
+| Projection | Datum | EPSG code |
+| :--- | :--- | :--- |
+| UTM (8) | ETRS89 (49), northern hemisphere | 25800 + zone |
+| UTM (8) | WGS84 (17) | 32600 + zone in the northern hemisphere; 32700 + zone in the southern hemisphere |
+| Geographic (39) | ETRS89 (49) | 4258 |
+| Geographic (39) | WGS84 (17) | 4326 |
+
+The command skips the layer and adds an error to the Tasks pane if the CRS assigned to the column has no row in `GCoordSystem` or if its combination of projection, datum, zone, and hemisphere is not in the previous table.
+
+The number of objects is the number of rows in the feature class with geometry, excluding null geometries, geometries without vertices, geometries of a type that the GeoMedia importer does not read, and rows that Digi3D.AI has marked as deleted, which are the rows whose primary key is in the `DIGI3D_Eliminados` table. The geographic bounding box is calculated from the vertices of the same geometries, with the coordinates stored in the file, as the GeoMedia importer reads them.
+
+If the layer has no geometry, the command adds a warning to the Tasks pane and writes the metadata without a geographic bounding box.
+
+The geometry type depends on the value of `GeometryType` in the `GFeatures` table:
+
+| `GeometryType` | `MD_GeometricObjectTypeCode` |
+| :--- | :--- |
+| 10 (points) | `point` |
+| 1 (lines) | `curve` |
+| 2 (areas) | `surface` |
+| 3 (any spatial type), 4 (coverage), and any other value | `complex` |
+| 5 (text) | The command does not process the feature class |
+
+The attribute character set is `ucs2`, because Microsoft Access stores text in 16-bit Unicode.
+
 ### Template elements changed by the command
 
 The command copies the template and changes these elements. If an element does not exist in the template, the command creates it in the position required by the ISO 19139 schema, except `alternateTitle` and `identifier`, which are only changed if they exist.
@@ -136,11 +192,11 @@ The command keeps the rest of the template, including comments and multi-line te
 
 The command adds the errors and warnings of each file and layer to the Tasks pane, with the file path, and continues with the next layer. The messages about a layer include the layer name. If there is any error, the command ends with the error sound.
 
-With a GeoPackage, the command also adds these errors and continues with the next file:
+With a GeoPackage, a File Geodatabase, or a GeoMedia file, the command also adds these errors and continues with the next file or .gdb folder:
 
-* If the file cannot be opened or is not a GeoPackage, the command adds an error with the filename instead of the layer name.
-* If the GeoPackage has no feature table, the command adds the error _The file \<path\> contains no feature layer._
-* If the command cannot load the `Digi21.IO.GeoPackage.dll` library of the GeoPackage importer, it adds the error _Cannot load the library \<path\>, which reads files in GeoPackage format (Windows error \<code\>)._
+* If the file or .gdb folder cannot be opened or does not have the expected format, the command adds an error with the file or folder name instead of the layer name. A `.gdb` folder without the catalog of a File Geodatabase (the `a00000001.gdbtable` file) and a `.mdb` file that is not a Microsoft Access database do not have the expected format.
+* If the file or .gdb folder has no feature layer, the command adds the error _The file \<path\> contains no feature layer._ A GeoMedia file that only has text feature classes has no layer.
+* If the command cannot load the importer library of the format (`Digi21.IO.GeoPackage.dll`, `Digi21.IO.FileGDB.dll`, or `Digi21.IO.Geomedia.dll`), it adds the error _Cannot load the library \<path\>, which reads files in \<format\> format (Windows error \<code\>)._
 
 ## Command characteristics
 

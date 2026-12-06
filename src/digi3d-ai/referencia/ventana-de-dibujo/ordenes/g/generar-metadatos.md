@@ -3,7 +3,7 @@
 
 Crea un archivo de metadatos ISO 19139, norma de la Organización Internacional de Normalización (ISO), por cada capa de los archivos de una carpeta o de una lista de archivos. Cada archivo de metadatos es una copia de una plantilla en lenguaje de marcado extensible (XML) en la que la orden sustituye los valores de la plantilla por los datos correspondientes a la capa: identificador, sistema de referencia de coordenadas, rectángulo geográfico, tipo de geometría, número de objetos, juego de caracteres y fechas.
 
-La orden lee capas de archivos shapefile (`.shp`) y GeoPackage (`.gpkg`). En un GeoPackage, la orden guarda los metadatos de cada capa también dentro del propio archivo. Los archivos File Geodatabase (carpetas `.gdb`) y GeoMedia (`.mdb`) se reconocen, pero la orden añade al panel de tareas el error _La generación de metadatos de orígenes en formato \<formato\> aún no está disponible._ y continúa con el archivo siguiente.
+La orden lee capas de archivos shapefile (`.shp`), GeoPackage (`.gpkg`) y GeoMedia (`.mdb`) y de carpetas File Geodatabase (`.gdb`). En un GeoPackage, la orden guarda los metadatos de cada capa también dentro del propio archivo. En una File Geodatabase y en un archivo GeoMedia, la orden solo escribe los archivos XML y no modifica la geodatabase ni el archivo GeoMedia.
 
 ## Parámetros
 
@@ -38,7 +38,7 @@ La orden muestra un mensaje de error, emite el sonido de error y termina sin cre
 
 ### Archivos que procesa la orden
 
-Si el segundo parámetro es una carpeta, la orden procesa los archivos `.shp`, `.gpkg` y `.mdb` y las carpetas `.gdb` que contiene, por orden alfabético. La orden no procesa los archivos de las subcarpetas. Las extensiones se reconocen tanto en mayúsculas como en minúsculas.
+Si el segundo parámetro es una carpeta, la orden procesa los archivos `.shp`, `.gpkg` y `.mdb` y las carpetas `.gdb` que contiene, por orden alfabético. Cada carpeta `.gdb` se procesa como una File Geodatabase. La orden no procesa los archivos de las demás subcarpetas. Las extensiones se reconocen tanto en mayúsculas como en minúsculas.
 
 Si el segundo parámetro es una lista, la orden procesa los archivos en el orden de la lista. Si un archivo de la lista no existe o no tiene una extensión admitida, la orden añade un error al panel de tareas y continúa con el archivo siguiente.
 
@@ -46,7 +46,13 @@ Si el segundo parámetro es una lista, la orden procesa los archivos en el orden
 
 Cada capa de un shapefile es el archivo `.shp`, y su nombre es el del archivo sin la extensión. La orden escribe los metadatos de la capa en la carpeta del shapefile, en el archivo `<nombre de la capa>.xml`: los metadatos de `Edificios.shp` se escriben en `Edificios.xml`. La orden no modifica el archivo `Edificios.shp.xml`, que es el que crea ArcGIS. El identificador de los metadatos de la capa es el nombre de la capa.
 
-Cada tabla de entidades de un GeoPackage, es decir, cada tabla de `gpkg_contents` cuyo `data_type` es `features`, es una capa, y su nombre es el de la tabla. La orden escribe los metadatos de la capa en la carpeta del GeoPackage, en el archivo `<nombre del GeoPackage sin extensión>_<nombre de la capa>.xml`, y el identificador de los metadatos de la capa es `<nombre del GeoPackage sin extensión>_<nombre de la tabla>`, sin sustituir caracteres: los metadatos de la tabla `Viales` de `Entrega.gpkg` se escriben en `Entrega_Viales.xml` con el identificador `Entrega_Viales`. En el nombre del archivo XML, la orden sustituye por `_` los caracteres que Windows no admite en un nombre de archivo (`< > : " / \ | ? *`); el identificador conserva el nombre de la tabla sin cambios.
+Cada tabla de entidades de un GeoPackage, es decir, cada tabla de `gpkg_contents` cuyo `data_type` es `features`, es una capa, y su nombre es el de la tabla. La orden escribe los metadatos de la capa en la carpeta del GeoPackage, en el archivo `<nombre del GeoPackage sin extensión>_<nombre de la capa>.xml`, y el identificador de los metadatos de la capa es `<nombre del GeoPackage sin extensión>_<nombre de la tabla>`, sin sustituir caracteres: los metadatos de la tabla `Viales` de `Entrega.gpkg` se escriben en `Entrega_Viales.xml` con el identificador `Entrega_Viales`.
+
+Cada clase de entidades de una File Geodatabase es una capa, también las clases que están dentro de un dataset de entidades, y su nombre es el de la clase. La orden escribe los metadatos de la capa en la carpeta que contiene la carpeta `.gdb`, en el archivo `<nombre de la carpeta .gdb sin la extensión>_<nombre de la capa>.xml`, y el identificador de los metadatos de la capa es `<nombre de la carpeta .gdb sin la extensión>_<nombre de la clase>`: los metadatos de la clase `Viales` de `Entrega.gdb` se escriben en `Entrega_Viales.xml` con el identificador `Entrega_Viales`.
+
+Cada clase de entidades de un archivo GeoMedia, es decir, cada fila de la tabla `GFeatures`, es una capa, salvo las clases de textos (`GeometryType` igual a 5), que la orden no procesa. El nombre de la capa es el de la clase. La orden escribe los metadatos de la capa en la carpeta del archivo GeoMedia, en el archivo `<nombre del archivo GeoMedia sin extensión>_<nombre de la capa>.xml`, y el identificador de los metadatos de la capa es `<nombre del archivo GeoMedia sin extensión>_<nombre de la clase>`: los metadatos de la clase `Viales` de `Entrega.mdb` se escriben en `Entrega_Viales.xml` con el identificador `Entrega_Viales`.
+
+En el nombre del archivo XML de una capa de un GeoPackage, una File Geodatabase o un archivo GeoMedia, la orden sustituye por `_` los caracteres que Windows no admite en un nombre de archivo (`< > : " / \ | ? *`); el identificador conserva el nombre de la capa sin cambios.
 
 Si el archivo de metadatos ya existe, la orden lo sobrescribe sin pedir confirmación. Si el archivo de metadatos es la propia plantilla, la orden no lo sobrescribe y añade un error al panel de tareas.
 
@@ -108,6 +114,56 @@ El tipo de geometría depende del valor de `geometry_type_name` en `gpkg_geometr
 
 El juego de caracteres de los atributos es `utf8`.
 
+#### File Geodatabase
+
+La orden lee el sistema de referencia de coordenadas de la definición de la columna de geometría de cada clase, tanto en las clases de la raíz de la geodatabase como en las de un dataset de entidades. Si el identificador del sistema (WKID) está entre 1 y 32767, ambos incluidos, la orden lo usa como código EPSG. Si no, la orden obtiene el código EPSG de la definición del sistema en formato WKT; si la definición no tiene código EPSG, la orden usa el valor de `LatestWKID` de la definición de la clase cuando está entre 1 y 32767, ambos incluidos. La orden omite la capa y añade un error al panel de tareas si la clase tiene el sistema de referencia de coordenadas desconocido, si no se puede leer la definición de la clase o si no se puede obtener un código EPSG para el sistema de referencia de coordenadas.
+
+El número de objetos es el número de filas de la clase con geometría, sin contar las geometrías nulas, las geometrías vacías ni las filas que Digi3D.AI ha marcado como borradas, que son las que tienen un valor distinto de 0 en la columna `DIGI3D_DELETED` de tipo entero corto. El rectángulo geográfico se calcula con las geometrías de esas mismas filas.
+
+Si la capa no tiene ninguna geometría, la orden añade un aviso al panel de tareas y escribe los metadatos sin rectángulo geográfico.
+
+El tipo de geometría depende del tipo de geometría de la clase:
+
+| Tipo de geometría de la clase | `MD_GeometricObjectTypeCode` |
+| :--- | :--- |
+| Point y Multipoint | `point` |
+| Polyline | `curve` |
+| Polygon | `surface` |
+| MultiPatch | `complex` |
+
+El juego de caracteres de los atributos es `utf8`.
+
+#### GeoMedia
+
+La orden abre el archivo GeoMedia en modo de solo lectura y no crea en él las tablas `DIGI3D_Tablas` y `DIGI3D_Eliminados` que crea el importador de GeoMedia.
+
+La orden obtiene el sistema de referencia de coordenadas de la fila de la tabla `GCoordSystem` que la tabla `GeometryProperties` asigna a la columna de geometría de la clase. Si `GeometryProperties` no asigna ningún sistema a la columna, la orden usa la primera fila de `GCoordSystem`, como el importador de GeoMedia. El código EPSG depende de la proyección (`ProjAlgorithm`), del datum (`GeodeticDatum`), del huso (`Zone`) y del hemisferio (`Hemisphere`, en el que 0 o un valor vacío indican el hemisferio norte):
+
+| Proyección | Datum | Código EPSG |
+| :--- | :--- | :--- |
+| UTM (8) | ETRS89 (49), hemisferio norte | 25800 + huso |
+| UTM (8) | WGS84 (17) | 32600 + huso en el hemisferio norte; 32700 + huso en el hemisferio sur |
+| Geográficas (39) | ETRS89 (49) | 4258 |
+| Geográficas (39) | WGS84 (17) | 4326 |
+
+La orden omite la capa y añade un error al panel de tareas si el sistema asignado a la columna no tiene fila en `GCoordSystem` o si su combinación de proyección, datum, huso y hemisferio no aparece en la tabla anterior.
+
+El número de objetos es el número de filas de la clase con geometría, sin contar las geometrías nulas, las geometrías sin vértices, las geometrías de un tipo que el importador de GeoMedia no lee ni las filas que Digi3D.AI ha marcado como borradas, que son las que tienen su clave primaria en la tabla `DIGI3D_Eliminados`. El rectángulo geográfico se calcula con los vértices de esas mismas geometrías, con las coordenadas almacenadas en el archivo, como las lee el importador de GeoMedia.
+
+Si la capa no tiene ninguna geometría, la orden añade un aviso al panel de tareas y escribe los metadatos sin rectángulo geográfico.
+
+El tipo de geometría depende del valor de `GeometryType` en la tabla `GFeatures`:
+
+| `GeometryType` | `MD_GeometricObjectTypeCode` |
+| :--- | :--- |
+| 10 (puntos) | `point` |
+| 1 (líneas) | `curve` |
+| 2 (áreas) | `surface` |
+| 3 (cualquier tipo espacial), 4 (cobertura) y cualquier otro valor | `complex` |
+| 5 (textos) | La orden no procesa la clase |
+
+El juego de caracteres de los atributos es `ucs2`, porque Microsoft Access guarda los textos en Unicode de 16 bits.
+
 ### Elementos de la plantilla que cambia la orden
 
 La orden copia la plantilla y cambia estos elementos. Si un elemento no existe en la plantilla, la orden lo crea en la posición que indica el esquema ISO 19139, salvo `alternateTitle` y `identifier`, que solo se cambian si existen.
@@ -135,11 +191,11 @@ La orden conserva el resto de la plantilla, incluidos los comentarios y los text
 
 La orden añade al panel de tareas los errores y avisos de cada archivo y de cada capa, con la ruta del archivo, y continúa con la capa siguiente. Los mensajes de una capa incluyen el nombre de la capa. Si hay algún error, la orden termina con el sonido de error.
 
-Con un GeoPackage, la orden añade además estos errores y continúa con el archivo siguiente:
+Con un GeoPackage, una File Geodatabase o un archivo GeoMedia, la orden añade además estos errores y continúa con el siguiente archivo o carpeta .gdb:
 
-* Si el archivo no se puede abrir o no es un GeoPackage, la orden añade un error con el nombre del archivo en lugar del nombre de la capa.
-* Si el GeoPackage no tiene ninguna tabla de entidades, la orden añade el error _El archivo \<ruta\> no contiene ninguna capa de entidades._
-* Si la orden no puede cargar la biblioteca `Digi21.IO.GeoPackage.dll` del importador de GeoPackage, añade el error _No se puede cargar la biblioteca \<ruta\>, que lee los archivos en formato GeoPackage (error de Windows \<código\>)._
+* Si el archivo o la carpeta .gdb no se pueden abrir o no tienen el formato esperado, la orden añade un error con el nombre del archivo o de la carpeta en lugar del nombre de la capa. Una carpeta `.gdb` sin el catálogo de una File Geodatabase (el archivo `a00000001.gdbtable`) y un archivo `.mdb` que no es una base de datos de Microsoft Access no tienen el formato esperado.
+* Si el archivo o la carpeta .gdb no contienen ninguna capa de entidades, la orden añade el error _El archivo \<ruta\> no contiene ninguna capa de entidades._ Un archivo GeoMedia que solo tiene clases de textos no tiene ninguna capa.
+* Si la orden no puede cargar la biblioteca del importador del formato (`Digi21.IO.GeoPackage.dll`, `Digi21.IO.FileGDB.dll` o `Digi21.IO.Geomedia.dll`), añade el error _No se puede cargar la biblioteca \<ruta\>, que lee los archivos en formato \<formato\> (error de Windows \<código\>)._
 
 ## Características de la orden
 
