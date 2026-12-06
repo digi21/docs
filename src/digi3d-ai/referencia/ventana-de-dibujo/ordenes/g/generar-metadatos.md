@@ -3,7 +3,7 @@
 
 Crea un archivo de metadatos ISO 19139, norma de la Organización Internacional de Normalización (ISO), por cada capa de los archivos de una carpeta o de una lista de archivos. Cada archivo de metadatos es una copia de una plantilla en lenguaje de marcado extensible (XML) en la que la orden sustituye los valores de la plantilla por los datos correspondientes a la capa: identificador, sistema de referencia de coordenadas, rectángulo geográfico, tipo de geometría, número de objetos, juego de caracteres y fechas.
 
-En esta versión, la orden solo lee capas de archivos shapefile (`.shp`). Los archivos GeoPackage (`.gpkg`), File Geodatabase (carpetas `.gdb`) y GeoMedia (`.mdb`) se reconocen, pero la orden añade al panel de tareas el error _La generación de metadatos de orígenes en formato \<formato\> aún no está disponible._ y continúa con el archivo siguiente.
+La orden lee capas de archivos shapefile (`.shp`) y GeoPackage (`.gpkg`). En un GeoPackage, la orden guarda los metadatos de cada capa también dentro del propio archivo. Los archivos File Geodatabase (carpetas `.gdb`) y GeoMedia (`.mdb`) se reconocen, pero la orden añade al panel de tareas el error _La generación de metadatos de orígenes en formato \<formato\> aún no está disponible._ y continúa con el archivo siguiente.
 
 ## Parámetros
 
@@ -44,11 +44,32 @@ Si el segundo parámetro es una lista, la orden procesa los archivos en el orden
 
 ### Archivo de metadatos de cada capa
 
-Cada capa de un shapefile es el archivo `.shp`, y su nombre es el del archivo sin la extensión. La orden escribe los metadatos de la capa en la carpeta del shapefile, en el archivo `<nombre de la capa>.xml`: los metadatos de `Edificios.shp` se escriben en `Edificios.xml`. La orden no modifica el archivo `Edificios.shp.xml`, que es el que crea ArcGIS. Si el archivo de metadatos ya existe, la orden lo sobrescribe sin pedir confirmación. Si el archivo de metadatos es la propia plantilla, la orden no lo sobrescribe y añade un error al panel de tareas.
+Cada capa de un shapefile es el archivo `.shp`, y su nombre es el del archivo sin la extensión. La orden escribe los metadatos de la capa en la carpeta del shapefile, en el archivo `<nombre de la capa>.xml`: los metadatos de `Edificios.shp` se escriben en `Edificios.xml`. La orden no modifica el archivo `Edificios.shp.xml`, que es el que crea ArcGIS. El identificador de los metadatos de la capa es el nombre de la capa.
+
+Cada tabla de entidades de un GeoPackage, es decir, cada tabla de `gpkg_contents` cuyo `data_type` es `features`, es una capa, y su nombre es el de la tabla. La orden escribe los metadatos de la capa en la carpeta del GeoPackage, en el archivo `<nombre del GeoPackage sin extensión>_<nombre de la capa>.xml`, y el identificador de los metadatos de la capa es `<nombre del GeoPackage sin extensión>_<nombre de la tabla>`, sin sustituir caracteres: los metadatos de la tabla `Viales` de `Entrega.gpkg` se escriben en `Entrega_Viales.xml` con el identificador `Entrega_Viales`. En el nombre del archivo XML, la orden sustituye por `_` los caracteres que Windows no admite en un nombre de archivo (`< > : " / \ | ? *`); el identificador conserva el nombre de la tabla sin cambios.
+
+Si el archivo de metadatos ya existe, la orden lo sobrescribe sin pedir confirmación. Si el archivo de metadatos es la propia plantilla, la orden no lo sobrescribe y añade un error al panel de tareas.
 
 Por cada archivo creado, la orden escribe en el panel Resultados _Archivo de metadatos creado: \<ruta\>_. Al terminar, la orden escribe en el panel Resultados y en la barra de estado el número de archivos de metadatos creados y el número de archivos o capas con errores.
 
+### Metadatos dentro del GeoPackage
+
+Después de escribir el archivo XML de una capa de un GeoPackage, la orden guarda el mismo XML dentro del GeoPackage con la extensión de metadatos de la norma GeoPackage del Open Geospatial Consortium (OGC), `gpkg_metadata`:
+
+* En la tabla `gpkg_metadata`, un registro con `md_scope` igual a `dataset`, `md_standard_uri` igual a `http://www.isotc211.org/2005/gmd`, `mime_type` igual a `text/xml` y el XML en la columna `metadata`.
+* En la tabla `gpkg_metadata_reference`, un registro que asocia el registro de `gpkg_metadata` a la capa, con `reference_scope` igual a `table` y `table_name` igual al nombre de la tabla.
+
+Si el GeoPackage no tiene las tablas `gpkg_metadata`, `gpkg_metadata_reference` o `gpkg_extensions`, la orden las crea con la definición de la norma y registra la extensión `gpkg_metadata` en `gpkg_extensions`.
+
+Si la capa ya tiene un registro ISO 19139 (con `md_standard_uri` igual a `http://www.isotc211.org/2005/gmd`) cuyo `gmd:fileIdentifier` es el identificador de los metadatos de la capa, la orden sustituye el XML de ese registro y actualiza la fecha (`timestamp`) de su referencia en `gpkg_metadata_reference`. Si ningún registro ISO 19139 asociado a la capa tiene el identificador de los metadatos de la capa, la orden añade un registro con ese identificador. La orden no modifica los demás registros de metadatos del archivo, como los de GDAL (*Geospatial Data Abstraction Library*) o los ISO 19139 con otro identificador.
+
+La orden guarda los metadatos de cada capa en una transacción. Si la orden no puede guardar los metadatos de la capa, por ejemplo porque otro programa mantiene bloqueado el GeoPackage durante más de 5 segundos, la orden descarta los cambios de esa capa en el GeoPackage, conserva el archivo XML, añade el error al panel de tareas y continúa con la capa siguiente.
+
+Por cada capa cuyos metadatos guarda, la orden escribe en el panel Resultados _Metadatos de la capa \<capa\> guardados dentro del archivo \<ruta\>_.
+
 ### Datos que la orden calcula de la capa
+
+#### Shapefile
 
 La orden lee el sistema de referencia de coordenadas del archivo `.prj` y obtiene el código del sistema de referencia de coordenadas en el registro EPSG (European Petroleum Survey Group). La orden omite la capa y añade un error al panel de tareas si el shapefile no tiene archivo `.prj`, si el archivo `.prj` no se puede leer o si su sistema de referencia de coordenadas no tiene código EPSG.
 
@@ -67,20 +88,40 @@ El tipo de geometría depende del tipo del shapefile:
 
 El juego de caracteres de los atributos se obtiene del archivo `.cpg`. Si el archivo `.cpg` no existe, la orden obtiene el juego de caracteres de los atributos del identificador de idioma de la cabecera del archivo `.dbf`; un archivo `.dbf` sin identificador de idioma se interpreta con la codificación UTF-8 (Unicode Transformation Format de 8 bits), como hace el importador de shapefiles. Si la página de códigos no tiene un valor equivalente en `MD_CharacterSetCode`, por ejemplo la 850, la orden conserva el valor de la plantilla.
 
+#### GeoPackage
+
+La orden lee el sistema de referencia de coordenadas de la columna de geometría de la capa en la tabla `gpkg_geometry_columns` y busca su definición en la tabla `gpkg_spatial_ref_sys`. Si la organización del sistema es `EPSG`, el código EPSG es el de la columna `organization_coordsys_id`. Si la organización del sistema de referencia de coordenadas no es `EPSG`, la orden obtiene el código EPSG de la definición del sistema en formato WKT (*Well-Known Text*), como con el archivo `.prj` de un shapefile. La orden omite la capa y añade un error al panel de tareas si el sistema no está definido (`srs_id` igual a 0 o a -1, o sin fila en `gpkg_spatial_ref_sys`), si su definición no se puede leer o si no tiene código EPSG.
+
+El número de objetos es el número de filas de la tabla de la capa con geometría, sin contar las geometrías nulas, las geometrías vacías ni las filas que Digi3D.AI ha marcado como borradas, que son las que tienen en la columna `DIGI3D_DELETED` un valor distinto de 0. El rectángulo geográfico se calcula con las geometrías de esas mismas filas; la orden no usa el rectángulo envolvente almacenado en la tabla `gpkg_contents`.
+
+Si la capa no tiene ninguna geometría, la orden añade un aviso al panel de tareas y escribe los metadatos sin rectángulo geográfico.
+
+El tipo de geometría depende del valor de `geometry_type_name` en `gpkg_geometry_columns`:
+
+| `geometry_type_name` | `MD_GeometricObjectTypeCode` |
+| :--- | :--- |
+| `POINT` y `MULTIPOINT` | `point` |
+| `LINESTRING`, `MULTILINESTRING`, `CIRCULARSTRING`, `COMPOUNDCURVE`, `CURVE` y `MULTICURVE` | `curve` |
+| `POLYGON`, `MULTIPOLYGON`, `CURVEPOLYGON`, `SURFACE`, `MULTISURFACE`, `POLYHEDRALSURFACE`, `TIN` y `TRIANGLE` | `surface` |
+| `GEOMETRYCOLLECTION` | `complex` |
+| `GEOMETRY` y cualquier otro valor | El tipo de las geometrías de la capa si todas son del mismo tipo; si no, `complex` |
+
+El juego de caracteres de los atributos es `utf8`.
+
 ### Elementos de la plantilla que cambia la orden
 
 La orden copia la plantilla y cambia estos elementos. Si un elemento no existe en la plantilla, la orden lo crea en la posición que indica el esquema ISO 19139, salvo `alternateTitle` y `identifier`, que solo se cambian si existen.
 
 | Elemento | Valor |
 | :--- | :--- |
-| `gmd:fileIdentifier` | Nombre de la capa |
+| `gmd:fileIdentifier` | Identificador de los metadatos de la capa |
 | `gmd:characterSet` | `utf8`, porque la orden escribe el archivo de metadatos en UTF-8 |
 | `gmd:parentIdentifier` | Valor de `gmd:fileIdentifier` de la plantilla. Si la plantilla no tiene `gmd:fileIdentifier`, la orden conserva el valor de `gmd:parentIdentifier` de la plantilla |
 | `gmd:dateStamp` | Fecha del día en que se ejecuta la orden |
 | `gmd:spatialRepresentationInfo/gmd:MD_VectorSpatialRepresentation` | `gmd:geometricObjects` con el tipo de geometría y el número de objetos de la capa. Si la plantilla no tiene `gmd:topologyLevel`, la orden lo crea con el valor `geometryOnly` |
 | `gmd:code` del primer `gmd:RS_Identifier` de `gmd:referenceSystemInfo` | `http://www.opengis.net/def/crs/EPSG/0/<código EPSG>`. Si el `gmd:codeSpace` de ese identificador es `EPSG`, solo el código |
-| `gmd:alternateTitle` de la cita | Nombre de la capa |
-| `gmd:code` del `gmd:identifier` de la cita | Nombre de la capa. El resto del identificador, como `gmd:codeSpace`, no cambia |
+| `gmd:alternateTitle` de la cita | Identificador de los metadatos de la capa |
+| `gmd:code` del `gmd:identifier` de la cita | Identificador de los metadatos de la capa. El resto del identificador, como `gmd:codeSpace`, no cambia |
 | `gmd:CI_Date` de tipo `creation` de la cita | Fecha de creación del tercer parámetro o, si no se indica, fecha del día |
 | `gmd:spatialRepresentationType` | `vector` |
 | `gmd:characterSet` de `gmd:MD_DataIdentification` | Juego de caracteres de los atributos de la capa |
@@ -93,6 +134,12 @@ La orden conserva el resto de la plantilla, incluidos los comentarios y los text
 ### Errores
 
 La orden añade al panel de tareas los errores y avisos de cada archivo y de cada capa, con la ruta del archivo, y continúa con la capa siguiente. Los mensajes de una capa incluyen el nombre de la capa. Si hay algún error, la orden termina con el sonido de error.
+
+Con un GeoPackage, la orden añade además estos errores y continúa con el archivo siguiente:
+
+* Si el archivo no se puede abrir o no es un GeoPackage, la orden añade un error con el nombre del archivo en lugar del nombre de la capa.
+* Si el GeoPackage no tiene ninguna tabla de entidades, la orden añade el error _El archivo \<ruta\> no contiene ninguna capa de entidades._
+* Si la orden no puede cargar la biblioteca `Digi21.IO.GeoPackage.dll` del importador de GeoPackage, añade el error _No se puede cargar la biblioteca \<ruta\>, que lee los archivos en formato GeoPackage (error de Windows \<código\>)._
 
 ## Características de la orden
 

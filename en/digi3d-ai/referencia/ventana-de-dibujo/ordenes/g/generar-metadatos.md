@@ -1,10 +1,10 @@
 # GENERATE\_METADATA
 <!-- id: generar-metadatos -->
-<!-- origen: 499ac5cdabb4da7ad5493799eda40de497625369 -->
+<!-- origen: ff004e83d0e90a68af687e6b518a378bd3619769 -->
 
 Creates one ISO 19139 (a standard of the International Organization for Standardization, ISO) metadata file for each layer of the files in a folder or in a list of files. Each metadata file is a copy of an Extensible Markup Language (XML) template in which the command replaces the template values with the corresponding layer data: identifier, coordinate reference system (CRS), geographic bounding box, geometry type, number of objects, character set, and dates.
 
-In this version, the command only reads layers from shapefiles (`.shp`). GeoPackage files (`.gpkg`), File Geodatabases (`.gdb` folders), and GeoMedia files (`.mdb`) are recognized, but the command adds the error _Generating metadata from sources in \<format\> format is not available yet._ to the Tasks pane and continues with the next file.
+The command reads layers from shapefiles (`.shp`) and GeoPackage files (`.gpkg`). In a GeoPackage, the command also saves the metadata of each layer inside the file itself. File Geodatabases (`.gdb` folders) and GeoMedia files (`.mdb`) are recognized, but the command adds the error _Generating metadata from sources in \<format\> format is not available yet._ to the Tasks pane and continues with the next file.
 
 ## Parameters
 
@@ -45,11 +45,32 @@ If the second parameter is a list, the command processes the files in list order
 
 ### Metadata file of each layer
 
-Each shapefile layer is the `.shp` file, and its name is the filename without the extension. The command writes the layer metadata in the shapefile folder, in the `<layer name>.xml` file: the metadata of `Buildings.shp` is written in `Buildings.xml`. The command does not modify the `Buildings.shp.xml` file created by ArcGIS. If the metadata file already exists, the command overwrites it without asking for confirmation. If the metadata file is the template itself, the command does not overwrite it and adds an error to the Tasks pane.
+Each shapefile layer is the `.shp` file, and its name is the filename without the extension. The command writes the layer metadata in the shapefile folder, in the `<layer name>.xml` file: the metadata of `Buildings.shp` is written in `Buildings.xml`. The command does not modify the `Buildings.shp.xml` file created by ArcGIS. The metadata identifier of the layer is the layer name.
+
+Each feature table of a GeoPackage, that is, each table in `gpkg_contents` whose `data_type` is `features`, is a layer, and its name is the table name. The command writes the layer metadata in the GeoPackage folder, in the `<GeoPackage name without extension>_<layer name>.xml` file, and the layer metadata identifier is `<GeoPackage name without extension>_<table name>`, without replacing characters: the metadata of the `Roads` table of `Delivery.gpkg` is written in `Delivery_Roads.xml` with the identifier `Delivery_Roads`. In the XML filename, the command replaces with `_` the characters that Windows does not allow in a filename (`< > : " / \ | ? *`); the identifier keeps the table name unchanged.
+
+If the metadata file already exists, the command overwrites it without asking for confirmation. If the metadata file is the template itself, the command does not overwrite it and adds an error to the Tasks pane.
 
 For each file created, the command writes _Metadata file created: \<path\>_ in the Results pane. When it finishes, the command writes the number of metadata files created and the number of files or layers with errors in the Results pane and in the status bar.
 
+### Metadata inside the GeoPackage
+
+After writing the XML file of a GeoPackage layer, the command saves the same XML inside the GeoPackage using the metadata extension of the Open Geospatial Consortium (OGC) GeoPackage standard, `gpkg_metadata`:
+
+* In the `gpkg_metadata` table, a record with `md_scope` set to `dataset`, `md_standard_uri` set to `http://www.isotc211.org/2005/gmd`, `mime_type` set to `text/xml`, and the XML in the `metadata` column.
+* In the `gpkg_metadata_reference` table, a record that links the record in `gpkg_metadata` to the layer, with `reference_scope` set to `table` and `table_name` set to the table name.
+
+If the GeoPackage does not have the `gpkg_metadata`, `gpkg_metadata_reference`, or `gpkg_extensions` tables, the command creates them with the definition in the standard and registers the `gpkg_metadata` extension in `gpkg_extensions`.
+
+If the layer already has an ISO 19139 record (with `md_standard_uri` set to `http://www.isotc211.org/2005/gmd`) whose `gmd:fileIdentifier` is the metadata identifier of the layer, the command replaces the XML of that record and updates the date (`timestamp`) of its reference in `gpkg_metadata_reference`. If no ISO 19139 record associated with the layer has the layer metadata identifier, the command adds a record with that identifier. The command does not modify the other metadata records of the file, such as those written by GDAL (Geospatial Data Abstraction Library) or ISO 19139 records with another identifier.
+
+The command saves the metadata of each layer in a transaction. If the command cannot save the layer metadata, for example because another program keeps the GeoPackage locked for more than 5 seconds, the command discards the changes made to the GeoPackage for that layer, keeps the XML file, adds the error to the Tasks pane, and continues with the next layer.
+
+For each layer whose metadata it saves, the command writes _Metadata for layer \<layer\> saved inside the file \<path\>_ in the Results pane.
+
 ### Data calculated from the layer
+
+#### Shapefile
 
 The command reads the CRS from the `.prj` file and gets the coordinate reference system's code in the EPSG (European Petroleum Survey Group) registry. The command skips the layer and adds an error to the Tasks pane if the shapefile has no `.prj` file, if the `.prj` file cannot be read, or if its CRS has no EPSG code.
 
@@ -68,20 +89,40 @@ The geometry type depends on the shapefile type:
 
 The attribute character set is read from the `.cpg` file. If there is no `.cpg` file, the command reads the attribute character set from the language driver identifier in the `.dbf` header; a `.dbf` file without a language driver identifier is read using UTF-8 (8-bit Unicode Transformation Format) encoding, as the shapefile importer does. If the code page has no equivalent value in `MD_CharacterSetCode`, for example code page 850, the command keeps the template value.
 
+#### GeoPackage
+
+The command reads the CRS of the layer geometry column from the `gpkg_geometry_columns` table and looks up its definition in the `gpkg_spatial_ref_sys` table. If the organization of the CRS is `EPSG`, the EPSG code is the value of the `organization_coordsys_id` column. If the organization of the CRS is not `EPSG`, the command gets the EPSG code from the Well-Known Text (WKT) definition of the CRS, as with the `.prj` file of a shapefile. The command skips the layer and adds an error to the Tasks pane if the CRS is undefined (`srs_id` set to 0 or -1, or no row in `gpkg_spatial_ref_sys`), if its definition cannot be read, or if it has no EPSG code.
+
+The number of objects is the number of rows in the layer table with geometry, excluding null geometries, empty geometries, and rows that Digi3D.AI has marked as deleted, which are the rows with a value other than 0 in the `DIGI3D_DELETED` column. The geographic bounding box is calculated from the geometries of the same rows; the command does not use the bounding box stored in the `gpkg_contents` table.
+
+If the layer has no geometry, the command adds a warning to the Tasks pane and writes the metadata without a geographic bounding box.
+
+The geometry type depends on the value of `geometry_type_name` in `gpkg_geometry_columns`:
+
+| `geometry_type_name` | `MD_GeometricObjectTypeCode` |
+| :--- | :--- |
+| `POINT` and `MULTIPOINT` | `point` |
+| `LINESTRING`, `MULTILINESTRING`, `CIRCULARSTRING`, `COMPOUNDCURVE`, `CURVE`, and `MULTICURVE` | `curve` |
+| `POLYGON`, `MULTIPOLYGON`, `CURVEPOLYGON`, `SURFACE`, `MULTISURFACE`, `POLYHEDRALSURFACE`, `TIN`, and `TRIANGLE` | `surface` |
+| `GEOMETRYCOLLECTION` | `complex` |
+| `GEOMETRY` and any other value | The type of the layer geometries if all of them have the same type; otherwise, `complex` |
+
+The attribute character set is `utf8`.
+
 ### Template elements changed by the command
 
 The command copies the template and changes these elements. If an element does not exist in the template, the command creates it in the position required by the ISO 19139 schema, except `alternateTitle` and `identifier`, which are only changed if they exist.
 
 | Element | Value |
 | :--- | :--- |
-| `gmd:fileIdentifier` | Layer name |
+| `gmd:fileIdentifier` | Metadata identifier of the layer |
 | `gmd:characterSet` | `utf8`, because the command writes the metadata file in UTF-8 |
 | `gmd:parentIdentifier` | Value of `gmd:fileIdentifier` in the template. If the template has no `gmd:fileIdentifier`, the command preserves the value of `gmd:parentIdentifier` in the template |
 | `gmd:dateStamp` | Date on which the command runs |
 | `gmd:spatialRepresentationInfo/gmd:MD_VectorSpatialRepresentation` | `gmd:geometricObjects` with the geometry type and number of objects of the layer. If the template has no `gmd:topologyLevel`, the command creates it with the value `geometryOnly` |
 | `gmd:code` of the first `gmd:RS_Identifier` in `gmd:referenceSystemInfo` | `http://www.opengis.net/def/crs/EPSG/0/<EPSG code>`. If the `gmd:codeSpace` of that identifier is `EPSG`, only the code |
-| `gmd:alternateTitle` of the citation | Layer name |
-| `gmd:code` of the citation `gmd:identifier` | Layer name. The rest of the identifier, such as `gmd:codeSpace`, does not change |
+| `gmd:alternateTitle` of the citation | Metadata identifier of the layer |
+| `gmd:code` of the citation `gmd:identifier` | Metadata identifier of the layer. The rest of the identifier, such as `gmd:codeSpace`, does not change |
 | `gmd:CI_Date` of type `creation` in the citation | Creation date from the third parameter or, if omitted, the current date |
 | `gmd:spatialRepresentationType` | `vector` |
 | `gmd:characterSet` of `gmd:MD_DataIdentification` | Attribute character set of the layer |
@@ -94,6 +135,12 @@ The command keeps the rest of the template, including comments and multi-line te
 ### Errors
 
 The command adds the errors and warnings of each file and layer to the Tasks pane, with the file path, and continues with the next layer. The messages about a layer include the layer name. If there is any error, the command ends with the error sound.
+
+With a GeoPackage, the command also adds these errors and continues with the next file:
+
+* If the file cannot be opened or is not a GeoPackage, the command adds an error with the filename instead of the layer name.
+* If the GeoPackage has no feature table, the command adds the error _The file \<path\> contains no feature layer._
+* If the command cannot load the `Digi21.IO.GeoPackage.dll` library of the GeoPackage importer, it adds the error _Cannot load the library \<path\>, which reads files in GeoPackage format (Windows error \<code\>)._
 
 ## Command characteristics
 
