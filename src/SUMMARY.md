@@ -2111,6 +2111,7 @@
           * [Ejemplos de programación](digi3d-ai/programacion/python/referencia/crskit/ejemplos.md)
   * [Novedades de la versión](digi3d-ai/novedades-version/README.md)
     * [2026](digi3d-ai/novedades-version/2026/README.md)
+      * [2027.0.0.435](digi3d-ai/novedades-version/2026/2027-0-0-435.md)
       * [2027.0.0.431](digi3d-ai/novedades-version/2026/2027-0-0-431.md)
       * [2027.0.0.422](digi3d-ai/novedades-version/2026/2027-0-0-422.md)
       * [2027.0.0.415](digi3d-ai/novedades-version/2026/2027-0-0-415.md)
