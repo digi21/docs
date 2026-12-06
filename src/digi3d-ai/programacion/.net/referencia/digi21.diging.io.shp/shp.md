@@ -49,7 +49,7 @@ public Shp(string path, DigiTab digiTab, DelegateGetWkt GetWkt, bool readOnly, C
 
 Al abrir, se cargan todas las capas de la carpeta que tienen archivo `.shx`. Las sobrecargas de esta clase no muestran el cuadro de diálogo de selección de capas.
 
-Las coordenadas se guardan sin redondear (el parámetro *Decimales de precisión* del formato vale 0).
+Por defecto, las coordenadas se guardan sin redondear (la propiedad `Precision` vale 0).
 
 Los constructores lanzan `Exception`, con el mensaje del error, si falla la apertura de la carpeta; por ejemplo, si en la tabla de códigos varios códigos de la misma capa no tienen condición.
 
@@ -64,6 +64,7 @@ Los constructores lanzan `Exception`, con el mensaje del error, si falla la aper
 | `string ConnectionString` | Cadena de conexión de la base de datos, o una cadena vacía si no tiene. |
 | `IDictionary<string, int> DatabaseTables` | Tablas de la base de datos: nombre de la tabla y número de tabla. |
 | `bool Visible` | Visibilidad del archivo en Digi3D.AI. No afecta a la lectura ni a la escritura. |
+| `int Precision` | Número de decimales al que se redondean las coordenadas de cada entidad antes de guardarla; es el parámetro *Decimales de precisión* del formato. Con 0, el valor por defecto, no se redondean. Se puede cambiar en cualquier momento después de crear el objeto: `Add` aplica el valor vigente en esa llamada a cada entidad que guarda. `Precision` no modifica el número de decimales de los campos numéricos de la tabla `.dbf`; el esquema de esa tabla en la tabla de códigos determina dicho número. Lanza `ArgumentOutOfRangeException` si se asigna un valor fuera del rango de 0 a 12, ambos incluidos. |
 | `double? Xmin`, `double Ymin`, `double Zmin`, `double Xmax`, `double Ymax`, `double Zmax` | Coordenadas mínimas y máximas de las capas, leídas de sus cabeceras. `Xmin` vale `null` si `Valid` es `false`. El ensamblado instalado declara además un descriptor de acceso `set` en las seis propiedades, que lanza `InvalidOperationException`. |
 | `bool Valid` | `true` si las coordenadas mínimas y máximas son válidas. |
 | `double Width`, `double Height`, `double Depth` | `Xmax - Xmin`, `Ymax - Ymin` y `Zmax - Zmin`. |

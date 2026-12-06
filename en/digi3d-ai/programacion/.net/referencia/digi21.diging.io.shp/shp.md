@@ -1,6 +1,6 @@
 # Shp
 <!-- id: shp-3 -->
-<!-- origen: 73c847e59a91f5c458850a3b402f504bcb7d96c1 -->
+<!-- origen: 0f9c36976e4f661797e5da175331ad9d405c0ec9 -->
 
 Namespace: `Digi21.DigiNG.IO.Shp`  
 Assembly: [Digi21.DigiNG.IO.Shp](/digi3d-ai/programacion/.net/referencia/digi21.diging.io.shp/)
@@ -50,7 +50,7 @@ public Shp(string path, DigiTab digiTab, DelegateGetWkt GetWkt, bool readOnly, C
 
 On opening, all layers in the folder with a `.shx` file are loaded. This class's overloads do not display the layer selection dialog box.
 
-Coordinates are stored without rounding (the format's *Precision decimals* parameter is 0).
+By default, coordinates are stored without rounding (the `Precision` property is 0).
 
 The constructors throw `Exception`, with the error message, if opening the folder fails; for example, if several codes for the same layer have no condition in the code table.
 
@@ -65,6 +65,7 @@ The constructors throw `Exception`, with the error message, if opening the folde
 | `string ConnectionString` | Database connection string, or an empty string if there is no database. |
 | `IDictionary<string, int> DatabaseTables` | Database tables: table name and table number. |
 | `bool Visible` | File visibility in Digi3D.AI. Does not affect reading or writing. |
+| `int Precision` | Number of decimals to which each entity's coordinates are rounded before it is stored; this is the format's *Precision decimals* parameter. With 0, the default, coordinates are not rounded. `Precision` can be changed at any time after the object is created: `Add` applies the value in effect during that call to each entity it stores. `Precision` does not change the number of decimals of the numeric fields of the `.dbf` table; the schema of that table in the code table determines that number. Throws `ArgumentOutOfRangeException` if a value outside the range 0 to 12, both included, is assigned. |
 | `double? Xmin`, `double Ymin`, `double Zmin`, `double Xmax`, `double Ymax`, `double Zmax` | Minimum and maximum layer coordinates, read from their headers. `Xmin` is `null` if `Valid` is `false`. The installed assembly also declares a `set` accessor on all six properties, which throws `InvalidOperationException`. |
 | `bool Valid` | `true` if minimum and maximum coordinates are valid. |
 | `double Width`, `double Height`, `double Depth` | `Xmax - Xmin`, `Ymax - Ymin` and `Zmax - Zmin`. |
