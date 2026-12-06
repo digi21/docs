@@ -1,6 +1,6 @@
 # Sensors
 <!-- id: sensores -->
-<!-- origen: ebecae479462bea04440969dde58f664e9e24f1a -->
+<!-- origen: 6eb4514ce8014b788cf913961d352ef32ecd16cf -->
 
 The photogrammetric window displays models obtained with different sensors.
 
@@ -21,6 +21,7 @@ Sensors can be monoscopic (one image), stereoscopic (always a stereo image pair)
 | [VM Quasi-Panoramic](vm-quasi-panoramic.md) | Quasi-panoramic images | Stereoscopic | No | No |
 | [Web Map Service](wms.md) | Layers from a WMS server | Monoscopic | No | No |
 | [Web Map Tile Service](wmts.md) | Tiled layers from a WMTS server | Monoscopic | No | No |
+| [3D models](modelos-3d.md) | OBJ meshes and 3D Tiles tilesets | Stereoscopic | Yes | Yes |
 
 **Synthetic** means the model is generated instead of formed from real images, for example from a point cloud or an orthophotograph and digital surface model.
 

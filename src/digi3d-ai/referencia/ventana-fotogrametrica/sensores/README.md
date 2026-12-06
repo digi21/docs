@@ -20,6 +20,7 @@ Hay sensores monoscópicos (muestran una única imagen), sensores estereoscópic
 | [VM Quasi-Panoramic](vm-quasi-panoramic.md) | Imágenes cuasi-panorámicas | Estereoscópico | No | No |
 | [Web Map Service](wms.md) | Capas de un servidor WMS | Monoscópico | No | No |
 | [Web Map Tile Service](wmts.md) | Capas teseladas de un servidor WMTS | Monoscópico | No | No |
+| [Modelos 3D](modelos-3d.md) | Mallas OBJ y tilesets de 3D Tiles | Estereoscópico | Sí | Sí |
 
 La columna **Sintético** indica que el modelo no se forma a partir de imágenes reales, sino que se genera de forma sintética (por ejemplo, a partir de una nube de puntos o de una ortofotografía y un modelo digital de superficies).
 

@@ -33,7 +33,7 @@ Mientras una ventana fotogramétrica está a pantalla completa, la ventana princ
 
 * El menú **Ventana fotogramétrica**, insertado detrás del menú **Archivo**, con las opciones que actúan sobre la ventana a pantalla completa.
 * Al final de la barra de estado, los indicadores de la ventana fotogramétrica: zoom, velocidades, tipo de coordenadas, coordenadas, sistema de referencia, Z tentativa y pedal, con las listas desplegables de zoom y de tipo de coordenadas.
-* Arriba, una barra con una copia de los botones que el sensor del modelo añade a la barra de herramientas del sensor. Por ejemplo, el sensor de Modelos 3D añade **Z automática**, **Superior** e **Inferior**. Digi3D.AI rehace la copia al cambiar de modelo y la quita al salir de la pantalla completa; la copia no se guarda en la disposición de barras.
+* Arriba, una barra con una copia de los botones que el sensor del modelo añade a la barra de herramientas del sensor. Por ejemplo, el sensor [Modelos 3D](sensores/modelos-3d.md) añade **Z automática**, **Superior** e **Inferior**. Digi3D.AI rehace la copia al cambiar de modelo y la quita al salir de la pantalla completa; la copia no se guarda en la disposición de barras.
 * Los botones de las barras de herramientas de la ventana principal que no atiende la ventana de dibujo actúan sobre la ventana fotogramétrica a pantalla completa.
 
 Al desactivar la pantalla completa, Digi3D.AI vuelve a mostrar el menú y los indicadores en la ventana fotogramétrica y elimina la barra copiada de la ventana principal.

@@ -1,6 +1,6 @@
 # Full screen
 <!-- id: pantalla-completa-ventana-fotogrametrica -->
-<!-- origen: 305921ac9262cf55297e47fab32962af2c089785 -->
+<!-- origen: 2597495c6d37080511832b6b651ef970e799721c -->
 
 The photogrammetric window can fill a whole monitor, without title bar, menus, toolbars, status bar or panels. This mode is intended for 3D glasses and 3D televisions that Windows identifies as one more monitor and that show the image for each eye in one half of the screen: side-by-side (SBS) or top-and-bottom.
 
@@ -34,7 +34,7 @@ While a photogrammetric window is full screen, the main Digi3D.AI window contain
 
 * The **Photogrammetric window** menu, inserted after the **File** menu, with the options that act on the full-screen window.
 * At the end of the status bar, the indicators of the photogrammetric window: zoom, speeds, coordinate type, coordinates, reference system, tentative Z and pedal, with the zoom and coordinate type drop-down lists.
-* At the top, a toolbar with a copy of the buttons that the sensor of the model adds to the sensor's toolbar. For example, the 3D models sensor adds **Automatic Z**, **Top** and **Bottom**. Digi3D.AI rebuilds the copy when the model changes and removes it when full screen ends; the copy is not saved in the toolbar layout.
+* At the top, a toolbar with a copy of the buttons that the sensor of the model adds to the sensor's toolbar. For example, the [3D models](sensores/modelos-3d.md) sensor adds **Automatic Z**, **Top** and **Bottom**. Digi3D.AI rebuilds the copy when the model changes and removes it when full screen ends; the copy is not saved in the toolbar layout.
 * The buttons of the main window toolbars that the drawing window does not handle act on the full-screen photogrammetric window.
 
 When full screen ends, Digi3D.AI shows the menu and the indicators in the photogrammetric window again and removes the copied toolbar from the main window.

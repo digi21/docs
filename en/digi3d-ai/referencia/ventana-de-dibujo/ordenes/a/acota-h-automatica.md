@@ -1,6 +1,6 @@
 # AUTOMATIC\_HEIGHT\_LABEL
 <!-- id: acota-h-automatica -->
-<!-- origen: 22a17d2cc00d4873a4a73424c3cd181bf27e1f40 -->
+<!-- origen: 7fe05f3b135041da088c2463bb44492df61f6559 -->
 
 If the active sensor supports it, project a line downward and upward and dimension its intersection with the model.
 
@@ -10,7 +10,7 @@ Does not accept parameters.
 
 ## Notes
 
-An open photogrammetric window with a supporting sensor (the point cloud sensor) is required. If no photogrammetric window is open or the active sensor does not support this command, display an error message and end.
+An open photogrammetric window with a supporting sensor (the [PointCloud](../../../ventana-fotogrametrica/sensores/point-cloud.md) and [3D models](../../../ventana-fotogrametrica/sensores/modelos-3d.md) sensors) is required. If no photogrammetric window is open or the active sensor does not support this command, display an error message and end.
 
 As the cursor moves, find the nearest model point below and above it and preview the dimension. Enter a point to add these to the drawing file:
 

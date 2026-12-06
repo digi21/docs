@@ -1,6 +1,6 @@
 # Create model
 <!-- id: crear-modelo -->
-<!-- origen: d7130238280502a342d73e03d6ac663cba98e2d5 -->
+<!-- origen: 6313f3b610f35f04107a0c3dcd68aa9ff820c73b -->
 
 ![Create model dialog](../../../images/crear-modelo.png)
 
@@ -18,7 +18,7 @@ This dialog creates a model file (`.d3d`) and adds it to the selected strip. It 
 
 ## Notes
 
-* Before creating the model file, Digi3D.AI checks the properties of the [Web Map Service](../ventana-fotogrametrica/sensores/wms.md), [Web Map Tile Service](../ventana-fotogrametrica/sensores/wmts.md) and 3D models sensors (for example, the server URL): if a property is invalid, Digi3D.AI displays a message and the dialog remains open. With the other sensors, **Create** accepts sensor parameters as they are.
+* Before creating the model file, Digi3D.AI checks the properties of the [Web Map Service](../ventana-fotogrametrica/sensores/wms.md), [Web Map Tile Service](../ventana-fotogrametrica/sensores/wmts.md) and [3D models](../ventana-fotogrametrica/sensores/modelos-3d.md) sensors (for example, the server URL): if a property is invalid, Digi3D.AI displays a message and the dialog remains open. With the other sensors, **Create** accepts sensor parameters as they are.
 * Before creating the file, Digi3D.AI removes leading and trailing spaces from **.d3d file name** and a typed `.d3d` extension. If the resulting name is empty, ends with a period or a space, contains control characters or any of the characters `\ / : * ? " < > |`, or is a reserved Windows name (`CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9` and `LPT1` to `LPT9`, with or without extension), Digi3D.AI displays a message, selects the field and the dialog remains open.
 * If the `.d3d` file already exists in the working directory, **Create** asks “Do you want to save the new model in the existing model file?”. **No** leaves the dialog open with **.d3d file name** selected. **Yes** updates the file's working directory, sensor and parameters, preserving the rest of its contents.
 * If the file cannot be written, Digi3D.AI displays “Unable to create photogrammetric model”, with the file path and failure description. The model is still added to **Models**.
