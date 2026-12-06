@@ -1,6 +1,6 @@
 # CUT\_F\_CENTROID
 <!-- id: cortar-f-centroide -->
-<!-- origen: 74ae2d9596fb8010f4e8fccea8d83341f25f790a -->
+<!-- origen: 6910e626b95f318efcf32ee16b62e7dcd927a09b -->
 
 Generate a new file with the elements inside the boundary of a drawing entity with a specific centroid.
 
@@ -15,6 +15,8 @@ Generate a new file with the elements inside the boundary of a drawing entity wi
 
 If you specify fewer than four parameters, the command plays an error sound and displays a message. Without parameters, the command finishes without doing anything.
 
+If the exporter parameters do not have the format required by the exporter for the specified extension, the command plays an error sound, displays a message with the format of those parameters and generates no file. If the file of a sheet cannot be created, the command records the error in the task panel, continues with the remaining sheets and plays an error sound after processing the remaining sheets.
+
 ### Example
 
 `CUT_F_CENTROID="C:\Trabajos\carpeta\" bin "2 0 0 0 0" SHEET`
@@ -25,6 +27,12 @@ In this example:
 * bin is the extension of the file to generate.
 * "2 0 0 0 0 " are the export parameters: here, 2 means cm, 0 0 0 is the origin, and 0 means no locking.
 * SHEET is the code used to draw the boundaries and write the centroids.
+
+### Example with double-precision Digi files
+
+`CUT_F_CENTROID="C:\Trabajos\carpeta\" bind "" SHEET`
+
+The `bind` exporter parameters are not those of `bin`: they are the database data model manager and the database connection string (see [Double-precision Digi files](../../importadores-y-exportadores/bin-doble-precision.md)). In this example, `""` means that the generated files do not connect to any database. To connect the generated files to a database, write the manager and the connection string in a single parameter in double quotes, with each value in single quotes: `bind "'Manager name' 'connection string'"`. The `bind` exporter accepts an empty parameter string or a string containing exactly two values. `"2 0 0 0 0"` contains five values and is invalid.
 
 ## Notes
 

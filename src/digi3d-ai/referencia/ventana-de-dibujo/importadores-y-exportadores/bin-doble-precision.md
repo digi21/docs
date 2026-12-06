@@ -15,8 +15,15 @@ PARAMETROS_IMPORTACION=.bind <NombreGestorModeloDatosBaseDatos> <ConexionBBDD>
 
 | Número de parámetro | Descripción | Opcional |
 | :--- | :--- | :--- |
-| 1 | Gestor del modelo de datos de base de datos | No |
-| 2 | Cadena de conexión a la base de datos | No |
+| 1 | Gestor del modelo de datos de base de datos | Solo si se omiten los dos parámetros |
+| 2 | Cadena de conexión a la base de datos | Solo si se omiten los dos parámetros |
+
+Los parámetros admiten dos formas:
+
+* Ningún parámetro, o un texto vacío (`""`): el archivo no se conecta a ninguna base de datos.
+* Los dos parámetros: el gestor del modelo de datos y la cadena de conexión. Escribe entre comillas simples cada valor que contenga espacios, signos `=` o comas, y escribe los dos valores juntos entre comillas dobles: `PARAMETROS_IMPORTACION=.bind "'Nombre del gestor' 'Data Source=servidor;Initial Catalog=base_de_datos'"`.
+
+Con otro número de parámetros, como los cinco de `"2 0 0 0 0"` del importador/exportador de archivos `.bin`, el importador/exportador rechaza la línea y la orden que la usa muestra el formato esperado.
 
 
 ## Parámetros del motor de importación/exportación

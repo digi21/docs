@@ -1,6 +1,6 @@
 # Double-precision Digi files
 <!-- id: bin-doble-precision -->
-<!-- origen: fb25ad6bbf83d9ddd1da7e26f10ed7fd3bfe345e -->
+<!-- origen: db3141846f0ce3e9425706756681060225cf52df -->
 
 Importer and exporter for **Double-precision Digi files**.
 
@@ -16,8 +16,15 @@ IMPORTATION_PARAMETERS=.bind <NombreGestorModeloDatosBaseDatos> <ConexionBBDD>
 
 | Parameter number | Description | Optional |
 | :--- | :--- | :--- |
-| 1 | Database data model manager | No |
-| 2 | Database connection string | No |
+| 1 | Database data model manager | Only if both parameters are omitted |
+| 2 | Database connection string | Only if both parameters are omitted |
+
+The parameters accept two forms:
+
+* No parameters, or an empty text (`""`): the file does not connect to any database.
+* Both parameters: the data model manager and the connection string. Enclose in single quotes each value that contains spaces, `=` signs or commas, and enclose both values together in double quotes: `PARAMETROS_IMPORTACION=.bind "'Manager name' 'Data Source=server;Initial Catalog=database'"`.
+
+With any other number of parameters, such as the five in `"2 0 0 0 0"` of the `.bin` file importer/exporter, the importer/exporter rejects the line and the command that uses it displays the expected format.
 
 ## Import/export engine parameters
 
