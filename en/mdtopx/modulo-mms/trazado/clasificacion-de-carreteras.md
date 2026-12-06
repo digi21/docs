@@ -348,8 +348,13 @@ The alignment is drawn with these codes (their colours, those of the code list; 
 * **Profiles**: the grade line, the terrain and the ceilings of the overpasses and tunnels, those of the profile settings.
 
 The **Properties** panel of the road document shows them in two groups, *Existing codes* (those in the code list) and *Not existing
-codes*, with what each one draws. One that is not in the list is added, with its colour, with the add button of the
-panel. The code list is case sensitive: an alignment made before 05/12/2026 has the axis with *EjeTra*.
+codes*, with what each one draws. Double-clicking a code:
+
+* one of *Existing codes* opens its dialog, with its colour and its weight; on accepting, all the views are redrawn;
+* one of *Not existing codes* opens the dialog to add it to the code list (also with the add button of the panel).
+
+The same in the panel of a drawing document; there, **Del** deletes the selected code from the drawing (it can be undone). The code
+list is case sensitive: an alignment made before 05/12/2026 has the axis with *EjeTra*.
 
 ## The inventory database
 

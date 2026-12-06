@@ -340,8 +340,13 @@ El trazado se dibuja con estos códigos (sus colores, los de la lista de código
 * **Perfiles**: la rasante, el terreno y los techos de los pasos superiores y los túneles, los de la configuración de los perfiles.
 
 El panel de **Propiedades** del documento de viales los muestra en dos grupos, *Códigos existentes* (los que están en la lista de
-códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Uno que no está se da de alta, con su color, con el botón de añadir
-del panel. La lista de códigos distingue mayúsculas: un trazado hecho antes del 05/12/2026 tiene el eje con *EjeTra*.
+códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Con doble clic sobre un código:
+
+* uno de *Códigos existentes* abre su cuadro, con su color y su grosor; al aceptar, se repintan todas las vistas;
+* uno de *Códigos no existentes* abre el cuadro para darlo de alta en la lista de códigos (también con el botón de añadir del panel).
+
+Lo mismo en el panel de un documento de dibujo; allí, **Supr** borra del dibujo el código seleccionado (se puede deshacer). La lista
+de códigos distingue mayúsculas: un trazado hecho antes del 05/12/2026 tiene el eje con *EjeTra*.
 
 ## La base de datos del inventario
 
