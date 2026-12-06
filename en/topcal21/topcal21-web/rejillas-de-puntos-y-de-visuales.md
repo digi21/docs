@@ -1,6 +1,6 @@
 # Point and observation grids
 <!-- id: topcal21-web-rejillas -->
-<!-- origen: be78c65e091cf5d570c1c3e7c215028f282b6c70 -->
+<!-- origen: dc8a827268636d9542695c0f2c5844a80bd13326 -->
 
 The workspace shows each point file (`.pts`) and each observation file (`.obs`) in an editable grid, similar to a spreadsheet. The grids follow the rules of [Topcal21 for Windows](../introduccion/interfaz-de-usuario.md) to validate and save the values you type.
 
@@ -58,6 +58,16 @@ A value typed in an empty row adds a record at the end of the file. If a record 
 **Paste** (**Ctrl** + **V**) accepts the text separated by tabs and line breaks that Microsoft Excel copies. The block is pasted with its top left corner in the first cell of the selection or, with no selection, in the active cell. The cells of the block are validated as a normal edit, and the whole paste is a single **Undo** step. The order of the text copied from Excel must be the order of the visible columns of the grid.
 
 With the Edit menu or with the menu button, the browser may ask for permission to read the clipboard. If the browser denies it, the website shows a notice and you paste with **Ctrl** + **V** over the grid.
+
+## Adding, compacting and renumbering
+
+These commands act on the active point file or observation file. With a suspended account, these commands are disabled. When one of them modifies the file, it records the changes as a single **Undo** step.
+
+* **File › Add file...** (**Add** button) joins the records of another file of the same type to the active file; see [File menu](../menus-de-la-aplicacion/menu-archivo.md). The website first asks for the overwrite option (**Not overwrite**, **Overwrite** and, only with observations, **Add**) and then for a `.pts` or `.obs` file from [My files](mis-archivos.md). Each command adds one file; to add another one, repeat the command. With observations, the website shows the **Mixing observations** dialog box once for each station that already exists in the active file.
+* **Edit › Compact file...** asks for confirmation and removes from the file the records marked as deleted. With no deleted records, the command does not change the file or create an **Undo** step.
+* **Edit › Renumber points...** and **Edit › Renumber observations...** open the dialog boxes described in [Renumber points](../otros-comandos/renumerar-puntos.md) and [Renumber observations](../otros-comandos/renumerar-visuales.md). The numeric fields show "Enter a positive integer." or "Please enter an integer." when the text is not a valid number. In "Renumber observations", **OK** is disabled if neither of the two check boxes is selected.
+
+The website runs these commands on a copy of the file. The website cancels the command if its execution exceeds 60 seconds: the website shows "The command did not finish within 60 seconds. The file was not modified." and does not change the file. With very large files (for example, 200,000 points), **Renumber** and **Add file** can exceed that limit. If the file is closed or edited while the command is computing, the website does not apply the result and reports it.
 
 ## Sorting
 

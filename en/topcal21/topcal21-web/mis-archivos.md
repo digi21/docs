@@ -1,10 +1,10 @@
 # My files
 <!-- id: topcal21-web-mis-archivos -->
-<!-- origen: f32bdfc0191818be1c7b53895145b7e6e085bbae -->
+<!-- origen: 05de50705db82b67d5e16aaf9a70490a2ab341d0 -->
 
 "My files" shows the content of the user's file space and lets you upload, download and delete files and create folders. Open it with the **My files** option of the account menu, which is in the top right corner of the workspace.
 
-Instruments, reference systems and preferences are not managed in "My files": the website stores those files in the `.topcal21` configuration folder, which "My files" does not show, and they are edited from the [workspace](preferencias-instrumentos-y-sistemas-de-referencia.md).
+Preferences, instruments, reference systems, code libraries and the symbol library are not managed in "My files": the website stores those files in the `.topcal21` configuration folder, which "My files" does not show, and they are edited from the [workspace](preferencias-instrumentos-y-sistemas-de-referencia.md).
 
 ## Organizing the files
 
@@ -32,7 +32,7 @@ Type the name in the **New folder name** box and click **Create folder**. The fo
 
 Each file has these buttons on the right of its row:
 
-* **Open in Topcal21**, only on `.prt`, `.pts` and `.obs` files: opens the file in the [workspace](espacio-de-trabajo.md).
+* **Open in Topcal21**, only on `.prt`, `.pts`, `.obs` and `.crq` files: opens the file in the [workspace](espacio-de-trabajo.md).
 * **Download**: downloads the file to your computer.
 * **Delete**: asks for confirmation and deletes the file. This operation cannot be undone.
 

@@ -1,6 +1,6 @@
 # Importing field files
 <!-- id: topcal21-web-importar -->
-<!-- origen: 9177d02dcd357ce1343b26a5b2a76d35ef6041b0 -->
+<!-- origen: 3d0c249bfa769e5bb6c8299814c1e5770bfd3b4d -->
 
 **File › Import...** reads a field file (points or observations from a total station, a data collector or another program) and adds its records to a point file or an observation file. The command works like **Import** in [Topcal21 for Windows](../menus-de-la-aplicacion/menu-archivo.md), with these conditions:
 
@@ -43,6 +43,8 @@ If the website cannot import the file, it shows a message and does not import an
 * ZAS files (`.p01`).
 
 The website does not import DIGI (BIN or ASCII), DXF or DGN files, which Topcal21 for Windows does import.
+
+The website corrects several reading defects of these formats that Topcal21 for Windows keeps in the published version; see [Differences from Topcal21 for Windows](diferencias-con-el-escritorio.md#corrections-to-format-reading-and-writing).
 
 ## Mixing observations
 

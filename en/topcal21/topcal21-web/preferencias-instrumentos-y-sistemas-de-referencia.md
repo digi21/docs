@@ -1,15 +1,16 @@
 # Preferences, instruments and reference systems
 <!-- id: topcal21-web-preferencias -->
-<!-- origen: ef5c65f0ebe2283fcf9c1c160e5f3d78ac56304d -->
+<!-- origen: 2eef724515f6b8ce323b15c1e688370363d37fb8 -->
 
-The preferences, the surveying instruments, the reference systems and the code library of each user are stored in the `.topcal21` folder of the file space. "My files" does not show that folder and rejects operations on it. Preferences, surveying instruments and reference systems are edited with the workspace dialog boxes described on this page. When the website creates the file space of a user, it copies into that folder an initial list of instruments and reference systems and a code library.
+The preferences, the surveying instruments, the reference systems, the code library and the symbol library of each user are stored in the `.topcal21` folder of the file space. "My files" does not show that folder and rejects operations on it. The workspace dialog boxes edit those files: those of preferences, instruments and reference systems are described on this page and those of the sketch, in [Sketches](croquis.md#sketch-preferences). When the website creates the file space of a user, it copies into that folder an initial list of instruments and reference systems and a code library. While the folder does not contain `Simbolos.dat`, the website uses the symbol library that is installed with Topcal21 and writes it to `Simbolos.dat` when the user accepts the "Symbols library" dialog box.
 
 | Data | File in the `.topcal21` folder | Dialog box |
 |---|---|---|
-| Preferences | `Preferencias.json` | Edit › Preferences... |
+| Preferences, sketch preferences and drawing code list | `Preferencias.json` | Edit › Preferences..., Edit › Preferences of sketch... and Edit › Drawing codes list... |
 | Surveying instruments | `Instrumentos.dat` | Edit › Topographic instruments... (**Instrum** button) |
 | Reference systems | `Sistema de Referencia.dat` | Edit › Reference systems... (**RefSist** button) |
-| Code library | `Libreria de Codigos.ini` | Not yet edited in the website |
+| Sketching code library | `Libreria de Codigos.ini` | Edit › Sketching codes list... (**Sketches** button) |
+| Symbol library | `Simbolos.dat` | Edit › Symbols library... (**SimbLib** button) |
 
 ## Preferences
 
@@ -24,7 +25,7 @@ The preferences, the surveying instruments, the reference systems and the code l
 * **Data points shown** and **Data observations shown**: visible columns of each [grid](rejillas-de-puntos-y-de-visuales.md). By default, all columns are visible.
 * **Default number of decimal places of the data**, for angular data (4 by default) and linear data (3 by default). The number of angular decimal places and the number of linear decimal places must be integers from 0 to 10, both ends included. New projects and files opened outside a project use these values; a project uses the decimal places of its "Project properties" dialog box.
 
-**OK** saves `Preferencias.json`. If another process modified the file after you opened the dialog box, the website reports it and does not save. If `Preferencias.json` cannot be read, the dialog box does not save and shows an error message. If it cannot be read when the website saves the data of a wizard, the website shows a message with the **Reset the preferences** button, which, after a confirmation, replaces the file with the default values and deletes the last data saved by the wizards. With a suspended account, the dialog box does not let you save. **Exit** closes the dialog box without saving. The **Help** button of the dialog box is disabled.
+**OK** saves `Preferencias.json`. If another process modified the file after you opened the dialog box, the website reports it and does not save. If `Preferencias.json` cannot be read, the dialog box does not save and shows an error message. If `Preferencias.json` cannot be read when the website saves the data of a wizard, the website shows a message with the **Reset the preferences** button, which, after a confirmation, replaces the file with the default values and deletes the last data saved by the wizards. With a suspended account, the dialog box does not let you save. **Exit** closes the dialog box without saving. The **Help** button of the dialog box opens, in a new tab, the page of this help that describes the dialog box.
 
 The website does not use a dongle: the dialog box does not have the dongle search options.
 
@@ -35,6 +36,8 @@ The "Topographic instruments" dialog box lists the instruments in `Instrumentos.
 ## Reference systems
 
 The "Reference systems" dialog box lists the systems in `Sistema de Referencia.dat` and shows the projection features of the chosen system. The **Edit...**, **New...**, **Duplicate...** and **Delete...** buttons work as in [Topcal21 for Windows](../otros-comandos/sistemas-de-referencia/README.md).
+
+The **From EPSG...** button, between **New...** and **Duplicate...**, creates a reference system from the EPSG catalog. Topcal21 for Windows does not have this button. See [EPSG catalog reference systems](sistemas-de-referencia-epsg.md).
 
 ## Saving, importing and downloading
 

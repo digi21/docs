@@ -1,7 +1,7 @@
 # Cálculos en Topcal21 web
 <!-- id: topcal21-web-calculos -->
 
-Los cálculos de Topcal21 web se ejecutan en el servidor con las mismas constantes y criterios de convergencia que Topcal21 para Windows y, con la opción **Fórmulas de Topcal21** del cuadro [Fórmulas de cálculo geodésico](formulas-de-calculo-geodesico.md), con las mismas fórmulas geodésicas. Con la opción **Fórmulas EPSG (crskit)**, con los sistemas de referencia de tipo «EPSG» y con Lambert de 1 paralelo y un factor de escala distinto de 1, la web calcula con fórmulas de EPSG que Topcal21 para Windows no tiene. Cada asistente tiene los mismos pasos y pide los mismos datos que en Windows; esta página indica de dónde se inicia cada cálculo, qué página de Windows lo explica y qué cambia en la web.
+Los cálculos de Topcal21 web se ejecutan en el servidor con las mismas constantes y criterios de convergencia que Topcal21 para Windows y, con la opción **Fórmulas de Topcal21** del cuadro [Fórmulas de cálculo geodésico](formulas-de-calculo-geodesico.md), con las mismas fórmulas geodésicas. La web calcula con fórmulas de EPSG que Topcal21 para Windows no tiene cuando se elige la opción **Fórmulas EPSG (crskit)**, cuando el sistema de referencia es de tipo «EPSG» o cuando el sistema de referencia es Lambert de 1 paralelo con un factor de escala distinto de 1. EPSG es un catálogo público de sistemas de referencia de coordenadas. crskit es la biblioteca de sistemas de referencia de coordenadas de Digi21. Cada asistente tiene los mismos pasos y pide los mismos datos que en Windows; esta página indica de dónde se inicia cada cálculo, qué página de Windows lo explica y qué cambia en la web.
 
 La web no usa llave de protección: todos los cálculos del menú Herramientas y del menú Cálculos están disponibles para cualquier cuenta activa, y los asistentes que escriben listados siempre ofrecen la zona «Fichero ASCII de resultados».
 
@@ -100,7 +100,7 @@ Con la cuenta suspendida, la web deshabilita los asistentes de Herramientas y lo
 
 ### Máximas y mínimas
 
-**Máximas y mínimas...** abre un cuadro con los puntos no borrados del archivo de puntos activo, todos seleccionados. Para los puntos seleccionados, el cuadro muestra el mínimo, el máximo y el incremento de X, Y y Z con los decimales lineales del archivo. Un clic selecciona una fila, **Ctrl** + clic alterna la selección de una fila y **Mayús** + clic selecciona un rango; los botones **Todos** y **Ninguno** seleccionan o deseleccionan todas las filas. El cuadro no modifica el archivo.
+**Máximas y mínimas...** abre un cuadro con los puntos no borrados del archivo de puntos activo, todos seleccionados. Para los puntos seleccionados, el cuadro muestra el mínimo, el máximo y el incremento (máximo menos mínimo) de X, Y y Z con el número de decimales lineales del archivo. Un clic selecciona una fila, **Ctrl** + clic alterna la selección de una fila y **Mayús** + clic selecciona un rango; los botones **Todos** y **Ninguno** seleccionan o deseleccionan todas las filas. El cuadro no modifica el archivo.
 
 ### Cálculo de superficies
 

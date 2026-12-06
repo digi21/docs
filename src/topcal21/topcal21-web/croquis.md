@@ -12,7 +12,7 @@ Un croquis (`.crq`) contiene las entidades de dibujo de un proyecto (líneas, ar
 
 El nombre del croquis no puede estar vacío ni contener los caracteres `\ / : * ? " < > |`, y no puede coincidir con el nombre de otro archivo del proyecto ni con un archivo que ya existe en la carpeta del proyecto en «Mis archivos».
 
-Los asistentes de cálculo también crean o amplían croquis. Ver [Incluir en croquis](calculos.md#incluir-en-croquis).
+Los asistentes de cálculo también crean croquis o añaden los elementos del cálculo a croquis existentes. Ver [Incluir en croquis](calculos.md#incluir-en-croquis).
 
 ## La vista de dibujo
 
@@ -41,7 +41,7 @@ Con la herramienta **Puntero**, el botón derecho del ratón abre un menú con *
 | **Dibujo › Mover ventana** (botón **Mover V**) | Mueve la vista con el botón izquierdo pulsado. Mantén pulsada la barra espaciadora para usar esta herramienta temporalmente. |
 | Herramienta **Zoom** (botón **Zoom**) | El botón izquierdo acerca la vista y el botón derecho la aleja. Mantén pulsada la tecla **Ctrl** para usar esta herramienta temporalmente. |
 | Herramienta **Centrar** | Centra la vista en el punto pulsado con el botón izquierdo. |
-| Herramienta **Zoom V** | La primera pulsación izquierda fija una esquina de la ventana, la segunda fija la esquina opuesta y el botón derecho cancela. |
+| Herramienta **Zoom V** | La primera pulsación izquierda fija una esquina de la ventana, la segunda fija la esquina opuesta y el botón derecho cancela la selección de la ventana. |
 | Rueda del ratón | Cada paso de la rueda acerca o aleja la vista en el centro de la ventana. |
 | Flechas | Las flechas izquierda y derecha desplazan la vista un 75 % del ancho de la ventana; las flechas arriba y abajo, un 75 % de su altura. |
 
@@ -67,7 +67,7 @@ En las herramientas gráficas:
 * El botón izquierdo del ratón elige el punto que está bajo el cursor. Una pulsación sin punto bajo el cursor no hace nada.
 * En la herramienta **Línea**, **Mayúsculas** + botón izquierdo elige un punto de arco.
 * La tecla **Retroceso** borra el último punto elegido.
-* El botón derecho termina la entidad y abre el cuadro donde se elige la capa.
+* El botón derecho termina el dibujo de la entidad actual y abre el cuadro donde se elige la capa.
 * En la herramienta **Borrar**, el botón izquierdo selecciona una entidad o, al arrastrar, todas las entidades de una ventana. Una pulsación posterior del botón izquierdo borra la selección.
 
 Si el croquis no tiene ningún archivo de puntos relacionado, las órdenes de inserción muestran un mensaje de error.
@@ -78,7 +78,7 @@ Las ediciones del croquis son pasos del historial de **Deshacer** y **Rehacer**.
 
 ## Relacionar archivos de puntos y croquizar por códigos
 
-**Editar › Relacionar ficheros de puntos...** abre un cuadro con los archivos de puntos del proyecto que no están relacionados con el croquis y los que sí lo están. Los botones **<<** y **>>** pasan los archivos seleccionados de una lista a la otra, y los campos de separadores indican cómo se leen los códigos de los puntos. Al aceptar, la web ofrece añadir a la librería de códigos de croquización los códigos de los puntos que no figuran en ella y croquiza de nuevo los puntos. Esta orden no es un paso del historial: el croquis queda con cambios sin guardar que **Deshacer** no revierte. Ver [Menú Editar](../menus-de-la-aplicacion/menu-editar.md).
+**Editar › Relacionar ficheros de puntos...** abre un cuadro con los archivos de puntos del proyecto que no están relacionados con el croquis y los que sí lo están. Los botones **<<** y **>>** pasan los archivos seleccionados de una lista a la otra, y los campos de separadores indican cómo se leen los códigos de los puntos. Al aceptar, la web ofrece añadir a la librería de códigos de croquización los códigos de punto que la librería de códigos de croquización no contiene y croquiza de nuevo los puntos. Esta orden no es un paso del historial: el croquis queda con cambios sin guardar que **Deshacer** no revierte. Ver [Menú Editar](../menus-de-la-aplicacion/menu-editar.md).
 
 **Dibujo › Releer códigos de croquización** vuelve a leer el campo **Código** de los archivos de puntos relacionados y crea de nuevo las líneas automáticas.
 
@@ -98,7 +98,7 @@ Estos botones están deshabilitados en la web:
 * **Carga Digi.Tab** y **Carga Xml** del cuadro «Lista de códigos».
 * **Carga desde DGN...** del cuadro «Librería de símbolos».
 
-Los botones **Cargar...** de las listas y librerías de códigos leen un archivo del ordenador del usuario. Los botones **Salvar...** de la lista de códigos de dibujo y de la librería de códigos de croquización descargan al ordenador los archivos `Codigos_dibujo.txt` y `Codigos.txt`.
+Los botones **Cargar...** de las listas y librerías de códigos leen un archivo del ordenador del usuario. El botón **Salvar...** de la lista de códigos de dibujo descarga al ordenador el archivo `Codigos_dibujo.txt`. El botón **Salvar...** de la librería de códigos de croquización descarga al ordenador el archivo `Codigos.txt`.
 
 ## Exportar un croquis
 
@@ -106,7 +106,7 @@ Los botones **Cargar...** de las listas y librerías de códigos leen un archivo
 
 * El **Tipo** de archivo: DIGI (`.bin`), DXF (`.dxf`), DXF 2000 (`.dxf`), ASCII de DIGI (`.asc`) o KML (`.kml`). El tipo DGN aparece deshabilitado.
 * El nombre del archivo, que la web escribe en la carpeta del croquis de «Mis archivos». Si ya existe un archivo con ese nombre, la web pide confirmación antes de sustituirlo.
-* El **Denominador de la escala**, que la web usa para calcular el tamaño de los textos y de los símbolos en coordenadas del terreno. El valor inicial es la escala del croquis y debe ser un entero mayor que 0.
+* El **Denominador de la escala**, que la web usa para calcular el tamaño de los textos y de los símbolos en coordenadas del terreno. El valor inicial es el denominador de la escala del croquis, y el valor debe ser un entero mayor que 0.
 * Las casillas **Exportar símbolos como puntos** y, con los tipos DXF y DXF 2000, **Exportar entidades en 2 dimensiones**. La web recuerda el estado de las dos casillas.
 
 La exportación se cancela si dura más de 60 segundos o si el archivo resultante supera el tamaño máximo de archivo de la cuenta.
@@ -125,7 +125,7 @@ Para cada punto, la web ordena las operaciones de transformación de más a meno
 
 Con un sistema sin proyección, con proyección UTM o con Lambert de 1 paralelo, la conversión a coordenadas geográficas depende de las [fórmulas de cálculo geodésico](formulas-de-calculo-geodesico.md): al exportar, la web pide la elección si el trabajo todavía no la tiene.
 
-Topcal21 para Windows interpreta X e Y de todos los puntos como coordenadas UTM del huso 30 norte con el elipsoide WGS 84, con cualquier sistema de referencia, y no transforma el datum. Con una nube de puntos sin proyección, la web interpreta X e Y como coordenadas UTM del huso 30 norte con el elipsoide WGS 84, y los dos KML tienen las mismas coordenadas. Con una nube de puntos con proyección, las coordenadas de la web y las de Topcal21 para Windows difieren, salvo que el sistema sea UTM del huso 30 norte con el elipsoide WGS 84 y sin transformación de datum.
+Topcal21 para Windows interpreta X e Y de todos los puntos como coordenadas UTM del huso 30 norte con el elipsoide WGS 84, con cualquier sistema de referencia, y no transforma el datum. Con una nube de puntos sin proyección, la web interpreta X e Y como coordenadas UTM del huso 30 norte con el elipsoide WGS 84, y, cuando la web no transforma el datum, los KML de la web y de Topcal21 para Windows tienen las mismas coordenadas. Con una nube de puntos con proyección, las coordenadas de la web y las de Topcal21 para Windows difieren, salvo que el sistema sea UTM del huso 30 norte con el elipsoide WGS 84 y sin transformación de datum.
 
 ## Propiedades del croquis
 

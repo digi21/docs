@@ -80,7 +80,7 @@ Si el archivo se borró de «Mis archivos» desde que se abrió, el cuadro «El 
 
 ## Deshacer y rehacer
 
-**Deshacer** revierte el último paso aplicado al documento activo, sea una rejilla o un croquis, y **Rehacer** vuelve a aplicar el último paso deshecho. El historial de cada documento conserva los últimos 200 pasos.
+**Deshacer** revierte el último paso aplicado al archivo de puntos activo, al archivo de visuales activo o al croquis activo, y **Rehacer** vuelve a aplicar el último paso deshecho. El historial de cada archivo de puntos, de visuales y de croquis conserva los últimos 200 pasos.
 
 ## Menú Ayuda
 

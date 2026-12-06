@@ -31,7 +31,7 @@ Las dos opciones dan resultados distintos en estos cálculos:
 
 ## Cuándo muestra la web el cuadro
 
-La web muestra el cuadro cuando el cálculo depende de la elección y el trabajo todavía no tiene fórmulas elegidas. Si el trabajo ya tiene fórmulas elegidas, la web calcula con ellas y no muestra el cuadro.
+La web muestra el cuadro cuando el cálculo depende de la elección y no se ha guardado ninguna elección de fórmulas para el proyecto o, si el archivo está fuera del proyecto, para la sesión de trabajo actual. Si ya hay una elección, la web calcula con ella y no muestra el cuadro.
 
 | Orden | Cuándo pide las fórmulas |
 |---|---|
@@ -47,8 +47,8 @@ Si el usuario pulsa **Cancelar** en el cuadro cuando lo pide un asistente, el as
 
 ## Dónde se guarda la elección
 
-* **Archivo del proyecto.** Si hay un proyecto abierto y el cálculo usa el proyecto o un archivo que pertenece a él, la web guarda la elección en el proyecto y el cuadro indica: «La elección se guarda en el proyecto y se puede cambiar en «Propiedades de proyecto». Cada listado indica qué fórmulas se usaron.» Con **Aceptar**, la web escribe la elección en el archivo `.prt`, salvo en estos casos, en los que el proyecto queda con cambios sin guardar: la cuenta está suspendida, el proyecto tiene archivos nuevos sin guardar o el `.prt` está en la carpeta `.topcal21`. Si otro proceso modificó o eliminó el `.prt` desde que se abrió, la web no lo escribe y muestra el cuadro de conflicto de guardado, en el que eliges cómo resolverlo.
-* **Archivos fuera del proyecto.** Si el archivo no pertenece al proyecto abierto o no hay ningún proyecto abierto, la web conserva la elección hasta que se cierre la sesión de trabajo. La web no tiene ningún cuadro para cambiar esa elección: en la sesión de trabajo siguiente, el cálculo vuelve a pedir las fórmulas. En este caso, el cuadro indica: «El archivo no pertenece al proyecto abierto: la elección se conserva hasta que se cierre la sesión de trabajo. Cada listado indica qué fórmulas se usaron.»
+* **Archivo del proyecto.** Si hay un proyecto abierto y el cálculo usa el proyecto o un archivo que pertenece a él, la web guarda la elección en el proyecto y el cuadro indica: «La elección se guarda en el proyecto y se puede cambiar en «Propiedades de proyecto». Cada listado indica qué fórmulas se usaron.» Esa información aparece solo en los listados de cálculo indicados en la sección «Fórmulas en los listados de cálculo» y solo cuando el cálculo depende de la elección. Con **Aceptar**, la web escribe la elección en el archivo `.prt`, salvo en estos casos, en los que el proyecto queda con cambios sin guardar: la cuenta está suspendida, el proyecto tiene archivos nuevos sin guardar o el `.prt` está en la carpeta `.topcal21`. Si otro proceso modificó o eliminó el `.prt` desde que se abrió, la web no lo escribe y muestra el cuadro de conflicto de guardado, en el que eliges cómo resolverlo.
+* **Archivos fuera del proyecto.** Si el archivo no pertenece al proyecto abierto o no hay ningún proyecto abierto, la web conserva la elección hasta que se cierre la sesión de trabajo. La web no tiene ningún cuadro para cambiar esa elección: en la sesión de trabajo siguiente, el cálculo vuelve a pedir las fórmulas. En este caso, el cuadro indica: «El archivo no pertenece al proyecto abierto: la elección se conserva hasta que se cierre la sesión de trabajo. Cada listado indica qué fórmulas se usaron.» Esa información aparece solo en los listados de cálculo indicados en la sección «Fórmulas en los listados de cálculo» y solo cuando el cálculo depende de la elección.
 
 La web guarda la elección en el `.prt` en un bloque de 16 bytes que escribe detrás de las rutas de los archivos del proyecto. Topcal21 para Windows abre el `.prt` sin leer ese bloque y lo descarta cuando guarda el proyecto. Después de guardar el proyecto con Topcal21 para Windows, la web vuelve a pedir las fórmulas en el primer cálculo que depende de la elección.
 
@@ -60,7 +60,7 @@ La web guarda la elección en el `.prt` en un bloque de 16 bytes que escribe det
 
 Con la cuenta suspendida, el cuadro «Propiedades de proyecto» muestra las opciones deshabilitadas.
 
-## Qué escribe el listado
+## Fórmulas en los listados de cálculo
 
 Los listados que se enumeran a continuación incluyen, cuando el cálculo depende de la elección, la línea «Fórmulas de cálculo geodésico : Fórmulas de Topcal21» o «Fórmulas de cálculo geodésico : Fórmulas EPSG (crskit)». La línea está en los listados de Radiación, Poligonales, Bisección mixta, Cálculo de altimetría, Replanteo, Generar libreta, Mínimos cuadrados 2D y 3D, y Transformación de coordenadas geográficas. Un listado de un cálculo que no depende de la elección, por ejemplo un listado con un sistema de referencia sin proyección, no tiene la línea.
 
