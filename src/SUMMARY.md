@@ -413,6 +413,7 @@
         * [G](digi3d-ai/referencia/ventana-de-dibujo/ordenes/g/README.md)
           * [GEN](digi3d-ai/referencia/ventana-de-dibujo/ordenes/g/gen.md)
           * [GENERALIZAR\_TOPOLOGIA](digi3d-ai/referencia/ventana-de-dibujo/ordenes/g/generalizar-topologia.md)
+          * [GENERAR\_METADATOS](digi3d-ai/referencia/ventana-de-dibujo/ordenes/g/generar-metadatos.md)
           * [GENERAR\_TOPOLOGIA\_INUNDACION](digi3d-ai/referencia/ventana-de-dibujo/ordenes/g/generar-topologia-inundacion.md)
           * [GENERAR\_TOPOLOGIA\_INUNDACION\_SIN\_ISLAS](digi3d-ai/referencia/ventana-de-dibujo/ordenes/g/generar-topologia-inundacion-sin-islas.md)
           * [GEN\_2D](digi3d-ai/referencia/ventana-de-dibujo/ordenes/g/gen-2d.md)

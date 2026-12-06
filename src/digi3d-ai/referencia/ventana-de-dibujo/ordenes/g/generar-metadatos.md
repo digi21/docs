@@ -1,0 +1,108 @@
+# GENERAR\_METADATOS
+<!-- id: generar-metadatos -->
+
+Crea un archivo de metadatos ISO 19139, norma de la Organización Internacional de Normalización (ISO), por cada capa de los archivos de una carpeta o de una lista de archivos. Cada archivo de metadatos es una copia de una plantilla en lenguaje de marcado extensible (XML) en la que la orden sustituye los valores de la plantilla por los datos correspondientes a la capa: identificador, sistema de referencia de coordenadas, rectángulo geográfico, tipo de geometría, número de objetos, juego de caracteres y fechas.
+
+En esta versión, la orden solo lee capas de archivos shapefile (`.shp`). Los archivos GeoPackage (`.gpkg`), File Geodatabase (carpetas `.gdb`) y GeoMedia (`.mdb`) se reconocen, pero la orden añade al panel de tareas el error _La generación de metadatos de orígenes en formato \<formato\> aún no está disponible._ y continúa con el archivo siguiente.
+
+## Parámetros
+
+| Número de parámetro | Descripción | Valores |
+| :--- | :--- | :--- |
+| 1 | Plantilla de metadatos | Ruta de un archivo XML ISO 19139 cuyo elemento raíz es `gmd:MD_Metadata` |
+| 2 | Carpeta o lista de archivos | Ruta de una carpeta, o rutas de archivos `.shp`, `.gpkg` o `.mdb` y de carpetas `.gdb` separadas por `;` |
+| 3 | Fecha de creación | Opcional. Fecha con el formato `AAAA-MM-DD`, por ejemplo `2025-03-14`. Si no se indica, la orden usa la fecha del día |
+
+Formato:
+
+GENERAR\_METADATOS=\[plantilla\] \[carpeta o lista de archivos\] \[fecha de creación\]
+
+Las rutas con espacios van entre comillas. Una lista de archivos cuenta como un único parámetro: si alguna ruta de la lista tiene espacios, la lista entera va entre comillas.
+
+Si no se indica ningún parámetro, la orden muestra el cuadro _Abrir_ para elegir la plantilla y, a continuación, el cuadro de selección de carpeta. Si solo se indica la plantilla, la orden muestra el cuadro de selección de carpeta, que se abre en la carpeta de la plantilla. Si se pulsa **Cancelar** en cualquiera de los dos cuadros, la orden termina sin crear nada.
+
+### Ejemplos
+
+`GENERAR_METADATOS="C:\Metadatos\Plantilla.xml" "C:\Entrega\shp"`
+
+`GENERAR_METADATOS="C:\Metadatos\Plantilla.xml" "C:\Entrega\shp\Edificios.shp;C:\Entrega\shp\Viales.shp" 2025-03-14`
+
+La orden muestra un mensaje de error, emite el sonido de error y termina sin crear nada en estos casos:
+
+* La fecha de creación no tiene el formato `AAAA-MM-DD` o no existe, como `2025-02-30`.
+* La plantilla no se puede leer o no es un archivo XML válido.
+* El elemento raíz de la plantilla no es `gmd:MD_Metadata`, o la plantilla no tiene el elemento `gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation`.
+* La carpeta no contiene ningún archivo `.shp`, `.gpkg` o `.mdb` ni ninguna carpeta `.gdb`.
+
+## Observaciones
+
+### Archivos que procesa la orden
+
+Si el segundo parámetro es una carpeta, la orden procesa los archivos `.shp`, `.gpkg` y `.mdb` y las carpetas `.gdb` que contiene, por orden alfabético. La orden no procesa los archivos de las subcarpetas. Las extensiones se reconocen tanto en mayúsculas como en minúsculas.
+
+Si el segundo parámetro es una lista, la orden procesa los archivos en el orden de la lista. Si un archivo de la lista no existe o no tiene una extensión admitida, la orden añade un error al panel de tareas y continúa con el archivo siguiente.
+
+### Archivo de metadatos de cada capa
+
+Cada capa de un shapefile es el archivo `.shp`, y su nombre es el del archivo sin la extensión. La orden escribe los metadatos de la capa en la carpeta del shapefile, en el archivo `<nombre de la capa>.xml`: los metadatos de `Edificios.shp` se escriben en `Edificios.xml`. La orden no modifica el archivo `Edificios.shp.xml`, que es el que crea ArcGIS. Si el archivo de metadatos ya existe, la orden lo sobrescribe sin pedir confirmación. Si el archivo de metadatos es la propia plantilla, la orden no lo sobrescribe y añade un error al panel de tareas.
+
+Por cada archivo creado, la orden escribe en el panel Resultados _Archivo de metadatos creado: \<ruta\>_. Al terminar, la orden escribe en el panel Resultados y en la barra de estado el número de archivos de metadatos creados y el número de archivos o capas con errores.
+
+### Datos que la orden calcula de la capa
+
+La orden lee el sistema de referencia de coordenadas del archivo `.prj` y obtiene el código del sistema de referencia de coordenadas en el registro EPSG (European Petroleum Survey Group). La orden omite la capa y añade un error al panel de tareas si el shapefile no tiene archivo `.prj`, si el archivo `.prj` no se puede leer o si su sistema de referencia de coordenadas no tiene código EPSG.
+
+El número de objetos es el número de registros del archivo `.shp` con geometría, sin contar los registros con geometría nula, las geometrías sin vértices ni los registros que Digi3D.AI ha marcado como borrados en el archivo `.dbf`. El rectángulo geográfico se calcula con esos mismos registros. Si el importador de shapefiles está configurado para marcar las entidades borradas con el valor de un campo del archivo `.dbf`, la orden no reconoce esas marcas y cuenta esas entidades.
+
+Si la capa no tiene ninguna geometría, la orden añade un aviso al panel de tareas y escribe los metadatos sin rectángulo geográfico.
+
+El tipo de geometría depende del tipo del shapefile:
+
+| Tipo del shapefile | `MD_GeometricObjectTypeCode` |
+| :--- | :--- |
+| Point, MultiPoint y sus variantes Z y M | `point` |
+| PolyLine, PolyLineZ y PolyLineM | `curve` |
+| Polygon, PolygonZ y PolygonM | `surface` |
+| MultiPatch | `complex` |
+
+El juego de caracteres de los atributos se obtiene del archivo `.cpg`. Si el archivo `.cpg` no existe, la orden obtiene el juego de caracteres de los atributos del identificador de idioma de la cabecera del archivo `.dbf`; un archivo `.dbf` sin identificador de idioma se interpreta con la codificación UTF-8 (Unicode Transformation Format de 8 bits), como hace el importador de shapefiles. Si la página de códigos no tiene un valor equivalente en `MD_CharacterSetCode`, por ejemplo la 850, la orden conserva el valor de la plantilla.
+
+### Elementos de la plantilla que cambia la orden
+
+La orden copia la plantilla y cambia estos elementos. Si un elemento no existe en la plantilla, la orden lo crea en la posición que indica el esquema ISO 19139, salvo `alternateTitle` y `identifier`, que solo se cambian si existen.
+
+| Elemento | Valor |
+| :--- | :--- |
+| `gmd:fileIdentifier` | Nombre de la capa |
+| `gmd:characterSet` | `utf8`, porque la orden escribe el archivo de metadatos en UTF-8 |
+| `gmd:parentIdentifier` | Valor de `gmd:fileIdentifier` de la plantilla. Si la plantilla no tiene `gmd:fileIdentifier`, la orden conserva el valor de `gmd:parentIdentifier` de la plantilla |
+| `gmd:dateStamp` | Fecha del día en que se ejecuta la orden |
+| `gmd:spatialRepresentationInfo/gmd:MD_VectorSpatialRepresentation` | `gmd:geometricObjects` con el tipo de geometría y el número de objetos de la capa. Si la plantilla no tiene `gmd:topologyLevel`, la orden lo crea con el valor `geometryOnly` |
+| `gmd:code` del primer `gmd:RS_Identifier` de `gmd:referenceSystemInfo` | `http://www.opengis.net/def/crs/EPSG/0/<código EPSG>`. Si el `gmd:codeSpace` de ese identificador es `EPSG`, solo el código |
+| `gmd:alternateTitle` de la cita | Nombre de la capa |
+| `gmd:code` del `gmd:identifier` de la cita | Nombre de la capa. El resto del identificador, como `gmd:codeSpace`, no cambia |
+| `gmd:CI_Date` de tipo `creation` de la cita | Fecha de creación del tercer parámetro o, si no se indica, fecha del día |
+| `gmd:spatialRepresentationType` | `vector` |
+| `gmd:characterSet` de `gmd:MD_DataIdentification` | Juego de caracteres de los atributos de la capa |
+| `gmd:EX_GeographicBoundingBox` | Longitudes oeste y este y latitudes sur y norte, en grados del Sistema de Referencia Terrestre Europeo de 1989 (ETRS89, EPSG:4258) con 6 decimales. Si la capa no tiene geometrías, la orden elimina el `gmd:geographicElement` que contiene el rectángulo y conserva el resto de `gmd:EX_Extent` |
+
+Los códigos que crea la orden usan en `codeList` la misma ubicación de las listas de códigos que la plantilla. El rectángulo geográfico se calcula transformando a ETRS89 21 puntos de cada lado del rectángulo que contiene las geometrías de la capa.
+
+La orden conserva el resto de la plantilla, incluidos los comentarios y los textos de varias líneas. Al guardar el archivo, los atributos de cada elemento quedan en una sola línea y cada salto de línea consta de un retorno de carro (CR) seguido de un avance de línea (LF).
+
+### Errores
+
+La orden añade al panel de tareas los errores y avisos de cada archivo y de cada capa, con la ruta del archivo, y continúa con la capa siguiente. Los mensajes de una capa incluyen el nombre de la capa. Si hay algún error, la orden termina con el sonido de error.
+
+## Características de la orden
+
+| Tipo de orden | [Orden inmediata](/digi3d-ai/referencia/ordenes/ordenes-no-interactivas.md) |
+| :--- | :--- |
+| Repite automáticamente | No |
+| Opción del menú donde aparece la orden | _Esta orden no tiene asociada ninguna opción de menú_ |
+| Barra de herramientas en la que aparece la orden | _Esta orden no tiene asociado ningún botón en ninguna barra de herramientas_ |
+| Extensión | DigiNG.OrdenesStandard.dll |
+| Implementación | Nativa |
+| Variables relacionadas | No tiene variables relacionadas |
+| Órdenes relacionadas | No tiene órdenes relacionadas |
+| Nombre interno | {08CBD16E-AD57-4509-9136-C5DB7D122A8A} |
