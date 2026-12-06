@@ -3013,6 +3013,8 @@
     * [Importar archivos de campo](topcal21/topcal21-web/importar-archivos-de-campo.md)
     * [Cálculos en Topcal21 web](topcal21/topcal21-web/calculos.md)
     * [Preferencias, instrumentos y sistemas de referencia](topcal21/topcal21-web/preferencias-instrumentos-y-sistemas-de-referencia.md)
+    * [Sistemas de referencia del catálogo EPSG](topcal21/topcal21-web/sistemas-de-referencia-epsg.md)
+    * [Fórmulas de cálculo geodésico](topcal21/topcal21-web/formulas-de-calculo-geodesico.md)
     * [Diferencias con Topcal21 para Windows](topcal21/topcal21-web/diferencias-con-el-escritorio.md)
     * [Soporte técnico](topcal21/topcal21-web/soporte-tecnico.md)
   * [Introducción](topcal21/introduccion/README.md)

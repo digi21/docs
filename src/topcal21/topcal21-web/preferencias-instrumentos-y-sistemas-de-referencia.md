@@ -36,6 +36,8 @@ El cuadro «Instrumentos topográficos» lista los instrumentos de `Instrumentos
 
 El cuadro «Sistemas de referencia» lista los sistemas de `Sistema de Referencia.dat` y muestra las características de la proyección del sistema elegido. Los botones **Editar...**, **Nuevo...**, **Duplicar...** y **Eliminar...** funcionan como en [Topcal21 para Windows](../otros-comandos/sistemas-de-referencia/README.md).
 
+El botón **Desde EPSG...**, entre **Nuevo...** y **Duplicar...**, crea un sistema de referencia desde el catálogo EPSG. Topcal21 para Windows no tiene este botón. Ver [Sistemas de referencia del catálogo EPSG](sistemas-de-referencia-epsg.md).
+
 ## Guardar, importar y descargar
 
 En los dos cuadros, los cambios solo se guardan al pulsar **Aceptar**; **Salir** descarta los cambios. **Aceptar** escribe el archivo `.dat`. Si otro proceso modificó el archivo desde que se abrió el cuadro, la web muestra un mensaje y no escribe.

@@ -1,7 +1,7 @@
 # Cálculos en Topcal21 web
 <!-- id: topcal21-web-calculos -->
 
-Los cálculos de Topcal21 web se ejecutan en el servidor con las mismas fórmulas, constantes y criterios de convergencia que Topcal21 para Windows. Cada asistente tiene los mismos pasos y pide los mismos datos que en Windows; esta página indica de dónde se inicia cada cálculo, qué página de Windows lo explica y qué cambia en la web.
+Los cálculos de Topcal21 web se ejecutan en el servidor con las mismas constantes y criterios de convergencia que Topcal21 para Windows y, con la opción **Fórmulas de Topcal21** del cuadro [Fórmulas de cálculo geodésico](formulas-de-calculo-geodesico.md), con las mismas fórmulas geodésicas. Con la opción **Fórmulas EPSG (crskit)**, con los sistemas de referencia de tipo «EPSG» y con Lambert de 1 paralelo y un factor de escala distinto de 1, la web calcula con fórmulas de EPSG que Topcal21 para Windows no tiene. Cada asistente tiene los mismos pasos y pide los mismos datos que en Windows; esta página indica de dónde se inicia cada cálculo, qué página de Windows lo explica y qué cambia en la web.
 
 La web no usa llave de protección: todos los cálculos del menú Herramientas y del menú Cálculos están disponibles para cualquier cuenta activa, y los asistentes que escriben listados siempre ofrecen la zona «Fichero ASCII de resultados».
 
@@ -35,6 +35,7 @@ Los asistentes del menú **Herramientas** y de la barra de botones inferior est�
 * Si un cálculo no termina en 60 segundos, el asistente muestra un mensaje y vuelve al paso anterior. En el asistente de replanteo, el asistente se cierra y la web no escribe el listado.
 * El cálculo de la compensación de los cuadros de mínimos cuadrados 2D y 3D y de la compensación de redes de nivelación espera en una cola y tiene un plazo de 30 minutos desde que empieza a calcular. Mientras el cálculo espera, el cuadro muestra la posición en la cola; durante la ejecución del cálculo, muestra los segundos transcurridos y el botón **Cancelar**.
 * Los asistentes recuerdan los últimos datos que se usaron (por ejemplo, el nombre del listado). La web guarda esos datos en las [preferencias](preferencias-instrumentos-y-sistemas-de-referencia.md) al pulsar **Calcular**.
+* Si un cálculo depende de las fórmulas geodésicas y el trabajo todavía no las tiene elegidas, la web muestra el cuadro «Fórmulas de cálculo geodésico» antes de calcular. Solo algunos listados escriben qué fórmulas se usaron; la lista está en [Fórmulas de cálculo geodésico](formulas-de-calculo-geodesico.md).
 
 ### Incluir en croquis
 

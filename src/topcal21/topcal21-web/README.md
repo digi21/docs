@@ -1,7 +1,7 @@
 # Topcal21 web
 <!-- id: topcal21-web -->
 
-Topcal21 web, en [https://topcal21.ai](https://topcal21.ai), es la versión de Topcal21 que se ejecuta en el navegador. Calcula con las mismas fórmulas y algoritmos que [Topcal21 para Windows](../README.md) y trabaja con los mismos archivos: proyectos (`.prt`), puntos (`.pts`), visuales (`.obs`) y croquis (`.crq`). La web abre, dibuja, edita, guarda y exporta croquis. La única orden de edición de croquis de Topcal21 para Windows que la web no incluye es **Insertar paralela...**.
+Topcal21 web, en [https://topcal21.ai](https://topcal21.ai), es la versión de Topcal21 que se ejecuta en el navegador. Calcula con los mismos algoritmos que [Topcal21 para Windows](../README.md) y, con la opción **Fórmulas de Topcal21** del cuadro [Fórmulas de cálculo geodésico](formulas-de-calculo-geodesico.md), con las mismas fórmulas geodésicas. Con la opción **Fórmulas EPSG (crskit)**, con los sistemas de referencia de tipo «EPSG» y con Lambert de 1 paralelo y un factor de escala distinto de 1, la web calcula con fórmulas de EPSG que Topcal21 para Windows no tiene. La web trabaja con los mismos archivos que Topcal21 para Windows: proyectos (`.prt`), puntos (`.pts`), visuales (`.obs`) y croquis (`.crq`). La web abre, dibuja, edita, guarda y exporta croquis. La única orden de edición de croquis de Topcal21 para Windows que la web no incluye es **Insertar paralela...**.
 
 Cada usuario tiene un espacio de archivos propio en la nube. El usuario sube a ese espacio los archivos de sus proyectos desde el navegador y los descarga para abrirlos con Topcal21 para Windows. La web no convierte ningún archivo en ninguna de las dos direcciones.
 
@@ -28,5 +28,7 @@ Las demás páginas de la ayuda de Topcal21 describen la versión para Windows. 
 * [Importar archivos de campo](importar-archivos-de-campo.md)
 * [Cálculos en Topcal21 web](calculos.md)
 * [Preferencias, instrumentos y sistemas de referencia](preferencias-instrumentos-y-sistemas-de-referencia.md)
+* [Sistemas de referencia del catálogo EPSG](sistemas-de-referencia-epsg.md)
+* [Fórmulas de cálculo geodésico](formulas-de-calculo-geodesico.md)
 * [Diferencias con Topcal21 para Windows](diferencias-con-el-escritorio.md)
 * [Soporte técnico](soporte-tecnico.md)
