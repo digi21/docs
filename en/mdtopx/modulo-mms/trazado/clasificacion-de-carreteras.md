@@ -98,11 +98,13 @@ The code of each element and its default, in [Road classification vector codes](
 
 ## The street lights, the signs and the signs on posts
 
-They are searched among what, with everything else already classified, would be left unclassified, at 30 m or less from the line. Each one is a separate object with its foot on the ground or on the top of a low safety barrier, like the chainage plates behind the W-beam. It has a thin pole at the bottom and a head at the top:
+They are searched among what, with everything else already classified, would be left unclassified, at 30 m or less from the line. Each one is a separate object with its foot on the ground, on the top of a low safety barrier, like the chainage plates behind the W-beam, or hidden up to 1 m by low vegetation, a slope or a ditch. It has a thin pole at the bottom and a head at the top:
 
 * **Street light**: 6 m high or more, with an arm of 0.6 m or more in its head; without an arm, 9 m high or more.
-* **Sign**: 1.4 m high or more, with a pole of 0.3 m or less and a plate 0.25 m long or more and 0.2 m thick or less. Also a plate hanging next to another pole already recognised, even if it does not reach the ground.
-* **Sign on posts**: 2 m high or more, with a panel 1.8 m long or more and 0.3 m thick or less, on one or several posts.
+* **Sign**: 1.4 m high or more, with a pole of 0.3 m or less and a plate 0.25 m long or more and 0.2 m thick or less. Also a plate hanging next to another pole already recognised, even if it does not reach the ground, or with its own pole below it, apart from it; and a plate on top of a New Jersey barrier. With the foot hidden, only with a thin plate (0.12 m thick or less): a bush measures more.
+* **Sign on posts**: 2 m high or more, with a panel 1.8 m long or more and 0.3 m thick or less, on two posts or more. On a single post, even with a large panel, it is a sign. The supports of a cantilever sign, which touch its panel, are also a sign on posts.
+
+The signs and the signs on posts must be next to the road: with the ground 1.5 m or less above or below that of the nearest asphalt. Those with the foot hidden, with the plate on a barrier or with the pole apart, and the supports of cantilever signs, also 4 m or less from the asphalt. This way, plates seen on top of a slope or far from the road are not detected.
 
 The sign gantries and cantilever signs over the carriageway are recognised by their full plate above the clearance, and their pillars take their class. The cables are not gantries.
 

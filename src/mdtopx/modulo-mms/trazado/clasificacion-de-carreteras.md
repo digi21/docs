@@ -97,11 +97,13 @@ El código de cada elemento y el de por defecto, en [Códigos vector de la clasi
 
 ## Las farolas, las señales y los carteles
 
-Se buscan entre lo que, con todo lo demás ya clasificado, quedaría sin clasificar, a 30 m o menos de la línea. Cada uno es un objeto suelto con el pie en el suelo o sobre la cima de una barrera baja, como las placas de PK que van detrás de la bionda. Tiene un fuste fino abajo y una cabeza arriba:
+Se buscan entre lo que, con todo lo demás ya clasificado, quedaría sin clasificar, a 30 m o menos de la línea. Cada uno es un objeto suelto con el pie en el suelo, sobre la cima de una barrera baja, como las placas de PK que van detrás de la bionda, o tapado hasta 1 m por vegetación baja, un talud o una cuneta. Tiene un fuste fino abajo y una cabeza arriba:
 
 * **Farola**: de 6 m o más, con un brazo de 0,6 m o más en la cabeza; sin brazo, de 9 m o más.
-* **Señal**: de 1,4 m o más, con un poste de 0,3 m o menos y una placa de 0,25 m o más de largo y 0,2 m o menos de grueso. También una placa colgada junto a otro poste ya reconocido, aunque no llegue al suelo.
-* **Cartel sobre postes**: de 2 m o más, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en uno o varios postes.
+* **Señal**: de 1,4 m o más, con un poste de 0,3 m o menos y una placa de 0,25 m o más de largo y 0,2 m o menos de grueso. También una placa colgada junto a otro poste ya reconocido, aunque no llegue al suelo, o con su propio poste debajo, separado de ella; y una placa en lo alto de un New Jersey. Con el pie tapado, solo con una placa fina (0,12 m o menos de grueso): una mata mide más.
+* **Cartel sobre postes**: de 2 m o más, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en dos postes o más. Sobre un solo poste, aunque el panel sea grande, es una señal. Los apoyos de una banderola, que tocan su chapa, son también cartel.
+
+Las señales y los carteles tienen que estar junto a la carretera: con el suelo a 1,5 m o menos por encima o por debajo del del asfalto más cercano. Los que tienen el pie tapado, la placa en una barrera o el poste aparte, y los apoyos de las banderolas, además a 4 m o menos del asfalto. Así no salen las placas que se ven en lo alto de un talud o lejos de la carretera.
 
 Los pórticos y banderolas sobre la calzada se reconocen por su chapa llena por encima del gálibo, y sus pilares toman su clase. Los cables no son pórticos.
 
