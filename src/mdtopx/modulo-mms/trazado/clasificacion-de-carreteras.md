@@ -292,6 +292,10 @@ El trazado se dibuja con estos códigos (sus colores, los de la lista de código
   *SEPCAR*, y el borde del arcén, *BORARC*; las marcas y los textos de PK, los de **Rotular trazado**.
 * **Perfiles**: la rasante, el terreno y los techos de los pasos superiores y los túneles, los de la configuración de los perfiles.
 
+Con la casilla **Trazado en 3D** (Ver, junto a **Sección tipo**), la planta lleva la cota de la rasante: el eje y, con **Sección tipo**, la
+plataforma con su bombeo. Se gira con **Rotar**, que se activa al marcarla. Las marcas y los textos de PK no salen en 3D. Al
+quitarla, la planta vuelve a verse desde arriba. Como **Sección tipo**, no se guarda con el documento.
+
 El panel de **Propiedades** del documento de viales los muestra en dos grupos, *Códigos existentes* (los que están en la lista de
 códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Con doble clic sobre un código:
 

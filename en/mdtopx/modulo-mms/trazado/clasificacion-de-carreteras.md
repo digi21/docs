@@ -300,6 +300,11 @@ The alignment is drawn with these codes (their colours, those of the code list; 
   the shoulder edge, *BORARC*; the chainage marks and labels, those of **Label road**.
 * **Profiles**: the grade line, the terrain and the ceilings of the overpasses and tunnels, those of the profile settings.
 
+With the **3D alignment** check box (View, next to **Typical section**), the plan takes the elevation of the grade line: the axis and, with
+**Typical section**, the platform with its crossfall. It is rotated with **Rotate**, which is switched on when the box is checked.
+The chainage marks and labels are not shown in 3D. When the box is cleared, the plan is seen from above again. Like **Typical
+section**, it is not saved with the document.
+
 The **Properties** panel of the road document shows them in two groups, *Existing codes* (those in the code list) and *Not existing
 codes*, with what each one draws. Double-clicking a code:
 
