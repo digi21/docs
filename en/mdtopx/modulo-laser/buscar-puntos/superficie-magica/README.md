@@ -1,6 +1,6 @@
 # Magic Surface
 <!-- id: superficie-magica -->
-<!-- origen: c00edddd90874f9287353334d12f65f18dca7759 -->
+<!-- origen: 8597b2b8ec5d6d2cdcbab691dcab918f4da30f96 -->
 
 [LiDAR classification tab](/mdtopx/fichas-de-herramientas/ficha-de-herramientas-clasificar-lidar.md)
 
@@ -73,6 +73,7 @@ Each class is assigned the code it has in the dialog opened by the [**LiDAR clas
 | Building | 6 | Roofs and covers. |
 | Noise | 7 | Points far below their surroundings: measurement errors. |
 | Wall | 91 | Facades. |
+| Terrace walls | 96 | The walls that hold up a terrace, with the **Terrace walls** check box and in a very dense cloud. |
 | Aerial | 18 | Points far above their surroundings. |
 | Wires | 14 | The conductors and guard wires of power lines. |
 | Towers | 15 | The towers and poles of power lines. |
@@ -80,7 +81,6 @@ Each class is assigned the code it has in the dialog opened by the [**LiDAR clas
 | Other | 80 | What is neither ground, vegetation nor building, such as street furniture, gantries over the road or, with infrared, pergolas. |
 | Vehicles | 82 | Vehicles on the road or next to it. |
 | Bridges | 17 | The decks of bridges and footbridges. |
-| Terrace walls | 96 | The walls that hold up a terrace, with the **Terrace walls** check box and in a very dense cloud. |
 
 ### Ground on hills and hillocks
 
