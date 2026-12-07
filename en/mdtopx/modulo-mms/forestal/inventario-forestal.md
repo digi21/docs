@@ -1,6 +1,6 @@
 # Forest inventory
 <!-- id: inventario-forestal -->
-<!-- origen: 2893246e8c3d3d47b217526169da62a1053b3c74 -->
+<!-- origen: bafed590c036388f7772ff3e1e35311e18af9e7c -->
 
 [Forestry](./)
 
@@ -116,16 +116,8 @@ See [Sensors](#sensors-terrestrial-drone-or-fusion).
 
 ### LiDAR classes..., Vector codes... and Default values
 
-* **LiDAR classes...**: the class of each component. **Ground (input)** is the class of the cloud's ground points; the tool does not change it. **Stem**, **Crown** and **Understory** are the classes written. All four must be different from each other.
-
-  | Component | Default |
-  |---|---|
-  | Ground (input) | 2 |
-  | Stem | 93 |
-  | Crown | 5 |
-  | Understory | 3 |
-
-* **Vector codes...**: the code of each vector element. See [Vector](#vector).
+* **LiDAR classes...**: the class of each component. **Ground (input)** is the class of the cloud's ground points; the tool does not change it. **Stem**, **Crown** and **Understory** are the classes written. See [Forest inventory LiDAR classes](clases-lidar-inventario-forestal.md).
+* **Vector codes...**: the code of each vector element. See [Forest inventory vector codes](codigos-vector-inventario-forestal.md) and [Vector](#vector).
 * **Default values**: restores the default values of the parameters, the sensors and the outputs. It does not change the files (field inventory, zones, equations and folder), nor the classes or the codes, which have their own button in their table.
 
 ## Sensors: terrestrial, drone or fusion

@@ -115,16 +115,8 @@ Ver [Sensores](#sensores-terrestre-dron-o-fusión).
 
 ### Clases LiDAR…, Códigos vector… y Valores por defecto
 
-* **Clases LiDAR…**: la clase de cada componente. **Suelo (entrada)** es la clase de los puntos de suelo de la nube; la herramienta no la cambia. **Fuste**, **Copa** y **Sotobosque** son las clases que se escriben. Las cuatro tienen que ser distintas entre sí.
-
-  | Componente | Por defecto |
-  |---|---|
-  | Suelo (entrada) | 2 |
-  | Fuste | 93 |
-  | Copa | 5 |
-  | Sotobosque | 3 |
-
-* **Códigos vector…**: el código de cada elemento del vectorial. Ver [Vectorial](#vectorial).
+* **Clases LiDAR…**: la clase de cada componente. **Suelo (entrada)** es la clase de los puntos de suelo de la nube; la herramienta no la cambia. **Fuste**, **Copa** y **Sotobosque** son las clases que se escriben. Ver [Clases LiDAR del inventario forestal](clases-lidar-inventario-forestal.md).
+* **Códigos vector…**: el código de cada elemento del vectorial. Ver [Códigos vector del inventario forestal](codigos-vector-inventario-forestal.md) y [Vectorial](#vectorial).
 * **Valores por defecto**: vuelve a poner los valores por defecto de los parámetros, los sensores y las salidas. No cambia los archivos (inventario de campo, zonas, ecuaciones y carpeta), ni las clases ni los códigos, que tienen su propio botón en su tabla.
 
 ## Sensores: terrestre, dron o fusión

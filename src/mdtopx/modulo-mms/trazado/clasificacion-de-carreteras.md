@@ -80,8 +80,8 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 | Trazado con su geometría (.VIA) | Con el vectorial, ajusta su eje y lo abre como trazado en un documento de viales nuevo. El botón **Parámetros…** abre el cuadro de [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con el tipo de vía carretera y el código del eje de la tabla de códigos; sus valores son los mismos que los de esa herramienta. |
 | Base de datos del inventario (BBDD MMS) | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web con la misma tabla. Se puede pedir sin el vectorial. |
 | Flechas y ceda el paso con la forma medida en la nube (sin marcar: la figura de la norma) | En el vectorial, marcada, cada flecha y cada ceda el paso con la forma medida en la nube: la media de los de su tipo en el fichero, si hay tres o más. Sin marcar, con la figura de la norma 8.2-IC. |
-| Clases LiDAR... | La clase de cada elemento. Ver la tabla de abajo. |
-| Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver la tabla de abajo. |
+| Clases LiDAR... | La clase de cada elemento. Ver [Clases LiDAR de la clasificación de carreteras](clases-lidar-carreteras.md). |
+| Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver [Códigos vector de la clasificación de carreteras](codigos-vector-carreteras.md). |
 | Valores por defecto | Vuelve a los valores por defecto de las casillas del cuadro (no a los de las clases ni a los de los códigos, que tienen su propio botón en su tabla). |
 
 En **Vectorial de carreteras** solo están la trayectoria, el trazado, la base de datos, la casilla de la forma medida y los
@@ -89,58 +89,11 @@ botones de las clases y los códigos.
 
 ### Las clases
 
-Por defecto, las del catálogo de clases de MDTopX.
-
-| Elemento | Clase |
-|---|---|
-| Calzada | 11 |
-| Arcén | 69 |
-| Marcas viales lineales | 67 |
-| Marcas viales superficiales | 68 |
-| Cuneta | 71 |
-| Talud | 72 |
-| Otro asfalto | 66 |
-| Mediana | 70 |
-| Otro suelo | 2 |
-| Calzada inferida (puntos sintéticos) | 11 |
-| Vehículos | 82 |
-| Paso superior o túnel | 19 |
-| Carteles y banderolas | 84 |
-| Vegetación baja | 3 |
-| Sin clasificar | 1 |
-| Ruido (bajo el suelo) | 7 |
-| Barreras (biondas) | 83 |
-| Muros (New Jersey, pretiles) | 91 |
-| Farolas | 81 |
-| Señales | 85 |
-| Bolardos | 87 |
-| Hitos de arista | 86 |
+La clase de cada elemento y la de por defecto, en [Clases LiDAR de la clasificación de carreteras](clases-lidar-carreteras.md).
 
 ### Los códigos del vectorial
 
-| Elemento | Código |
-|---|---|
-| Límite de la calzada | LIMCAL |
-| Límite de otro asfalto | LIMOAS |
-| Línea de carril continua | CARCIR |
-| Línea de carril discontinua | CARDIS |
-| Eje de la carretera | EJECAR |
-| Fondo de cuneta | FONCUN |
-| Cabeza de talud | CABTAL |
-| Pie de talud | PIETAL |
-| Barrera (bionda) | BARRER |
-| Muro (New Jersey, pretil) | MURO |
-| Farola | FAROLA |
-| Señal | SENAL |
-| Cartel (pórtico o cartel sobre postes) | CARTEL |
-| Paso superior o túnel (contorno) | PUENTE |
-| Bolardo | BOLARD |
-| Hito de arista | HITO |
-| Flecha | FLECHA |
-| Ceda el paso | CEDA |
-| Banda de un cebreado | CEBREA |
-| Zona de un cebreado | ZCEBRA |
-| Otra marca vial superficial (contorno) | LB_S |
+El código de cada elemento y el de por defecto, en [Códigos vector de la clasificación de carreteras](codigos-vector-carreteras.md).
 
 ## Las farolas, las señales y los carteles
 

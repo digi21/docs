@@ -81,8 +81,8 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 | Alignment with its geometry (.VIA) | With the vector data, fits its axis and opens it as an alignment in a new road document. The **Parameters…** button opens the dialog box of **Fit axis geometry**, with the road type of track and the axis code of the code table; its values are the same as those of that tool. |
 | Inventory database (MMS database) | Writes the inventory database to the file below (choose it with the **...** button): a .txt or, with extension .html or .htm, a web page with the same table. It can be requested without the vector data. |
 | Arrows and give way markings with the shape measured in the point cloud (unchecked: the figure of the standard) | In the vector data, when checked, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
-| LiDAR classes... | The class of each element. See the table below. |
-| Vector codes... | The code of each element of the vector data and of the database. See the table below. |
+| LiDAR classes... | The class of each element. See [Road classification LiDAR classes](clases-lidar-carreteras.md). |
+| Vector codes... | The code of each element of the vector data and of the database. See [Road classification vector codes](codigos-vector-carreteras.md). |
 | Default values | Returns the check boxes of the dialog box to their default values (not the classes nor the codes, which have their own button in their table). |
 
 In **Road vector** there are only the trajectory, the alignment, the database, the measured shape check box and the buttons of the
@@ -90,58 +90,11 @@ classes and of the codes.
 
 ### The classes
 
-By default, those of the MDTopX class catalogue.
-
-| Element | Class |
-|---|---|
-| Carriageway | 11 |
-| Hard shoulder | 69 |
-| Linear road markings | 67 |
-| Area road markings | 68 |
-| Ditch | 71 |
-| Slope | 72 |
-| Other asphalt | 66 |
-| Median | 70 |
-| Other ground | 2 |
-| Inferred carriageway (synthetic points) | 11 |
-| Vehicles | 82 |
-| Overpass or tunnel | 19 |
-| Signs and gantries | 84 |
-| Low vegetation | 3 |
-| Unclassified | 1 |
-| Noise (below the ground) | 7 |
-| Safety barriers (W-beam) | 83 |
-| Walls (New Jersey, parapets) | 91 |
-| Street lights | 81 |
-| Signs | 85 |
-| Bollards | 87 |
-| Delineator posts | 86 |
+The class of each element and its default, in [Road classification LiDAR classes](clases-lidar-carreteras.md).
 
 ### The vector codes
 
-| Element | Code |
-|---|---|
-| Carriageway limit | LIMCAL |
-| Other asphalt limit | LIMOAS |
-| Lane line, continuous | CARCIR |
-| Lane line, dashed | CARDIS |
-| Road axis | EJECAR |
-| Ditch bottom | FONCUN |
-| Top of slope | CABTAL |
-| Toe of slope | PIETAL |
-| Safety barrier (W-beam) | BARRER |
-| Wall (New Jersey, parapet) | MURO |
-| Street light | FAROLA |
-| Sign | SENAL |
-| Sign gantry or sign on posts | CARTEL |
-| Overpass or tunnel (outline) | PUENTE |
-| Bollard | BOLARD |
-| Delineator post | HITO |
-| Arrow | FLECHA |
-| Give way triangle | CEDA |
-| Band of a hatched area | CEBREA |
-| Zone of a hatched area | ZCEBRA |
-| Other area road marking (outline) | LB_S |
+The code of each element and its default, in [Road classification vector codes](codigos-vector-carreteras.md).
 
 ## The street lights, the signs and the signs on posts
 

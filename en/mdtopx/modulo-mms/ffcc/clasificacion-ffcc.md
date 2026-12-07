@@ -38,72 +38,17 @@ The trajectory of the vehicle, or the axis of the line, is needed, in any format
 | Alignment with its geometry and template (.VIA) | Also generates the alignment. **Parameters...** opens those of **Fit axis geometry**, which are the same. |
 | Inventory database (MMS database) and chainage table | Writes the inventory database to the file below (choose it with the **...** button): a .txt file or, with extension .html or .htm, a web page. By default, a web page next to the data, with their name and "_BBDD": for `Metro33.las`, `Metro33_BBDD.html`; for a project, next to the project file. The previous file is kept if it is in the folder of the data and its name starts with theirs; otherwise it is replaced by the default one, so as not to overwrite that of other data. The chainage table goes in the file next to it, with "_PK" before the extension. As web pages, both open in the browser when the tool finishes. It can be requested without classifying and without the vector data: then it comes from the classes the points already have. The MMS module dongle is needed. |
 | One row of the chainage table every (m) | How many metres apart the rows of each track go in the chainage table. By default, 10 m. |
-| LiDAR classes... | The class of each element. See the table below. |
-| Vector codes... | The code of each element of the vector data. See the table below. |
+| LiDAR classes... | The class of each element. See [Railway classification LiDAR classes](clases-lidar-ffcc.md). |
+| Vector codes... | The code of each element of the vector data. See [Railway classification vector codes](codigos-vector-ffcc.md). |
 | Default values | Restores the default values of the fields of the dialog box (not of the classes or the codes, which have their own button in their table). |
 
 ### The classes
 
-By default, those of the MDTopX class catalogue. Each element must have a class different from the others; only the catenary classes can repeat among themselves.
-
-| Element | Class |
-|---|---|
-| Rails of the surveyed track | 10 |
-| Rails of the other tracks | 100 |
-| Sleepers | 102 |
-| Synthetic rail points | 10 |
-| Unclassified | 1 |
-| Ground | 2 |
-| Ballast | 103 |
-| Synthetic ground points | 104 |
-| Platform | 105 |
-| Wall | 91 |
-| Tunnel | 95 |
-| Tunnel elements | 106 |
-| Guard rails | 101 |
-| Contact wire | 109 |
-| Messenger wire | 110 |
-| Droppers | 111 |
-| Other cables | 112 |
-| Masts | 107 |
-| Cantilevers | 108 |
-| Vegetation | 4 |
-| Cross connection | 113 |
-| Canopy | 114 |
-| Signal | 85 |
-| Track peg | 115 |
-| Balise | 116 |
-| Track cable pit | 117 |
-| Trackside cabinet | 118 |
-| Street light | 81 |
+The class of each element and its default, in [Railway classification LiDAR classes](clases-lidar-ffcc.md). Each element must have a class different from the others; only the catenary classes can repeat among themselves.
 
 ### The vector codes
 
-| Element | Code |
-|---|---|
-| Rail axis | RAILES |
-| Track axis | EJEVIA |
-| Sleeper axis | TRAVIE |
-| Rail outline | CONCAR |
-| Sleeper outline | CONTRA |
-| Platform face (its edge and its foot) | BANDEN |
-| Wall face (its top and its foot) | MURO |
-| Tunnel profiles | TUNEL |
-| Guard rail axis | CCARRI |
-| Guard rail outline | CONCCA |
-| Contact wire | HCONTA |
-| Messenger wire | SUSTEN |
-| Dropper | PENDOL |
-| Other cables | CABLES |
-| Mast | POSTE |
-| Cross connection | CTRANS |
-| Cantilever | MENSUL |
-| Signal | SENAL |
-| Track peg | PIQUET |
-| Balise | BALIZA |
-| Track cable pit | CREGIS |
-| Trackside cabinet | ARMARI |
-| Street light | FAROLA |
+The code of each element and its default, in [Railway classification vector codes](codigos-vector-ffcc.md).
 
 ## The platforms
 

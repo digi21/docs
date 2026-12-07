@@ -1,13 +1,15 @@
 # LiDAR classes
 <!-- id: codigos-lidar -->
-<!-- origen: 8d8340dc764e896b90a11edbc7b35b6ea4307627 -->
+<!-- origen: ea5a7e68b5c5b70cd47e0e16b4ef5e3c4ca4d022 -->
 
 [Magic Surface](/mdtopx/modulo-laser/buscar-puntos/superficie-magica/)
 
 This dialog, opened by the **LiDAR classes...** button of the [Magic Surface](README.md) dialog, shows in a table all the classes the tool writes and the LiDAR class each one is saved with. To change one, click its value and choose another one in the list, which has the LiDAR classes of the application.
 
+![Magic Surface LiDAR classes dialog](../../../../images/clases-lidar-superficie-magica.png)
+
 | Class | Default | What it is |
-|---|---|---|
+| --- | --- | --- |
 | **Unclassified** | 1 | The points the tool does not classify. |
 | **Ground** | 2 | The terrain. |
 | **Low**, **medium** and **high vegetation** | 3, 4 and 5 | Vegetation, according to its height above the ground. |
