@@ -57,7 +57,7 @@ El muro del borde de fuera de un andén (una pared de 2 m de alto o más sobre s
 
 ## Los muros
 
-Un muro es muro de arriba abajo, también por encima de un entrante de su cara de 1 m de alto o menos (unas rejillas, un nicho) si encima la cara sigue en su plano; lo de dentro del entrante puede quedar sin clase. Lo que está en el plano de la cara con aire detrás (un cartel, el canto de un paso superior) no es muro.
+Un muro es muro de arriba abajo, también por encima de un entrante de su cara de 1 m de alto o menos, por poco metido que esté (unas rejillas, un nicho) si encima la cara sigue en su plano; lo de dentro del entrante puede quedar sin clase. Lo que está en el plano de la cara con aire detrás (un cartel, el canto de un paso superior) no es muro.
 
 ## Los hilos de la catenaria
 

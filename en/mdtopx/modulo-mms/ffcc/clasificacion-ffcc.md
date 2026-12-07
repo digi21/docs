@@ -58,7 +58,7 @@ The wall at the outer edge of a platform (a wall 2 m high or more standing on it
 
 ## The walls
 
-A wall is wall from top to bottom, also above a recess in its face 1 m high or less (some grilles, a niche) if above it the face goes on in its plane; what is inside the recess may stay unclassified. What lies in the plane of the face with air behind it (a sign, the edge of an overpass) is not wall.
+A wall is wall from top to bottom, also above a recess in its face 1 m high or less, however shallow (some grilles, a niche) if above it the face goes on in its plane; what is inside the recess may stay unclassified. What lies in the plane of the face with air behind it (a sign, the edge of an overpass) is not wall.
 
 ## The catenary wires
 
