@@ -2773,6 +2773,7 @@
       * [Solo Suelo](mdtopx/modulo-laser/buscar-puntos/solo-suelo.md)
       * [Superficie mágica](mdtopx/modulo-laser/buscar-puntos/superficie-magica/README.md)
         * [Clases LiDAR](mdtopx/modulo-laser/buscar-puntos/superficie-magica/codigos-lidar.md)
+        * [Vectorial](mdtopx/modulo-laser/buscar-puntos/superficie-magica/vectorial.md)
         * [Códigos del vectorial](mdtopx/modulo-laser/buscar-puntos/superficie-magica/codigos-vectorial.md)
       * [Buscar vecinos](mdtopx/modulo-laser/buscar-puntos/buscar-vecinos.md)
       * [Buscar puntos según infrarrojo](mdtopx/modulo-laser/buscar-puntos/buscar-puntos-segun-infrarrojo.md)
