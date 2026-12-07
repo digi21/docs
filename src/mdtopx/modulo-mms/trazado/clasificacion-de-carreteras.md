@@ -163,18 +163,23 @@ Norma 8.2-IC:
 * la flecha recta de 16 m (la de los demás carriles junto a una de salida);
 * la flecha de salida M-5.3 (16 m, con el ramal hacia la salida);
 * la flecha de fin de carril M-5.4;
+* las flechas de giro de la M-5.1 (7,5 m) y de la M-5.2 (5 m): «a la derecha» y «de frente o a la derecha», y las mismas a la
+  izquierda;
 * el ceda el paso M-6.5.
 
 Cada una, en los dos sentidos y hacia los dos lados, y girada hasta 4° respecto a la carretera. Una figura se reconoce si la
-pintura cubre la mitad o más de ella y casi toda la pintura de su alrededor cae dentro. Además, la pintura tiene que llegar
-a las alas de la punta (o al ramal de la de salida, o a la barba de la de fin de carril) y no seguir más allá de sus extremos:
-así, un trazo de una línea discontinua o una banda de un cebreado no salen como flecha.
+pintura cubre la mitad o más de ella y casi toda la pintura de su alrededor cae dentro o a 5 cm de su borde (la pintura medida
+sale algo más ancha que la figura). Además, la pintura tiene que llegar a las alas de la punta (o al ramal de la de salida, a
+la barba de la de fin de carril, o a cada púa de la punta de giro y a lo que la une al asta) y no seguir más allá de sus
+extremos: así, un trazo de una línea discontinua o una banda de un cebreado no salen como flecha. Si dos figuras valen para la
+misma pintura, la que más explica: la punta de una flecha de 16 m con huecos en el asta no sale como una M-5.1.
 
 Las flechas suelen estar pintadas en todos los carriles. Por eso, junto a cada flecha reconocida se mira cada carril seguido al
 suyo (entre dos líneas de carril de 2,5 a 4,6 m) que no tenga flecha a su altura: si tiene algo de pintura de marca
 superficial (0,2 m² o más), se pone la flecha que mejor la explica. La de 16 m puede ser recta o de salida hacia cualquier
 lado: es de salida si su ramal tiene pintura. Basta con que la pintura cubra una parte de la figura (la clasificación deja
-fuera de la marca vial parte de algunas), pero casi toda la de su alrededor tiene que caer dentro.
+fuera de la marca vial parte de algunas), pero casi toda la de su alrededor tiene que caer dentro. Las de giro no se ponen en
+los demás carriles: en los de al lado suele ir otra.
 
 Con la casilla de la forma medida, cada flecha y cada ceda el paso se dibuja con la media de los de su tipo en el fichero
 (puestos unos sobre otros; sin las de los demás carriles, con poca pintura), si hay tres o más; si no, con la figura de la
@@ -184,7 +189,6 @@ Lo que no se reconoce (letras, manchas) sale con el código LB_S, con su contorn
 
 Todavía no se reconocen:
 
-* las flechas de giro («a la derecha», «de frente o a la derecha»);
 * una flecha o un ceda el paso del que la clasificación deja como marca superficial menos de la mitad de la pintura: sale el
   contorno de lo que hay;
 * una flecha girada más de 4° respecto a la carretera;

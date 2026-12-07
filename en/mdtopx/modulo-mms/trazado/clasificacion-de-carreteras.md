@@ -164,18 +164,23 @@ Standard are searched for:
 * the 16 m straight arrow (the one of the other lanes next to an exit arrow);
 * the exit arrow M-5.3 (16 m, with its branch towards the exit);
 * the end of lane arrow M-5.4;
+* the turn arrows of M-5.1 (7.5 m) and M-5.2 (5 m): «to the right» and «straight on or to the right», and the same ones to the
+  left;
 * the give way triangle M-6.5.
 
 Each one in both directions and towards both sides, and turned up to 4° with respect to the road. A figure is recognized if
-the paint covers half of it or more and almost all the paint around it falls inside. Besides, the paint must reach the wings
-of the head (or the branch of the exit arrow, or the barb of the end of lane arrow) and must not go on beyond its ends: so a
-dash of a broken line or a band of a hatched area do not come out as an arrow.
+the paint covers half of it or more and almost all the paint around it falls inside or within 5 cm of its edge (the measured
+paint comes out somewhat wider than the figure). Besides, the paint must reach the wings of the head (or the branch of the exit
+arrow, the barb of the end of lane arrow, or each spike of the turn head and what joins it to the shaft) and must not go on
+beyond its ends: so a dash of a broken line or a band of a hatched area do not come out as an arrow. If two figures fit the
+same paint, the one that explains more of it: the head of a 16 m arrow with gaps in its shaft does not come out as an M-5.1.
 
 Arrows are usually painted in all the lanes. So, next to each recognized arrow, each lane adjoining its own (between two lane
 lines 2.5 to 4.6 m apart) that has no arrow at its height is checked: if it has some area road marking paint (0.2 m² or
 more), the arrow that best explains it is placed. The 16 m one can be straight or an exit arrow towards either side: it is
 an exit arrow if its branch has paint. It is enough for the paint to cover part of the figure (the classification leaves part
-of some out of the road marking), but almost all the paint around it must fall inside.
+of some out of the road marking), but almost all the paint around it must fall inside. Turn arrows are not placed in the
+other lanes: the adjoining ones usually have a different one.
 
 With the measured shape check box, each arrow and each give way triangle is drawn with the mean of those of its type in the file
 (laid one on top of the other; without those of the other lanes, with little paint), if there are three or more; otherwise,
@@ -185,7 +190,6 @@ What is not recognized (letters, patches) comes out with the LB_S code, with its
 
 Not yet recognized:
 
-* the turn arrows («to the right», «straight on or to the right»);
 * an arrow or a give way triangle of which the classification leaves less than half of the paint as area road marking: the
   outline of what there is comes out;
 * an arrow turned more than 4° with respect to the road;
