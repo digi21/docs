@@ -24,7 +24,7 @@ En la carpeta *datos*:
 
 1. Abra los datos iniciales con el botón **Abrir datos iniciales** y active la ventana de *Radia.pts*.
 2. Triangule los puntos: pestaña **Herramientas MDT**, grupo **TIN**, botón **Triangular**. Los puntos no tienen líneas de ruptura, así que basta con aceptar el cuadro. Vea [Triangulación](../como/como-triangulacion.md).
-3. Con la ventana de la triangulación activa, calcule los perfiles: pestaña **Herramientas MDT**, grupo **Productos civil**, botón **Perfiles**. Elija como traza el fichero *Linea.DXF* de la carpeta *datos* y active las opciones que quiera ver: guitarras, perfiles transversales y cubicación de la traza. La traza se sale un poco del terreno levantado: si MDTopX avisa de que no todos los perfiles entran dentro de los límites del MDT, conteste **Sí**. Vea [Perfiles](../como/como-perfiles.md).
+3. Con la ventana de la triangulación activa, calcule los perfiles: pestaña **Herramientas MDT**, grupo **Productos civil**, botón **Perfiles**. Elija como traza el fichero *Linea.DXF* de la carpeta *datos* y active las opciones que quiera ver: guitarras, **Sacar rasantes** (la cota de proyecto de la traza; sin ella no hay movimiento de tierras ni informe), perfiles transversales y cubicación de la traza. La traza se sale un poco del terreno levantado: si MDTopX avisa de que no todos los perfiles entran dentro de los límites del MDT, conteste **Sí**. Vea [Perfiles](../como/como-perfiles.md).
 
    ![cuadro de diálogo Perfiles](../../images/pantalla1-ejemplo2.jpg)
 

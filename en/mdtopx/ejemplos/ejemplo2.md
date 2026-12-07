@@ -25,7 +25,7 @@ In the *datos* folder:
 
 1. Open the initial data with the **Open initial data** button and activate the *Radia.pts* window.
 2. Triangulate the points: **DTM tools** tab, **TIN** group, **Triangulate** button. The points have no breaklines, so just accept the dialog box. See [Triangulation](../como/como-triangulacion.md).
-3. With the triangulation window active, calculate the profiles: **DTM tools** tab, **Civil products** group, **Profiles** button. Choose the *Linea.DXF* file in the *datos* folder as the alignment and turn on the options you want to see: profile bands, cross profiles and volumes of the alignment. The alignment runs slightly outside the surveyed ground: if MDTopX warns that not all the profiles fall within the limits of the DTM, answer **Yes**. See [Profiles](../como/como-perfiles.md).
+3. With the triangulation window active, calculate the profiles: **DTM tools** tab, **Civil products** group, **Profiles** button. Choose the *Linea.DXF* file in the *datos* folder as the alignment and turn on the options you want to see: profile bands, **Include alignment** (the design elevation of the alignment; without it there is no earthwork and no report), cross profiles and volumes of the alignment. The alignment runs slightly outside the surveyed ground: if MDTopX warns that not all the profiles fall within the limits of the DTM, answer **Yes**. See [Profiles](../como/como-perfiles.md).
 
    ![Profiles dialog box](../../images/pantalla1-ejemplo2.jpg)
 
