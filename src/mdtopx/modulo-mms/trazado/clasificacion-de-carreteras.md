@@ -18,7 +18,10 @@ Detecta los elementos siguientes:
 
 Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos.
 
-Solo cambia lo que tiene que ver con la carretera: fuera del corredor, cada punto conserva su clase.
+Solo cambia lo que tiene que ver con la carretera: fuera del corredor, cada punto conserva su clase. Dentro, lo que no se
+reconoce queda sin clasificar. Donde no hay suelo debajo (la sombra de un New Jersey o de un muro, lo alto de un talud), se toma
+el de al lado, a 3 m o menos, para lo que queda a más de 0,5 m por encima de él: así sale una señal detrás de un New Jersey. Lo
+de la altura de ese suelo o por debajo (el terreno al que no se ha llegado) conserva su clase.
 
 **Vectorial de carreteras**, el botón de al lado, hace solo el vectorial y la base de datos a partir de una nube ya clasificada, sin cambiarla. Sirve para una nube clasificada con esta herramienta y corregida después a mano, o para una clasificada con otro programa con las mismas clases.
 

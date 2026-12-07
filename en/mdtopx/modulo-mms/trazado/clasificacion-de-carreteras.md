@@ -19,7 +19,10 @@ It detects the following elements:
 
 If requested, it fills the gaps that the vehicles leave in the carriageway with synthetic points.
 
-It only changes what has to do with the road: outside the corridor, each point keeps its class.
+It only changes what has to do with the road: outside the corridor, each point keeps its class. Inside it, what is not
+recognized becomes unclassified. Where there is no ground below (the shadow of a New Jersey barrier or of a wall, the top of a
+slope), the ground next to it, 3 m away or less, is taken for what is more than 0.5 m above it: so a sign behind a New Jersey
+barrier is detected. What is at the height of that ground or below it (terrain that has not been reached) keeps its class.
 
 **Road vector**, the button next to it, only generates the vector data and the database from a point cloud that is already classified, without changing it. It is useful for a point cloud classified with this tool and then corrected by hand, or for one classified with another program with the same classes.
 
