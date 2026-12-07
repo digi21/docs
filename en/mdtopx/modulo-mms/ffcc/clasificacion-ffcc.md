@@ -56,6 +56,10 @@ A platform is a flat surface along the track, 0.4 to 1.4 m above the rail and 1.
 
 The wall at the outer edge of a platform (a wall 2 m high or more standing on its slab, along the track) is wall, also its top leaning outwards, even if something is seen behind it or the cloud ends at it.
 
+## The walls
+
+A wall is wall from top to bottom, also above a recess in its face 1 m high or less (some grilles, a niche) if above it the face goes on in its plane; what is inside the recess may stay unclassified. What lies in the plane of the face with air behind it (a sign, the edge of an overpass) is not wall.
+
 ## The catenary wires
 
 The pieces of the same wire of a track (the contact wire or the messenger wire) are joined into one even if there is an unseen stretch between them, if they match relative to the track (their stagger and their height above the running plane): the gap follows the track and passes through the points of the wire seen in it. A piece at a different height from the others is skipped; one running inside the joined contact wire, at another height, is another cable.

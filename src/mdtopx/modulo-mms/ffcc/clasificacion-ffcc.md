@@ -55,6 +55,10 @@ Un andén es una superficie plana a lo largo de la vía, de 0,4 a 1,4 m sobre el
 
 El muro del borde de fuera de un andén (una pared de 2 m de alto o más sobre su losa, a lo largo de la vía) es muro, también su remate inclinado hacia fuera, aunque se vea algo detrás de él o la nube acabe en él.
 
+## Los muros
+
+Un muro es muro de arriba abajo, también por encima de un entrante de su cara de 1 m de alto o menos (unas rejillas, un nicho) si encima la cara sigue en su plano; lo de dentro del entrante puede quedar sin clase. Lo que está en el plano de la cara con aire detrás (un cartel, el canto de un paso superior) no es muro.
+
 ## Los hilos de la catenaria
 
 Los trozos de un mismo hilo de una vía (el contacto o el sustentador) se unen en uno aunque entre ellos haya un tramo sin ver, si casan respecto a la vía (su descentramiento y su altura sobre el plano de rodadura): el hueco sigue la vía y pasa por los puntos del hilo que se ven en él. Un trozo a otra altura que los demás se salta; uno que va por dentro del contacto unido, a otra altura, es otro cable.
