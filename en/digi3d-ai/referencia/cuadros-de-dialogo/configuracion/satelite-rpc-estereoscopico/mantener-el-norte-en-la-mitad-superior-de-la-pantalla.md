@@ -1,10 +1,10 @@
 # Keep north in the upper half of the screen
 <!-- id: mantener-el-norte-en-la-mitad-superior-de-la-pantalla -->
-<!-- origen: 6f489e6feeb998b933bf9797837adf67a4839802 -->
+<!-- origen: d58721e571669b381853fb0466913c5dcd08bb4a -->
 
 Specifies whether Digi3D.AI rotates the two images of an RPC Satellite (stereoscopic) sensor pair by 180 degrees when north would be in the lower half of the screen. RPC stands for Rational Polynomial Coefficients.
 
-When a pair is loaded, the sensor rotates the two images so that the parallax (the difference in position of the same ground point between the left image and the right image) is horizontal. Depending on the imaging geometry, north can end up in any direction on the screen.
+When a pair is loaded, the sensor rotates the two images so that the parallax (the difference in position of the same ground point between the left image and the right image) is horizontal. Depending on the imaging geometry, north can end up in any direction on the screen. See [Orientation of stereo pairs on the screen](../../../ventana-fotogrametrica/sensores/rpc/orientacion-de-los-pares-en-pantalla.md).
 
 Digi3D.AI reads this option each time it loads a pair. Changing the option does not modify the pair that is already loaded: the change applies when you load another pair or load the same pair again.
 

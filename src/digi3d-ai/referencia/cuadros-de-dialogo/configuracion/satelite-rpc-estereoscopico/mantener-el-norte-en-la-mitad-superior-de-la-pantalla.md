@@ -3,7 +3,7 @@
 
 Indica si Digi3D.AI gira 180 grados las dos imágenes de un par del sensor Satélite RPC (estereoscópico) cuando el norte quedaría en la mitad inferior de la pantalla. RPC significa coeficientes polinómicos racionales, del inglés Rational Polynomial Coefficients.
 
-Al cargar un par, el sensor gira las dos imágenes para que la paralaje (la diferencia de posición de un mismo punto del terreno entre la imagen izquierda y la imagen derecha) quede horizontal. Según la geometría de la toma, el norte puede quedar en cualquier dirección de la pantalla.
+Al cargar un par, el sensor gira las dos imágenes para que la paralaje (la diferencia de posición de un mismo punto del terreno entre la imagen izquierda y la imagen derecha) quede horizontal. Según la geometría de la toma, el norte puede quedar en cualquier dirección de la pantalla. Consulta [Orientación de los pares estereoscópicos en la pantalla](../../../ventana-fotogrametrica/sensores/rpc/orientacion-de-los-pares-en-pantalla.md).
 
 Digi3D.AI lee esta opción cada vez que carga un par. Un cambio de la opción no modifica el par que ya está cargado: se aplica al cargar otro par o al cargar de nuevo el mismo.
 

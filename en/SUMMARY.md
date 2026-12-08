@@ -894,6 +894,7 @@
             * [Vexcel](digi3d-ai/referencia/ventana-fotogrametrica/sensores/camara-conica/extensiones/vexcel.md)
         * [RPC Satellite](digi3d-ai/referencia/ventana-fotogrametrica/sensores/rpc/README.md)
           * [RPC Block Adjustment](digi3d-ai/referencia/ventana-fotogrametrica/sensores/rpc/ajuste-en-bloque-de-rpcs.md)
+          * [Orientation of stereo pairs on the screen](digi3d-ai/referencia/ventana-fotogrametrica/sensores/rpc/orientacion-de-los-pares-en-pantalla.md)
           * [RPC Satellite extensions](digi3d-ai/referencia/ventana-fotogrametrica/sensores/rpc/extensiones/README.md)
             * [GeoTIFF](digi3d-ai/referencia/ventana-fotogrametrica/sensores/rpc/extensiones/geotiff.md)
             * [ICEYE](digi3d-ai/referencia/ventana-fotogrametrica/sensores/rpc/extensiones/iceye.md)

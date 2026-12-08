@@ -1,12 +1,14 @@
 # RPC Satellite
 <!-- id: rpc -->
-<!-- origen: 675b0b6d5e8d6d762be185b2c82fd04d30ef7051 -->
+<!-- origen: 3213bdc9443a49aee8af1b39572aec0742eb40ae -->
 
 The RPC Satellite sensor supports satellite images using the RPC (*Rational Polynomial Coefficients*) model.
 
 RPC coefficients can be read from different formats and providers. See [extensions](extensiones/README.md).
 
 For the stereoscopic sensor, **Photogrammetric window/RPC Block Adjustment** corrects both image RPCs from control points. See [RPC Block Adjustment](ajuste-en-bloque-de-rpcs.md).
+
+When it opens a pair, the stereoscopic sensor projects the two images to the coordinate reference system of the model and rotates them so that the parallax is horizontal. See [Orientation of stereo pairs on the screen](orientacion-de-los-pares-en-pantalla.md).
 
 ## Projects with multiple pairs
 
