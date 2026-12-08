@@ -9,7 +9,7 @@ El cuadro tiene dos opciones. **Fórmulas de Topcal21** está marcada cuando se 
 
 | Opción | Texto del cuadro | Fórmulas que aplica la web |
 |---|---|---|
-| **Fórmulas de Topcal21** | «El Topcal21 de escritorio usa estas fórmulas desde hace unos 30 años. Los resultados coinciden con los del escritorio.» | Las mismas fórmulas que Topcal21 para Windows. |
+| **Fórmulas de Topcal21** | «Utilizar las fórmulas de Topcal21 de escritorio» | Las mismas fórmulas que Topcal21 para Windows. |
 | **Fórmulas EPSG (crskit)** | «Estas fórmulas están validadas con los datos de prueba GIGS de IOGP y con los ejemplos de la Guidance Note 7-2. Los resultados coinciden con los de otros programas que usan EPSG.» | Las fórmulas de crskit, la biblioteca de sistemas de referencia de coordenadas de Digi21, que usa la base de datos EPSG. |
 
 EPSG es un catálogo público de sistemas de referencia de coordenadas y de sus fórmulas que mantiene IOGP (International Association of Oil & Gas Producers). GIGS (Geospatial Integrity of Geoscience Software) es una serie de datos de prueba de IOGP. La Guidance Note 7-2 es un documento de IOGP que contiene las fórmulas de los métodos de EPSG.
