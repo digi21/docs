@@ -1,8 +1,10 @@
 # Geodetic calculation formulas
 <!-- id: topcal21-otros-comandos-formulas-de-calculo-geodesico -->
-<!-- origen: 728bd354587bea933957091869e7fe7dac69aa33 -->
+<!-- origen: 0817f78946f5084c5b3c3863a7799681e7fe628c -->
 
 Topcal21 has two sets of formulas for some calculations, and in those calculations it uses the chosen set. The "Geodetic calculation formulas" dialog box asks the user to choose one of the two sets when a computation depends on the choice and no choice has been saved yet for the project or, if the file does not belong to any project, for the Topcal21 session.
+
+![Geodetic calculation formulas dialog box](../../images/topcal21-formulas-de-calculo-geodesico.png)
 
 ## The two options
 

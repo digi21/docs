@@ -3,6 +3,8 @@
 
 Topcal21 tiene dos conjuntos de fórmulas para algunos cálculos, y en esos cálculos usa el conjunto elegido. El cuadro «Fórmulas de cálculo geodésico» pide al usuario que elija uno de los dos conjuntos cuando un cálculo depende de la elección y todavía no hay ninguna elección guardada para el proyecto o, si el archivo no pertenece a ningún proyecto, para la sesión de Topcal21.
 
+![Cuadro Fórmulas de cálculo geodésico](../../images/topcal21-formulas-de-calculo-geodesico.png)
+
 ## Las dos opciones
 
 El cuadro tiene dos opciones. **Fórmulas de Topcal21** está marcada cuando se abre el cuadro.

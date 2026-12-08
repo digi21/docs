@@ -5,6 +5,8 @@ Este paso solo aparece cuando los datums de los dos sistemas de referencia son d
 
 En este paso el usuario elige la operación de EPSG que transforma las coordenadas del datum del sistema de entrada al datum del sistema de salida. EPSG es un catálogo público de sistemas de referencia de coordenadas y de operaciones entre ellos que mantiene IOGP (International Association of Oil & Gas Producers). Cada operación tiene un código EPSG, una exactitud y un ámbito (la zona en la que EPSG la define) y puede necesitar uno o varios archivos de rejilla.
 
+![Paso 2: Selección de la operación entre datums](../../../images/topcal21-cambio-de-sistema-operacion-entre-datums.png)
+
 El cuadro muestra estos datos:
 
 * **Datum de entrada** y **Datum de salida**: el datum del sistema de entrada y el del sistema de salida, por ejemplo «ED50 (EPSG:4230)».

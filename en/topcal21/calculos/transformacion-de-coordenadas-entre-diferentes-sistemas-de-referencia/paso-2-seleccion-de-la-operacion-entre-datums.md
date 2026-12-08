@@ -1,10 +1,12 @@
 # Step 2: Selection of the operation between datums
 <!-- id: topcal21-transformacion-de-coordenadas-entre-diferentes-sistemas-de-referencia-paso-2-seleccion-de-la-operacion-entre-datums -->
-<!-- origen: 64123d22556102cbf108940d3aeba99f9176a6ef -->
+<!-- origen: 9d10a48104835ab281c5182f644e676f3fc2ab1c -->
 
 This step appears only when the datums of the two reference systems are different (see [Step 1: Reference system selection](paso-1-seleccion-de-los-sistemas-de-referencia.md)). If the datums are not different, the wizard goes from step 1 to the point selection. With different datums, the point selection is step 3 and the output data setup is step 4.
 
 In this step the user chooses the EPSG operation that transforms the coordinates from the datum of the input system to the datum of the output system. EPSG is a public catalog of coordinate reference systems and of the operations between them maintained by IOGP (International Association of Oil & Gas Producers). Each operation has an EPSG code, an accuracy and an area of use (the area in which EPSG defines it) and may need one or more grid files.
+
+![Step 2: Selection of the operation between datums](../../../images/topcal21-cambio-de-sistema-operacion-entre-datums.png)
 
 The dialog box shows this data:
 

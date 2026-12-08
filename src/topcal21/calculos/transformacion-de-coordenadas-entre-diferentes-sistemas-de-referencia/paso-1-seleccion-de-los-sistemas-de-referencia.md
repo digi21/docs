@@ -3,7 +3,7 @@
 
 En el primer paso para el Cambio de sistema de referencia, se muestran los sistemas de entrada y de salida. El sistema de referencia de entrada corresponde con el definido para el archivo actual que se va a transformar.
 
-![Transformación de coordenadas entre diferentes sistemas de referencia — Paso 1](../../../images/cambio-de-sistema-de-referencia-paso1.jpg)
+![Transformación de coordenadas entre diferentes sistemas de referencia — Paso 1](../../../images/topcal21-cambio-de-sistema-paso-1-datums.png)
 
 El sistema de referencia de salida se puede elegir de la lista disponible al efecto.
 

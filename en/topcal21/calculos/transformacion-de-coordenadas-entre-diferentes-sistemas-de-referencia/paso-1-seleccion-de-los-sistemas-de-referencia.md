@@ -1,10 +1,10 @@
 # Step 1: Reference system selection
 <!-- id: topcal21-transformacion-de-coordenadas-entre-diferentes-sistemas-de-referencia-paso-1-seleccion-de-los-sistemas-de-referencia -->
-<!-- origen: 93f55e9c0e1206c698c1fdeb47e318a971b9d396 -->
+<!-- origen: dbf2b094279fb28036dd06f0a71d28f8f39c95d6 -->
 
 In the first step of the reference system change, the input and output systems are displayed. The input reference system is the one defined for the current file that is going to be transformed.
 
-![Transformation of coordinates between different reference systems — Step 1](../../../images/cambio-de-sistema-de-referencia-paso1.jpg)
+![Transformation of coordinates between different reference systems — Step 1](../../../images/topcal21-cambio-de-sistema-paso-1-datums.png)
 
 You can choose the output reference system from the list available for this purpose.
 
