@@ -827,6 +827,7 @@
           * [BLOQUEA_Z](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/b/bloquea-z.md)
         * [C](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/README.md)
           * [CAMBIA\_BRILLO\_INDICE](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/cambia-brillo-indice.md)
+          * [CAPTURAR\_ESTEREO\_SBS](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/capturar-estereo-sbs.md)
           * [COLOR\_INDICE](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/color-indice.md)
           * [CORRELAR](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/correlar.md)
         * [D](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/d/README.md)
