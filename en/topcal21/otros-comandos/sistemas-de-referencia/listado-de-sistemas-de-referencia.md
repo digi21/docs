@@ -1,15 +1,16 @@
 # Reference systems
 <!-- id: topcal21-otros-comandos-sistemas-de-referencia-listado-de-sistemas-de-referencia -->
-<!-- origen: a9149acd9eca44791c2911351c6d0dd773482802 -->
+<!-- origen: b87caabace4bc23eb29e545a00ac00e3a4b4d161 -->
 
 The application lets you create point files referred to different coordinate systems. To do so, you must first define the reference systems that are available for creating new point files. This definition allows the program to use certain formulas in the computation processes. The program stores the reference systems in the **Sistema de Referencia.dat** file, located in the same folder as the executable.
 
-![Reference systems](../../../images/sistemas-de-referencia.jpg)
+![Reference systems](../../../images/topcal21-sistemas-de-referencia-epsg.png)
 
 From this dialog box, the user can define the reference systems considered suitable for working with coordinate files. Keep in mind that reference systems consist of the choice of a map projection and a reference ellipsoid. If the user is not using coordinates in a map system, because the object being measured is very small, a local coordinate system can be selected, in which no projection needs to be chosen.
 
 The dialog box shows a list of the currently stored reference systems and a series of options for working with them. The fields shown are the following:
 
-* **List of existing reference systems**: Shows a list of the systems with their name, projection type and the name of the ellipsoid used. From here you can [Edit](sistema-de-referencia-nuevo.md) an existing system, create a [New](sistema-de-referencia-nuevo.md) one, or **Duplicate** or **Delete** it.
-* **Projection**: This section shows the parameters of the projection of the system selected in the list. These parameters depend on the type of projection selected.
-* **Ellipsoid**: This section shows the semi-major axis of the ellipsoid and its flattening, for the system selected in the list.
+* **List of existing reference systems**: Shows a list of the systems with their name, projection type and the name of the ellipsoid used. From here you can [Edit](sistema-de-referencia-nuevo.md) an existing system, create a [New](sistema-de-referencia-nuevo.md) one, create one **From EPSG**, or **Duplicate** or **Delete** an existing system. If the name of the system is the same as the name of another system in the list, Topcal21 shows the message "There is another reference system with the same name" and shows the New reference system dialog box again until the user changes the name or cancels the dialog box.
+* **From EPSG...**: Opens the [EPSG catalog](catalogo-epsg.md). When the user chooses a system of the catalog, Topcal21 opens the [New reference system](sistema-de-referencia-nuevo.md) dialog box with the data of the chosen system: the name can be edited and the projection type, the parameters, the ellipsoid and the datum are read-only. If the user cancels the catalog or the New reference system dialog box, Topcal21 does not add any system.
+* **Projection**: This section shows the parameters of the projection of the system selected in the list. These parameters depend on the type of projection selected. If the system has the code of a projected coordinate reference system of EPSG, the section also shows **EPSG system** with the code, for example "EPSG:3857". With the EPSG projection type, the section shows no parameters: the computation uses the projection method of the EPSG system. If that method does not preserve angles (it is not conformal), the section shows the notice "Distance reductions are not possible: crskit does not calculate the point scale factor of this projection method (the method is not conformal)."
+* **Ellipsoid**: This section shows the semi-major axis of the ellipsoid and its flattening, for the system selected in the list. The section also shows the **Datum** of the system, for example "WGS 84 (EPSG:4326)", or "Unknown datum" if the system has no datum. The datum is the model that fixes the position of the ellipsoid relative to the Earth.
