@@ -1243,6 +1243,8 @@
         * [Path](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/rutas/README.md)
           * [Replace path with substitutors](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/rutas/sustituir-rutas-por-sustituidores.md)
           * [Temporary directory](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/rutas/directorio-temporal.md)
+        * [RPC Satellite (stereoscopic)](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/satelite-rpc-estereoscopico/README.md)
+          * [Keep north in the upper half of the screen](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/satelite-rpc-estereoscopico/mantener-el-norte-en-la-mitad-superior-de-la-pantalla.md)
         * [ADS (Monoscopic)](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/sensor-ads-40-80-monoscopico/README.md)
           * [Minimum iterations](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/sensor-ads-40-80-monoscopico/minimo-iteraciones.md)
           * [Width search on the focal plane](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/sensor-ads-40-80-monoscopico/ancho-busqueda-en-plano-focal.md)

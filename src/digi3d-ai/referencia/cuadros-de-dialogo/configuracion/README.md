@@ -531,6 +531,12 @@ Configura las rutas de trabajo de Digi3D.AI.
 * **[Sustituir rutas por sustituidores](rutas/sustituir-rutas-por-sustituidores.md)** — Evita directorios absolutos en los archivos de configuración.
 * **[Directorio temporal](rutas/directorio-temporal.md)** — Directorio temporal donde se almacenan, entre otros, los archivos de errores.
 
+### Satélite RPC (estereoscópico)
+
+La sección «Satélite RPC (estereoscópico)» permite configurar la orientación del norte en las imágenes. Esta sección aparece únicamente si está instalada la extensión del sensor Satélite RPC.
+
+* **[Mantener el norte en la mitad superior de la pantalla](satelite-rpc-estereoscopico/mantener-el-norte-en-la-mitad-superior-de-la-pantalla.md)** — Con esta opción en Sí, Digi3D.AI gira 180 grados las dos imágenes si el norte quedaría en la mitad inferior de la pantalla.
+
 ### Sensor ADS 40/80 (Monoscópico)
 
 Configura la orientación exterior y la correlación de puntos del sensor ADS. Solo aparece si está instalada la extensión de este sensor.

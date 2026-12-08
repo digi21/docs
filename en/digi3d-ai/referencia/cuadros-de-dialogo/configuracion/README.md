@@ -1,6 +1,6 @@
 # Configuration
 <!-- id: configuracion -->
-<!-- origen: 4030e95a138759bdc682e2e2e7b67f92430c9f47 -->
+<!-- origen: 3c44f5eb3458139a1734e4f2d235846d423e23de -->
 
 ![Configuration dialog](../../../../images/configuracion.png)
 
@@ -531,6 +531,12 @@ Configures Digi3D.AI working paths.
 
 * **[Replace path with substitutors](rutas/sustituir-rutas-por-sustituidores.md)** — Avoids absolute directories in configuration files.
 * **[Temporary directory](rutas/directorio-temporal.md)** — Temporary directory containing error files, among others.
+
+### RPC Satellite (stereoscopic)
+
+The RPC Satellite (stereoscopic) section configures north orientation in the displayed images. This section appears only when the RPC Satellite sensor extension is installed.
+
+* **[Keep north in the upper half of the screen](satelite-rpc-estereoscopico/mantener-el-norte-en-la-mitad-superior-de-la-pantalla.md)** — When this option is set to Yes, Digi3D.AI rotates both images by 180 degrees if north would be in the lower half of the screen.
 
 ### ADS (Monoscopic)
 
