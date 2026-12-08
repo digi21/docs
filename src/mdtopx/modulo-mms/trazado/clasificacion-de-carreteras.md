@@ -78,10 +78,10 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 | Puntos sintéticos en los huecos de la calzada (tras los vehículos) | Añade los puntos sintéticos. Los de una pasada anterior se sustituyen. |
 | Vectorial | Genera el vectorial en un documento nuevo. |
 | Trazado con su geometría (.VIA) | Con el vectorial, ajusta su eje y lo abre como trazado en un documento de viales nuevo. El botón **Parámetros…** abre el cuadro de [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con el tipo de vía carretera y el código del eje de la tabla de códigos; sus valores son los mismos que los de esa herramienta. |
-| Base de datos del inventario (BBDD MMS) | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web con la misma tabla. Se puede pedir sin el vectorial. |
+| Base de datos del inventario (BBDD MMS) | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web con la misma tabla. Se puede pedir sin el vectorial. Por defecto, junto a los datos: en la carpeta de la nube o del proyecto, con su nombre y `_BBDD.html`. Si el fichero que había en el cuadro es de otros datos, se cambia por ese. |
 | Flechas y ceda el paso con la forma medida en la nube (sin marcar: la figura de la norma) | En el vectorial, marcada, cada flecha y cada ceda el paso con la forma medida en la nube: la media de los de su tipo en el fichero, si hay tres o más. Sin marcar, con la figura de la norma 8.2-IC. |
-| Clases LiDAR... | La clase de cada elemento. Ver la tabla de abajo. |
-| Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver la tabla de abajo. |
+| Clases LiDAR... | La clase de cada elemento. Ver [Clases LiDAR de la clasificación de carreteras](clases-lidar-carreteras.md). |
+| Códigos vector... | El código de cada elemento del vectorial y de la base de datos. Ver [Códigos vector de la clasificación de carreteras](codigos-vector-carreteras.md). |
 | Valores por defecto | Vuelve a los valores por defecto de las casillas del cuadro (no a los de las clases ni a los de los códigos, que tienen su propio botón en su tabla). |
 
 En **Vectorial de carreteras** solo están la trayectoria, el trazado, la base de datos, la casilla de la forma medida y los
@@ -89,66 +89,21 @@ botones de las clases y los códigos.
 
 ### Las clases
 
-Por defecto, las del catálogo de clases de MDTopX.
-
-| Elemento | Clase |
-|---|---|
-| Calzada | 11 |
-| Arcén | 69 |
-| Marcas viales lineales | 67 |
-| Marcas viales superficiales | 68 |
-| Cuneta | 71 |
-| Talud | 72 |
-| Otro asfalto | 66 |
-| Mediana | 70 |
-| Otro suelo | 2 |
-| Calzada inferida (puntos sintéticos) | 11 |
-| Vehículos | 82 |
-| Paso superior o túnel | 19 |
-| Carteles y banderolas | 84 |
-| Vegetación baja | 3 |
-| Sin clasificar | 1 |
-| Ruido (bajo el suelo) | 7 |
-| Barreras (biondas) | 83 |
-| Muros (New Jersey, pretiles) | 91 |
-| Farolas | 81 |
-| Señales | 85 |
-| Bolardos | 87 |
-| Hitos de arista | 86 |
+La clase de cada elemento y la de por defecto, en [Clases LiDAR de la clasificación de carreteras](clases-lidar-carreteras.md).
 
 ### Los códigos del vectorial
 
-| Elemento | Código |
-|---|---|
-| Límite de la calzada | LIMCAL |
-| Límite de otro asfalto | LIMOAS |
-| Línea de carril continua | CARCIR |
-| Línea de carril discontinua | CARDIS |
-| Eje de la carretera | EJECAR |
-| Fondo de cuneta | FONCUN |
-| Cabeza de talud | CABTAL |
-| Pie de talud | PIETAL |
-| Barrera (bionda) | BARRER |
-| Muro (New Jersey, pretil) | MURO |
-| Farola | FAROLA |
-| Señal | SENAL |
-| Cartel (pórtico o cartel sobre postes) | CARTEL |
-| Paso superior o túnel (contorno) | PUENTE |
-| Bolardo | BOLARD |
-| Hito de arista | HITO |
-| Flecha | FLECHA |
-| Ceda el paso | CEDA |
-| Banda de un cebreado | CEBREA |
-| Zona de un cebreado | ZCEBRA |
-| Otra marca vial superficial (contorno) | LB_S |
+El código de cada elemento y el de por defecto, en [Códigos vector de la clasificación de carreteras](codigos-vector-carreteras.md).
 
 ## Las farolas, las señales y los carteles
 
-Se buscan entre lo que, con todo lo demás ya clasificado, quedaría sin clasificar, a 30 m o menos de la línea. Cada uno es un objeto suelto con el pie en el suelo o sobre la cima de una barrera baja, como las placas de PK que van detrás de la bionda. Tiene un fuste fino abajo y una cabeza arriba:
+Se buscan entre lo que, con todo lo demás ya clasificado, quedaría sin clasificar, a 30 m o menos de la línea. Cada uno es un objeto suelto con el pie en el suelo, sobre la cima de una barrera baja, como las placas de PK que van detrás de la bionda, o tapado hasta 1 m por vegetación baja, un talud o una cuneta. Tiene un fuste fino abajo y una cabeza arriba:
 
 * **Farola**: de 6 m o más, con un brazo de 0,6 m o más en la cabeza; sin brazo, de 9 m o más.
-* **Señal**: de 1,4 m o más, con un poste de 0,3 m o menos y una placa de 0,25 m o más de largo y 0,2 m o menos de grueso. También una placa colgada junto a otro poste ya reconocido, aunque no llegue al suelo.
-* **Cartel sobre postes**: de 2 m o más, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en uno o varios postes.
+* **Señal**: de 1,4 m o más, con un poste de 0,3 m o menos y una placa de 0,25 m o más de largo y 0,2 m o menos de grueso. También una placa colgada junto a otro poste ya reconocido, aunque no llegue al suelo, o con su propio poste debajo, separado de ella; y una placa en lo alto de un New Jersey. Con el pie tapado, solo con una placa fina (0,12 m o menos de grueso): una mata mide más.
+* **Cartel sobre postes**: de 2 m o más, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en dos postes o más. Sobre un solo poste, aunque el panel sea grande, es una señal. Los apoyos de una banderola, que tocan su chapa, son también cartel.
+
+Las señales y los carteles tienen que estar junto a la carretera: con el suelo a 1,5 m o menos por encima o por debajo del del asfalto más cercano. Los que tienen el pie tapado, la placa en una barrera o el poste aparte, y los apoyos de las banderolas, además a 4 m o menos del asfalto. Así no salen las placas que se ven en lo alto de un talud o lejos de la carretera.
 
 Los pórticos y banderolas sobre la calzada se reconocen por su chapa llena por encima del gálibo, y sus pilares toman su clase. Los cables no son pórticos.
 
@@ -339,9 +294,18 @@ El trazado se dibuja con estos códigos (sus colores, los de la lista de código
   *SEPCAR*, y el borde del arcén, *BORARC*; las marcas y los textos de PK, los de **Rotular trazado**.
 * **Perfiles**: la rasante, el terreno y los techos de los pasos superiores y los túneles, los de la configuración de los perfiles.
 
+Con la casilla **Trazado en 3D** (Ver, junto a **Sección tipo**), la planta lleva la cota de la rasante: el eje y, con **Sección tipo**, la
+plataforma con su bombeo. Se gira con **Rotar**, que se activa al marcarla. Las marcas y los textos de PK no salen en 3D. Al
+quitarla, la planta vuelve a verse desde arriba. Como **Sección tipo**, no se guarda con el documento.
+
 El panel de **Propiedades** del documento de viales los muestra en dos grupos, *Códigos existentes* (los que están en la lista de
-códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Uno que no está se da de alta, con su color, con el botón de añadir
-del panel. La lista de códigos distingue mayúsculas: un trazado hecho antes del 05/12/2026 tiene el eje con *EjeTra*.
+códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Con doble clic sobre un código:
+
+* uno de *Códigos existentes* abre su cuadro, con su color y su grosor; al aceptar, se repintan todas las vistas;
+* uno de *Códigos no existentes* abre el cuadro para darlo de alta en la lista de códigos (también con el botón de añadir del panel).
+
+Lo mismo en el panel de un documento de dibujo; allí, **Supr** borra del dibujo el código seleccionado (se puede deshacer). La lista
+de códigos distingue mayúsculas: un trazado hecho antes del 05/12/2026 tiene el eje con *EjeTra*.
 
 ## La base de datos del inventario
 

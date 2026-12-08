@@ -37,78 +37,27 @@ Hace falta la trayectoria del vehículo, o el eje de la línea, en cualquier for
 | Trazado con su geometría y sección tipo (.VIA) | Genera también el trazado. **Parámetros...** abre los de [Ajustar geometría de eje](ajustar-geometria-de-eje.md), que son los mismos. |
 | Base de datos del inventario (BBDD MMS) y tabla por PK | Escribe la base de datos del inventario en el fichero de debajo (elíjalo con el botón **...**): un .txt o, con extensión .html o .htm, una página web. Por defecto, una página web junto a los datos, con su nombre y «_BBDD»: de `Metro33.las`, `Metro33_BBDD.html`; de un proyecto, junto al fichero del proyecto. El que había se respeta si está en la carpeta de los datos y su nombre empieza por el de ellos; si no, se cambia por el de por defecto, para no sobrescribir el de otros datos. La tabla por PK va en el fichero de al lado, con «_PK» antes de la extensión. En página web, las dos se abren en el navegador al terminar. Se puede pedir sin clasificar y sin el vectorial: entonces sale de las clases que ya tengan los puntos. Hace falta la llave del módulo MMS. |
 | Una fila de la tabla por PK cada (m) | Cada cuántos metros va una fila de cada vía en la tabla por PK. Por defecto, 10 m. |
-| Clases LiDAR... | La clase de cada elemento. Ver la tabla de abajo. |
-| Códigos vector... | El código de cada elemento del vectorial. Ver la tabla de abajo. |
+| Clases LiDAR... | La clase de cada elemento. Ver [Clases LiDAR de la clasificación FFCC](clases-lidar-ffcc.md). |
+| Códigos vector... | El código de cada elemento del vectorial. Ver [Códigos vector de la clasificación FFCC](codigos-vector-ffcc.md). |
 | Valores por defecto | Vuelve a los valores por defecto de los campos del cuadro (no de las clases ni de los códigos, que tienen su propio botón en su tabla). |
 
 ### Las clases
 
-Por defecto, las del catálogo de clases de MDTopX. Cada elemento tiene que tener una clase distinta de los demás; solo las de la catenaria pueden repetirse entre ellas.
-
-| Elemento | Clase |
-|---|---|
-| Carriles de la vía recorrida | 10 |
-| Carriles de las otras vías | 100 |
-| Traviesas | 102 |
-| Puntos sintéticos de carril | 10 |
-| Sin clasificar | 1 |
-| Suelo | 2 |
-| Balasto | 103 |
-| Puntos sintéticos de suelo | 104 |
-| Andén | 105 |
-| Muro | 91 |
-| Túnel | 95 |
-| Elementos del túnel | 106 |
-| Contracarriles | 101 |
-| Hilo de contacto | 109 |
-| Sustentador | 110 |
-| Péndolas | 111 |
-| Otros cables | 112 |
-| Postes | 107 |
-| Ménsulas | 108 |
-| Vegetación | 4 |
-| Conexión transversal | 113 |
-| Techado | 114 |
-| Señal | 85 |
-| Piquete | 115 |
-| Baliza | 116 |
-| Caja de registro de vía | 117 |
-| Armario de vía | 118 |
-| Farola | 81 |
+La clase de cada elemento y la de por defecto, en [Clases LiDAR de la clasificación FFCC](clases-lidar-ffcc.md). Cada elemento tiene que tener una clase distinta de los demás; solo las de la catenaria pueden repetirse entre ellas.
 
 ### Los códigos del vectorial
 
-| Elemento | Código |
-|---|---|
-| Eje de carril | RAILES |
-| Eje de vía | EJEVIA |
-| Eje de traviesa | TRAVIE |
-| Contorno de carril | CONCAR |
-| Contorno de traviesa | CONTRA |
-| Cara de andén (su borde y su pie) | BANDEN |
-| Cara de muro (su coronación y su pie) | MURO |
-| Perfiles de túnel | TUNEL |
-| Eje de contracarril | CCARRI |
-| Contorno de contracarril | CONCCA |
-| Hilo de contacto | HCONTA |
-| Sustentador | SUSTEN |
-| Péndola | PENDOL |
-| Otros cables | CABLES |
-| Poste | POSTE |
-| Conexión transversal | CTRANS |
-| Ménsula | MENSUL |
-| Señal | SENAL |
-| Piquete | PIQUET |
-| Baliza | BALIZA |
-| Caja de registro de vía | CREGIS |
-| Armario de vía | ARMARI |
-| Farola | FAROLA |
+El código de cada elemento y el de por defecto, en [Códigos vector de la clasificación FFCC](codigos-vector-ffcc.md).
 
 ## Los andenes
 
 Un andén es una superficie plana a lo largo de la vía, de 0,4 a 1,4 m sobre el carril y de 1,2 m de ancho o más y de 20 m de largo o más, con su borde a 5 m o menos del eje de la vía. Su borde se busca desde la vía: una ranura junto a él, por la que se ve más abajo, no lo corta, ni lo que se ve debajo de un andén volado sobre su refugio; lo que no es una superficie (una mata delante del andén) no es andén. La cara del andén, de su borde al pie, es andén. Sus extremos llegan hasta donde llega su losa; en el borde de un fichero, el andén sigue en el de al lado.
 
 El muro del borde de fuera de un andén (una pared de 2 m de alto o más sobre su losa, a lo largo de la vía) es muro, también su remate inclinado hacia fuera, aunque se vea algo detrás de él o la nube acabe en él.
+
+## Los muros
+
+Un muro es muro de arriba abajo, también por encima de un entrante de su cara de 1 m de alto o menos, por poco metido que esté (unas rejillas, un nicho) si encima la cara sigue en su plano; lo de dentro del entrante puede quedar sin clase. Lo que está en el plano de la cara con aire detrás (un cartel, el canto de un paso superior) no es muro.
 
 ## Los hilos de la catenaria
 

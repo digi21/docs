@@ -14,6 +14,8 @@ At the top, select the elements to include in the lower part of the frame, the d
 * **Design/ground elevation**: elevation of the design grade or digital terrain model.
 * **Distance from axis**: distance from the cross-section axis, in meters.
 * **Points**: profile point number.
+* **Axis line**: a vertical line at the profile axis, from the comparison plane to the top of the frame, with the annotation code. It
+  marks the centre of the cross section and splits the drawing area into its two sides. It is saved in the .VIA file.
 
 Configure the frame's comparison plane and optional vertical scale with these fields:
 

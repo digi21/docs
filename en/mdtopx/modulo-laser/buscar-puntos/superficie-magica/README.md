@@ -1,6 +1,6 @@
 # Magic Surface
 <!-- id: superficie-magica -->
-<!-- origen: c00edddd90874f9287353334d12f65f18dca7759 -->
+<!-- origen: 8597b2b8ec5d6d2cdcbab691dcab918f4da30f96 -->
 
 [LiDAR classification tab](/mdtopx/fichas-de-herramientas/ficha-de-herramientas-clasificar-lidar.md)
 
@@ -34,10 +34,11 @@ Parameters:
 * **Use infrared**: select this option to calculate the normalized difference vegetation index (NDVI) from the near infrared (IR) and red (R) values of each point. If the cloud has the NIR field of the LAS (point formats 8 and 10, such as PNOA 2024), the tool uses that infrared with the red of each point's color and leaves points without NIR untouched. Otherwise each point must have false color with the infrared-red-green (IR-R-G) triplet. The tool uses NDVI to distinguish vegetation from buildings (see [With infrared](#with-infrared)).
 * **Difference**: when **Use infrared** is selected, set the NDVI threshold in elevenths: with 3, the threshold is 3/11 (0.27). Use a low value if the infrared value is not well defined in the vegetation areas (for example, deciduous vegetation in a winter flight), and a high value otherwise.
 * **Keep current classifications**: the cloud is always classified from scratch, but when the process finishes, the points that already had a class (any except 0 and 1, unclassified) recover it. Manual edits are preserved. Points whose previous class was neither 0 nor 1 are excluded from the new objects, and the tool neither removes the synthetic points from the previous run nor adds new ones. Clear **Keep current classifications** to apply the new classification to every point.
-* **Vector at the end (building footprints)**: if selected, when the classification finishes the tool calculates, from the building and ground classes of the points, the footprint of each building with straight sides and those of its courtyards, at ground elevation, and opens them in a new document titled "Vector of" followed by the title of the source document. The [Results pane](../../../introduccion/paneles-de-la-aplicacion/panel-resultados.md) shows the number of buildings, how many have straight sides, the number of courtyards and the cell size. If there are no buildings, no document is created, and if the calculation fails, the classification is kept. With a project, the tool calculates the footprints only when the project files are saved, and it calculates them using all the files together. The **Vector at the end (building footprints)** check box is selected by default. To calculate the footprints after the classification, without modifying the classes of the points, use the **Magic surface vector** command.
+* **Vector at the end**: if selected, when the classification finishes the tool calculates, from the classes of the points, the vector data with the elements chosen with the **Vector...** button (by default, the footprints of the buildings with straight sides and those of their courtyards, at ground elevation, the carriageway, the bridges and the vehicles), and opens it in a new document titled "Vector of" followed by the title of the source document. The [Results pane](../../../introduccion/paneles-de-la-aplicacion/panel-resultados.md) shows how many buildings, courtyards, carriageways, bridges and vehicles have been found. If no element is found, no document is created, and if the calculation fails, the classification is kept. With a project, the tool calculates the vector data only when the project files are saved, and it calculates it using all the files together. The **Vector at the end** check box is selected by default. To calculate the vector data after the classification, without modifying the classes of the points, use the **Magic surface vector** command, which opens the same dialog as the **Vector...** button.
+* [**Vector...**](vectorial.md): opens the dialog where the elements of the vector data (buildings, in plan or in 3D, carriageway, bridges and vehicles) and their [codes](codigos-vectorial.md) are chosen.
 * **Classes besides the ASPRS ones**: the **Bridges and footbridges**, **Roads and vehicles** and **Wires and pylons** check boxes indicate whether the tool searches for those classes, which are not in the ASPRS LAS specification. Each check box shows in brackets the codes they are classified with, which you change with the [**LiDAR classes...**](codigos-lidar.md) button. If you clear a check box, the tool does not search for that class and its points keep the class that corresponds to them among the others (ground, vegetation, building, other...). The three check boxes are selected by default. With a very dense cloud, the tool does not search for bridges or roads even if their check boxes are selected (see [Very dense clouds](#very-dense-clouds-terrestrial-scanner)).
   The **Terrace walls** check box searches for the walls that hold up a terrace (see [Terrace walls](#terrace-walls)). It only acts with a very dense cloud and is cleared by default: terrace walls are not common and the step changes the walls and the ground around them.
-* **Default values**: sets the default values in all the parameters. It does not change the [codes](codigos-lidar.md), which have their own dialog, nor the **Only in the selection**, **Keep current classifications** and **Vector at the end (building footprints)** check boxes. If a value in the dialog is not valid, the dialog reports it and leaves all the values unchanged.
+* **Default values**: sets the default values in all the parameters. It does not change the [codes](codigos-lidar.md), which have their own dialog, nor the **Only in the selection**, **Keep current classifications** and **Vector at the end** check boxes, nor the options of the [vector data](vectorial.md). If a value in the dialog is not valid, the dialog reports it and leaves all the values unchanged.
 * [**LiDAR classes...**](codigos-lidar.md): opens the dialog where you change the classification codes of Noise, Wall, Aerial, Other, Bridges, Road, Vehicles, Wires, Towers and Terrace walls.
 
 The default values are:
@@ -72,6 +73,7 @@ Each class is assigned the code it has in the dialog opened by the [**LiDAR clas
 | Building | 6 | Roofs and covers. |
 | Noise | 7 | Points far below their surroundings: measurement errors. |
 | Wall | 91 | Facades. |
+| Terrace walls | 96 | The walls that hold up a terrace, with the **Terrace walls** check box and in a very dense cloud. |
 | Aerial | 18 | Points far above their surroundings. |
 | Wires | 14 | The conductors and guard wires of power lines. |
 | Towers | 15 | The towers and poles of power lines. |
@@ -79,7 +81,6 @@ Each class is assigned the code it has in the dialog opened by the [**LiDAR clas
 | Other | 80 | What is neither ground, vegetation nor building, such as street furniture, gantries over the road or, with infrared, pergolas. |
 | Vehicles | 82 | Vehicles on the road or next to it. |
 | Bridges | 17 | The decks of bridges and footbridges. |
-| Terrace walls | 96 | The walls that hold up a terrace, with the **Terrace walls** check box and in a very dense cloud. |
 
 ### Ground on hills and hillocks
 

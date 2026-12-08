@@ -5,8 +5,10 @@
 
 Este cuadro de diálogo, que abre el botón **Clases LiDAR...** del cuadro de [Superficie mágica](README.md), muestra en una tabla todas las clases que escribe la herramienta y la clase LiDAR con que se guarda cada una. Para cambiar una, pulse sobre su valor y elija otra en la lista, que tiene las clases LiDAR de la aplicación.
 
+![Cuadro de diálogo Clases LiDAR de la Superficie mágica](../../../../images/clases-lidar-superficie-magica.png)
+
 | Clase | Por defecto | Qué es |
-|---|---|---|
+| --- | --- | --- |
 | **Sin clasificar** | 1 | Los puntos que la herramienta no clasifica. |
 | **Suelo** | 2 | El terreno. |
 | **Vegetación baja**, **media** y **alta** | 3, 4 y 5 | La vegetación, según su altura sobre el suelo. |

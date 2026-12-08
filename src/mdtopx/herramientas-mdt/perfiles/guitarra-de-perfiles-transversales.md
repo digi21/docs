@@ -13,6 +13,8 @@ En la parte superior del cuadro de diálogo se deberán seleccionar los elemento
 * **Cota rasante/terreno**: Valor de la cota sobre la rasante o sobre el modelo digital, es decir, el terreno.
 * **Distancia al eje**: Distancia en metros al eje del perfil transversal.
 * **Puntos**: Número del punto del perfil
+* **Línea del eje**: Una línea vertical en el eje del perfil, desde el plano de comparación hasta arriba de la caja, con el código de
+  la guitarra. Marca el centro del transversal y divide la zona de dibujo en sus dos lados. Se guarda en el .VIA.
 * **Gálibo**: La altura del techo de un túnel sobre la rasante o, si no hay rasante, sobre el terreno. Solo sale donde el perfil tiene techo, como los túneles del trazado de [Ajustar geometría de eje](../../modulo-mms/ffcc/ajustar-geometria-de-eje.md).
 
 A continuación se debe configurar la posición del plano de comparación de la caja y si se desea una escala vertical, por medio de los siguientes campos:

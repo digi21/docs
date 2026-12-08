@@ -79,10 +79,10 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 | Synthetic points in the gaps of the carriageway (behind the vehicles) | Adds the synthetic points. Those of a previous pass are replaced. |
 | Vector | Generates the vector data in a new document. |
 | Alignment with its geometry (.VIA) | With the vector data, fits its axis and opens it as an alignment in a new road document. The **Parameters…** button opens the dialog box of **Fit axis geometry**, with the road type of track and the axis code of the code table; its values are the same as those of that tool. |
-| Inventory database (MMS database) | Writes the inventory database to the file below (choose it with the **...** button): a .txt or, with extension .html or .htm, a web page with the same table. It can be requested without the vector data. |
+| Inventory database (MMS database) | Writes the inventory database to the file below (choose it with the **...** button): a .txt or, with extension .html or .htm, a web page with the same table. It can be requested without the vector data. By default, next to the data: in the folder of the point cloud or of the project, with its name and `_BBDD.html`. If the file in the dialog box belongs to other data, it is replaced by that one. |
 | Arrows and give way markings with the shape measured in the point cloud (unchecked: the figure of the standard) | In the vector data, when checked, each arrow and each give way triangle with the mean shape of those of its type in the file, if there are three or more, instead of the figure of the standard. |
-| LiDAR classes... | The class of each element. See the table below. |
-| Vector codes... | The code of each element of the vector data and of the database. See the table below. |
+| LiDAR classes... | The class of each element. See [Road classification LiDAR classes](clases-lidar-carreteras.md). |
+| Vector codes... | The code of each element of the vector data and of the database. See [Road classification vector codes](codigos-vector-carreteras.md). |
 | Default values | Returns the check boxes of the dialog box to their default values (not the classes nor the codes, which have their own button in their table). |
 
 In **Road vector** there are only the trajectory, the alignment, the database, the measured shape check box and the buttons of the
@@ -90,66 +90,21 @@ classes and of the codes.
 
 ### The classes
 
-By default, those of the MDTopX class catalogue.
-
-| Element | Class |
-|---|---|
-| Carriageway | 11 |
-| Hard shoulder | 69 |
-| Linear road markings | 67 |
-| Area road markings | 68 |
-| Ditch | 71 |
-| Slope | 72 |
-| Other asphalt | 66 |
-| Median | 70 |
-| Other ground | 2 |
-| Inferred carriageway (synthetic points) | 11 |
-| Vehicles | 82 |
-| Overpass or tunnel | 19 |
-| Signs and gantries | 84 |
-| Low vegetation | 3 |
-| Unclassified | 1 |
-| Noise (below the ground) | 7 |
-| Safety barriers (W-beam) | 83 |
-| Walls (New Jersey, parapets) | 91 |
-| Street lights | 81 |
-| Signs | 85 |
-| Bollards | 87 |
-| Delineator posts | 86 |
+The class of each element and its default, in [Road classification LiDAR classes](clases-lidar-carreteras.md).
 
 ### The vector codes
 
-| Element | Code |
-|---|---|
-| Carriageway limit | LIMCAL |
-| Other asphalt limit | LIMOAS |
-| Lane line, continuous | CARCIR |
-| Lane line, dashed | CARDIS |
-| Road axis | EJECAR |
-| Ditch bottom | FONCUN |
-| Top of slope | CABTAL |
-| Toe of slope | PIETAL |
-| Safety barrier (W-beam) | BARRER |
-| Wall (New Jersey, parapet) | MURO |
-| Street light | FAROLA |
-| Sign | SENAL |
-| Sign gantry or sign on posts | CARTEL |
-| Overpass or tunnel (outline) | PUENTE |
-| Bollard | BOLARD |
-| Delineator post | HITO |
-| Arrow | FLECHA |
-| Give way triangle | CEDA |
-| Band of a hatched area | CEBREA |
-| Zone of a hatched area | ZCEBRA |
-| Other area road marking (outline) | LB_S |
+The code of each element and its default, in [Road classification vector codes](codigos-vector-carreteras.md).
 
 ## The street lights, the signs and the signs on posts
 
-They are searched among what, with everything else already classified, would be left unclassified, at 30 m or less from the line. Each one is a separate object with its foot on the ground or on the top of a low safety barrier, like the chainage plates behind the W-beam. It has a thin pole at the bottom and a head at the top:
+They are searched among what, with everything else already classified, would be left unclassified, at 30 m or less from the line. Each one is a separate object with its foot on the ground, on the top of a low safety barrier, like the chainage plates behind the W-beam, or hidden up to 1 m by low vegetation, a slope or a ditch. It has a thin pole at the bottom and a head at the top:
 
 * **Street light**: 6 m high or more, with an arm of 0.6 m or more in its head; without an arm, 9 m high or more.
-* **Sign**: 1.4 m high or more, with a pole of 0.3 m or less and a plate 0.25 m long or more and 0.2 m thick or less. Also a plate hanging next to another pole already recognised, even if it does not reach the ground.
-* **Sign on posts**: 2 m high or more, with a panel 1.8 m long or more and 0.3 m thick or less, on one or several posts.
+* **Sign**: 1.4 m high or more, with a pole of 0.3 m or less and a plate 0.25 m long or more and 0.2 m thick or less. Also a plate hanging next to another pole already recognised, even if it does not reach the ground, or with its own pole below it, apart from it; and a plate on top of a New Jersey barrier. With the foot hidden, only with a thin plate (0.12 m thick or less): a bush measures more.
+* **Sign on posts**: 2 m high or more, with a panel 1.8 m long or more and 0.3 m thick or less, on two posts or more. On a single post, even with a large panel, it is a sign. The supports of a cantilever sign, which touch its panel, are also a sign on posts.
+
+The signs and the signs on posts must be next to the road: with the ground 1.5 m or less above or below that of the nearest asphalt. Those with the foot hidden, with the plate on a barrier or with the pole apart, and the supports of cantilever signs, also 4 m or less from the asphalt. This way, plates seen on top of a slope or far from the road are not detected.
 
 The sign gantries and cantilever signs over the carriageway are recognised by their full plate above the clearance, and their pillars take their class. The cables are not gantries.
 
@@ -347,9 +302,19 @@ The alignment is drawn with these codes (their colours, those of the code list; 
   the shoulder edge, *BORARC*; the chainage marks and labels, those of **Label road**.
 * **Profiles**: the grade line, the terrain and the ceilings of the overpasses and tunnels, those of the profile settings.
 
+With the **3D alignment** check box (View, next to **Typical section**), the plan takes the elevation of the grade line: the axis and, with
+**Typical section**, the platform with its crossfall. It is rotated with **Rotate**, which is switched on when the box is checked.
+The chainage marks and labels are not shown in 3D. When the box is cleared, the plan is seen from above again. Like **Typical
+section**, it is not saved with the document.
+
 The **Properties** panel of the road document shows them in two groups, *Existing codes* (those in the code list) and *Not existing
-codes*, with what each one draws. One that is not in the list is added, with its colour, with the add button of the
-panel. The code list is case sensitive: an alignment made before 05/12/2026 has the axis with *EjeTra*.
+codes*, with what each one draws. Double-clicking a code:
+
+* one of *Existing codes* opens its dialog, with its colour and its weight; on accepting, all the views are redrawn;
+* one of *Not existing codes* opens the dialog to add it to the code list (also with the add button of the panel).
+
+The same in the panel of a drawing document; there, **Del** deletes the selected code from the drawing (it can be undone). The code
+list is case sensitive: an alignment made before 05/12/2026 has the axis with *EjeTra*.
 
 ## The inventory database
 
