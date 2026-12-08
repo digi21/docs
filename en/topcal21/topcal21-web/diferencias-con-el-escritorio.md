@@ -1,6 +1,6 @@
 # Differences from Topcal21 for Windows
 <!-- id: topcal21-web-diferencias -->
-<!-- origen: 402736b3be7e70aa09400845b87f1f6944620fad -->
+<!-- origen: e1dacb7b1e1b9b8f879ee5b5221cd6ad64372692 -->
 
 ## Commands and buttons that are not available
 
@@ -63,16 +63,9 @@ The pages of [Topcal21 for Windows](../README.md) explain these functions. To us
 * In the cases where Topcal21 for Windows terminates the program or does not finish a computation (for example, a number of profiles per row equal to 0 in "Graphic presentation...", or an interval less than or equal to 0 with "Every ... m" in the profile table), the website shows a message and does not generate the result.
 * When you enter an invalid number in a dialog box, the website shows "Please enter a number." or "Please enter an integer.", with the title "Error".
 
-### Geodetic formulas and EPSG reference systems
-
-* The website computes some results with two sets of formulas: those of Topcal21, which are those of Topcal21 for Windows, and those of EPSG, which crskit applies, the coordinate reference system library of Digi21. The user chooses the formulas in the "Geodetic calculation formulas" dialog box, which Topcal21 for Windows does not have because it always computes with the Topcal21 formulas. See [Geodetic calculation formulas](formulas-de-calculo-geodesico.md).
-* With a 1-parallel Lambert reference system and a scale factor other than 1, the website always computes with the EPSG formulas, even if the job has the Topcal21 formulas chosen, because the conversion to geographic coordinates of the Topcal21 formulas does not apply the scale factor. Topcal21 for Windows computes with the Topcal21 formulas. The difference between the two results grows with the distance to the origin of the projection: with the EPSG:3200 system (FD58 / Iraq zone), measured with the crskit 0.10.0 database, it is about 1.2 m per kilometer (607 m at 500 km). With a scale factor equal to 1, the website asks you to choose the formulas because the distance reductions of the two sets of formulas differ. See [Geodetic calculation formulas](formulas-de-calculo-geodesico.md).
-* The **From EPSG...** button of the "Reference systems" dialog box creates a reference system from the EPSG catalog. Topcal21 for Windows has neither that button nor the "EPSG catalog" dialog box. If no Topcal21 projection type is equivalent to the system in the catalog, the website saves the system with the "EPSG" projection type, which Topcal21 for Windows does not know: it shows it as "None" and applies no projection. When Topcal21 for Windows saves a file, it does not keep the EPSG codes that the website saves. See [EPSG catalog reference systems](sistemas-de-referencia-epsg.md).
-* The KML export of a sketch writes the longitude and the latitude in WGS 84 when the source datum is WGS 84 or the transformation to WGS 84 succeeds. If the datum of the reference system of a point cloud is known and different from WGS 84, the website transforms the coordinates of that cloud with crskit; if the datum is unknown, the website assumes it is equivalent to WGS 84; if no operation transforms a known datum, the website keeps the coordinates in the source datum. Topcal21 for Windows interprets X and Y of all the points as UTM coordinates of zone 30 north with the WGS 84 ellipsoid, with any reference system, and does not transform the datum. With a point cloud without a projection, the website also interprets X and Y as UTM coordinates of zone 30 north with the WGS 84 ellipsoid, and, when the website applies no datum transformation, the KML exports of the website and of Topcal21 for Windows have the same coordinates; with a point cloud with a projection, the coordinates of the two KML files differ, unless the system is UTM zone 30 north with the WGS 84 ellipsoid and without a datum transformation. See [Exporting a sketch](croquis.md#exporting-a-sketch).
-
 ## Corrections to format reading and writing
 
-Topcal21 web corrects 34 format reading and writing defects that the published version of Topcal21 for Windows keeps. The following lists indicate, for each format, what the website does and what Topcal21 for Windows does. A file that Topcal21 for Windows reads incorrectly can give a different result on the website. See the [release notes](../novedades-version/README.md) of Topcal21 for Windows to find out whether a later version corrects these behaviors.
+Topcal21 web corrects format reading and writing defects that the published version of Topcal21 for Windows keeps. The following lists indicate, for each format, what the website does and what Topcal21 for Windows does. A file that Topcal21 for Windows reads incorrectly can give a different result on the website. See the [release notes](../novedades-version/README.md) of Topcal21 for Windows to find out whether a later version corrects these behaviors.
 
 ### Importing observations
 
@@ -115,7 +108,6 @@ Topcal21 web corrects 34 format reading and writing defects that the published v
 
 ### Grids and profiles
 
-* **NTV2 grid.** The website rejects an incomplete file (general header, header of a subgrid or truncated nodes) or one with a negative number of subgrids or nodes, and shows the grid reading error. Topcal21 for Windows reads a truncated file without an error and leaves the missing data at 0; with a negative number it terminates the program.
 * **Height grid.** For each row, the website reads as many lines of 8 values as result from dividing the number of columns by 8 and rounding up, and rejects a header with an invalid number of rows or columns. Topcal21 for Windows rounds that quotient down and does not read the last columns of each row when the number of columns is not a multiple of 8: those columns are 0.
 * **Cross sections, "From file...".**
   * The comma separates fields only if the line has no spaces or tabs (not counting leading and trailing ones). In the other lines, the comma is the decimal separator: "2 3,5 11" gives the distance 3.5 and the elevation 11. Topcal21 for Windows always takes the comma as a field separator: that line gives the distance 3 and the elevation 5, and discards the 11.
@@ -137,7 +129,7 @@ The computation engine of Topcal21 web is a port to C# of the Topcal21 for Windo
 
 The Topcal21 web server runs Linux, whereas Topcal21 for Windows uses the Windows C library. With the same data, an intermediate result can differ from the one Windows computes in the last digit of its binary representation. Listings with the usual decimal places (for example, 3 linear and 4 angular decimal places) do not show that difference.
 
-The computations that use crskit, for example those of the EPSG formulas, those of the EPSG catalog reference systems and the KML export, are not a port of the Windows engine. The "Geodetic formulas and EPSG reference systems" section of this page describes how they differ from Topcal21 for Windows.
+The computations that use crskit, for example those of the EPSG formulas, those of the EPSG catalog reference systems and the KML export, are not a port of the Windows engine. Topcal21 for Windows also computes those results with crskit; see [Geodetic calculation formulas](formulas-de-calculo-geodesico.md).
 
 ## What to do about an unavailable function
 
