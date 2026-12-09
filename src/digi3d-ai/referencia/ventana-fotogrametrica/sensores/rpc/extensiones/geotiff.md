@@ -5,9 +5,12 @@ El sensor Satélite RPC puede obtener los coeficientes RPC (coeficientes polinó
 
 ## Archivo RPC
 
-El archivo RPC es el propio GeoTIFF, con la extensión `.tif` o `.tiff` (en mayúsculas o en minúsculas). El cuadro de diálogo para elegir el archivo RPC lista estos archivos con el filtro **GeoTIFF con coeficientes polinómicos racionales (RPC) incrustados (\*.tif;\*.tiff)**.
+El archivo RPC es el propio GeoTIFF, con la extensión `.tif` o `.tiff` (en mayúsculas o en minúsculas). Puedes indicar el archivo GeoTIFF de dos formas en las propiedades del sensor:
 
-La extensión usa ese mismo archivo como imagen: no hace falta elegir otra imagen.
+- **En el campo de la imagen, con el campo de las RPC vacío.** Por ejemplo, en el sensor Satélite RPC (estereoscópico), indica los GeoTIFF en **Imagen izquierda** e **Imagen derecha** y deja vacíos **RPCs cámara izquierda** y **RPCs cámara derecha**. La extensión lee las RPC de cada imagen.
+- **En el campo de las RPC.** El cuadro de diálogo para elegir el archivo RPC lista los archivos GeoTIFF con el filtro **GeoTIFF con coeficientes polinómicos racionales (RPC) incrustados (\*.tif;\*.tiff)**. La extensión usa como imagen el GeoTIFF indicado en el campo de las RPC: no hace falta elegir otra imagen.
+
+Si el campo de las RPC contiene una ruta, la extensión lee las RPC únicamente del archivo de ese campo, aunque la imagen sea un GeoTIFF con la etiqueta 50844.
 
 ## Contenido que lee la extensión
 

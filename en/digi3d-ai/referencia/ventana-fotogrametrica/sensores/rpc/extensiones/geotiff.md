@@ -1,14 +1,17 @@
 # GeoTIFF
 <!-- id: geotiff -->
-<!-- origen: 2abae9559087df8346850ff4ddc6f8c13e596415 -->
+<!-- origen: 88a16357d836ca561b96ab3fbdd54dbb01065247 -->
 
 The RPC Satellite sensor can read the RPC (rational polynomial coefficients) of satellite images from the RPC embedded in a **GeoTIFF** file, such as those of ICEYE GRD (*Ground Range Detected*, a detected radar image projected onto the terrain) products.
 
 ## RPC file
 
-The RPC file is the GeoTIFF itself, with the `.tif` or `.tiff` extension (uppercase or lowercase). The dialog box for choosing the RPC file lists these files with the filter **GeoTIFF with embedded rational polynomial coefficients (RPC) (\*.tif;\*.tiff)**.
+The RPC file is the GeoTIFF itself, with the `.tif` or `.tiff` extension (uppercase or lowercase). You can specify the GeoTIFF file in the sensor properties in two ways:
 
-The extension uses that same file as the image: you do not need to choose another image.
+- **In the image field, with the RPC field empty.** For example, in the RPC Satellite (stereoscopic) sensor, specify the GeoTIFF files in **Left image** and **Right image** and leave **Left camera RPCs** and **Right camera RPCs** empty. The extension reads the RPC from each image.
+- **In the RPC field.** The dialog box for choosing the RPC file lists GeoTIFF files with the filter **GeoTIFF with embedded rational polynomial coefficients (RPC) (\*.tif;\*.tiff)**. The extension uses the GeoTIFF specified in the RPC field as the image: you do not need to choose another image.
+
+If the RPC field contains a path, the extension reads the RPC only from the file in that field, even if the image is a GeoTIFF with tag 50844.
 
 ## Content the extension reads
 
