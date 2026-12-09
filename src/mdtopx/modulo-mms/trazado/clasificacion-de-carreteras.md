@@ -42,7 +42,7 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 * **Objetos de «Editar objetos»**: uno por vehículo. En un proyecto se guardan en el .OBJ de al lado de cada fichero.
 * **El vectorial** (opcional), en un documento nuevo:
   * los límites de la calzada y del otro asfalto;
-  * las líneas de los carriles, continuas y discontinuas;
+  * las líneas de los carriles, continuas y discontinuas (también si la trayectoria o el eje no van paralelos a ellas);
   * el eje: uno solo, el de la calzada por la que va la trayectoria (o el eje dado), de punta a punta y siempre por la misma
     referencia (ver [abajo](#el-eje));
   * el fondo de las cunetas;

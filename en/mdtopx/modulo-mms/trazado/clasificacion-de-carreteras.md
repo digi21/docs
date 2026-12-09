@@ -43,7 +43,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 * **Objects of "Edit objects"**: one per vehicle. In a project, they are saved in the .OBJ next to each file.
 * **The vector data** (optional), in a new document:
   * the limits of the carriageway and of the other asphalt;
-  * the lane lines, continuous and dashed;
+  * the lane lines, continuous and dashed (also when the trajectory or the axis are not parallel to them);
   * the axis: a single one, that of the carriageway the trajectory (or the given axis) runs along, from end to end and
     always along the same reference (see [below](#the-axis));
   * the bottom of the ditches;
