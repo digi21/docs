@@ -72,6 +72,19 @@ El umbral **Número de puntos para calcular** cuenta solo los puntos de apoyo me
 
 Sin puntos de apoyo, el ajuste elimina el paralaje en Y. El desplazamiento en la dirección del paralaje en X no se distingue de un cambio de cota, así que las cotas conservan el error absoluto de los RPC originales.
 
+### Diferencias con Eliminar paralaje
+
+El botón **Eliminar paralaje** también corrige el paralaje con un punto medido en las dos imágenes, pero no añade una observación al ajuste:
+
+| | **Eliminar paralaje** | **Añadir punto de paso** |
+|---|---|---|
+| Corrección | Suma a la corrección de la imagen derecha la diferencia de fila y de columna entre las dos pulsaciones. | Añade el punto al ajuste por mínimos cuadrados. |
+| Paralaje en X | La corrección incluye la diferencia de columna completa, así que cambia las cotas. | Sin puntos de apoyo, el ajuste solo elimina el paralaje en Y. |
+| Duración | Hasta que se recalcula el ajuste. La corrección de la imagen derecha se guarda con el ajuste solo si pulsas **Aceptar** antes de que se recalcule el ajuste. | El punto se guarda en el archivo `.rpcba` y se carga al volver a abrir el panel. |
+| Varios puntos | Cada uso de **Eliminar paralaje** suma las diferencias de fila y de columna entre las dos pulsaciones a la corrección acumulada de la imagen derecha y no muestra residuos. | El ajuste combina todos los puntos y muestra los residuos de cada uno. |
+
+Usa **Eliminar paralaje** para corregir el paralaje en una zona concreta sin modificar los puntos del ajuste. Para una corrección que se conserve al recalcular el ajuste, mide puntos de paso.
+
 ## Botones
 
 | Botón | Acción |

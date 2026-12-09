@@ -1,6 +1,6 @@
 # RPC Block Adjustment
 <!-- id: ajuste-en-bloque-de-rpcs -->
-<!-- origen: e07711a59cd711c70acde0123067aff5b5eb2542 -->
+<!-- origen: 139bab0c6929d7cda8f55ea1741190e8480c47cf -->
 
 ![RPC Block Adjustment pane](../../../../../images/ajuste-en-bloque-de-rpcs.png)
 
@@ -72,6 +72,19 @@ The parameters the adjustment estimates depend on the measured points:
 The **Number of points to calculate** threshold counts only measured ground control points.
 
 Without ground control points, the adjustment removes the Y parallax. A shift in the X parallax direction cannot be distinguished from an elevation change, so elevations keep the absolute error of the original RPCs.
+
+### Differences from Remove parallax
+
+The **Remove parallax** button also corrects parallax with a point measured in both images, but it does not add an observation to the adjustment:
+
+| | **Remove parallax** | **Add tie point** |
+|---|---|---|
+| Correction | Adds the row and column differences between the two inputs to the right-image correction. | Adds the point to the least-squares adjustment. |
+| X parallax | The correction includes the full column difference, so it changes elevations. | Without ground control points, the adjustment only removes the Y parallax. |
+| Duration | Until the adjustment is recalculated. The right-image correction is saved with the adjustment only if you click **OK** before the adjustment is recalculated. | The point is saved in the `.rpcba` file and loaded when the pane is opened again. |
+| Several points | Each use of **Remove parallax** adds the row and column differences between the two inputs to the accumulated right-image correction and does not display residuals. | The adjustment combines all points and shows the residuals of each one. |
+
+Use **Remove parallax** to correct the parallax in a specific area without changing the points of the adjustment. For a correction that is kept when the adjustment is recalculated, measure tie points.
 
 ## Buttons
 
