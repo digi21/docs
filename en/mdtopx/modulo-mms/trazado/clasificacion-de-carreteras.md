@@ -9,7 +9,7 @@ Classifies the point cloud of a road captured with a mobile mapping system (MMS)
 It detects the following elements:
 
 * the carriageway, the hard shoulders, the road markings (linear and area markings), the other asphalt (accesses, lay-bys), the median, the ditches, the slopes and the rest of the ground;
-* the vehicles on the carriageway (also one seen only from one side);
+* the vehicles on the carriageway (also one seen only from one side and one travelling at the speed of the sensor, which comes out stretched);
 * the overpasses and the tunnels;
 * the sign gantries and cantilever signs, with the pillars that hold them;
 * the safety barriers: the W-beams and the walls (New Jersey barriers, parapets);
