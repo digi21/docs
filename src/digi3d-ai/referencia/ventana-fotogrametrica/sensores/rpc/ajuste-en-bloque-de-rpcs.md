@@ -3,7 +3,7 @@
 
 ![Panel Ajuste en bloque de RPCs](../../../../../images/ajuste-en-bloque-de-rpcs.png)
 
-El panel **Ajuste en bloque de RPCs** calcula una corrección de los coeficientes RPC de las dos imágenes del modelo a partir de puntos de apoyo medidos en estereoscopía (ajuste RPCBA, *RPC Block Adjustment*). La corrección compensa desplazamientos y deformaciones afines de las coordenadas imagen.
+El panel **Ajuste en bloque de RPCs** calcula una corrección de los coeficientes RPC de las dos imágenes del modelo a partir de puntos de apoyo medidos en estereoscopía (ajuste RPCBA, *RPC Block Adjustment*). La corrección compensa desplazamientos y deformaciones afines de las coordenadas imagen. Si no hay puntos de apoyo, el panel elimina el paralaje del par con [puntos de paso](#puntos-de-paso).
 
 Selecciona la opción **Ventana fotogramétrica/Ajuste en bloque de RPCs** para abrir el panel. La opción solo funciona si:
 
@@ -16,14 +16,14 @@ Si no se cumple alguna condición, Digi3D.AI muestra un mensaje y la orden termi
 ## Al empezar
 
 1. Digi3D.AI pone a cero los términos de corrección afín de los RPC de las dos imágenes. Las medidas se hacen sobre los RPC sin corregir, aunque el modelo tuviera un ajuste guardado.
-2. Digi3D.AI carga el último archivo de puntos utilizado. Si no existe, solicita uno con el cuadro de diálogo de abrir archivo; si se cancela, la orden termina.
+2. Digi3D.AI carga el último archivo de puntos utilizado. Si no existe, solicita uno con el cuadro de diálogo de abrir archivo; si se cancela, el panel se abre sin archivo de puntos (el campo **Archivo de puntos** queda vacío) y solo se pueden medir [puntos de paso](#puntos-de-paso).
 3. Si existe el archivo `<directorio de trabajo>\<nombre del modelo>.rpcba` o, si ese no existe, el archivo `<directorio de trabajo>\<imagen izquierda>-<imagen derecha>.rpcba` (con los nombres de las imágenes sin extensión), Digi3D.AI carga las medidas guardadas en una sesión anterior.
 
 ## Archivo de puntos
 
-El archivo de puntos es un archivo de texto con un punto por línea: nombre, X, Y, Z y, opcionalmente, una descripción, separados por espacios. Las líneas con menos de cuatro campos se ignoran. Los nombres de los puntos distinguen mayúsculas: P1 y p1 son dos puntos distintos. Solo se cargan los puntos cuya proyección cae dentro de las dos imágenes.
+El archivo de puntos es un archivo de texto con un punto por línea: nombre, X, Y, Z y, opcionalmente, una descripción, separados por espacios. Las líneas con menos de cuatro campos se ignoran. Los nombres de los puntos distinguen mayúsculas: P1 y p1 son dos puntos distintos. Solo se cargan los puntos cuya proyección cae dentro de las dos imágenes. El archivo de puntos es opcional si solo se miden [puntos de paso](#puntos-de-paso).
 
-El campo **Archivo de puntos** muestra la ruta del archivo cargado. El botón **...** permite elegir otro archivo (`.xyz`, `.pnt`, `.ctl` o `.txt`): la lista pasa a contener los puntos del archivo nuevo y las medidas de los puntos con el mismo nombre se conservan. Las medidas de los puntos que no están en el archivo nuevo se siguen guardando en el archivo `.rpcba`, pero no entran en el ajuste. Si el archivo no se puede abrir, se mantiene el anterior.
+El campo **Archivo de puntos** muestra la ruta del archivo cargado. El botón **...** permite elegir otro archivo (`.xyz`, `.pnt`, `.ctl` o `.txt`): la lista pasa a contener los puntos del archivo nuevo y las medidas de los puntos con el mismo nombre se conservan. Las medidas de los puntos que no están en el archivo nuevo se siguen guardando en el archivo `.rpcba`, pero no entran en el ajuste. Un punto de paso cuyo nombre está en el archivo nuevo pasa a ser punto de apoyo con las mismas medidas. Si el archivo no se puede abrir, se mantiene el anterior.
 
 ## Lista de puntos
 
@@ -46,15 +46,40 @@ Si se activa la casilla **Vista extendida**, la lista añade las columnas **X**,
 1. Haz clic en el punto en la lista. Digi3D.AI lleva el cursor a sus coordenadas y la barra de estado muestra el mensaje **Digitaliza el punto *nombre* estereoscópicamente**.
 2. Coloca el cursor sobre el punto en estereoscopía y pulsa el botón de registro. Digi3D.AI guarda la fila y la columna del cursor en las dos imágenes y recalcula el ajuste.
 
-El ajuste se calcula cuando el número de puntos medidos alcanza el valor de [Número de puntos para calcular](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md). Solo cuentan y entran en el ajuste los puntos medidos que están en el archivo de puntos. Si el ajuste no converge en 100 iteraciones, los RPC no cambian, y las columnas de residuos y la tabla de [estadísticas de los residuos](#estadísticas-de-los-residuos) quedan vacías. Las precisiones del ajuste se configuran en [Parámetros del ajuste RPCBA](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/README.md).
+El ajuste se calcula cuando el número de puntos de apoyo medidos alcanza el valor de [Número de puntos para calcular](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md). Solo los puntos de apoyo medidos que están en el archivo de puntos cuentan para el umbral **Número de puntos para calcular**; el ajuste también utiliza los puntos de paso medidos. Para ajustar sin puntos de apoyo, consulta [Puntos de paso](#puntos-de-paso). Si el ajuste no converge en 100 iteraciones, los RPC no cambian, y las columnas de residuos y la tabla de [estadísticas de los residuos](#estadísticas-de-los-residuos) quedan vacías. Las precisiones del ajuste se configuran en [Parámetros del ajuste RPCBA](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/README.md).
+
+## Puntos de paso
+
+Un punto de paso es un punto medido en las dos imágenes que no tiene coordenadas en el archivo de puntos. Los puntos de paso permiten eliminar el paralaje sin puntos de apoyo.
+
+1. Pulsa **Añadir punto de paso**. Digi3D.AI crea un punto llamado T seguido del menor entero positivo que forme un nombre que no está en el archivo de puntos ni en las medidas (T1, T2…) y empieza su medida en dos pasos.
+2. Coloca el cursor sobre un detalle de la imagen izquierda y pulsa el botón de registro. Digi3D.AI bloquea la imagen izquierda en esa posición.
+3. Coloca el cursor sobre el mismo detalle en la imagen derecha y pulsa el botón de registro. Digi3D.AI añade el punto a la lista y recalcula el ajuste.
+
+La barra de estado indica qué imagen hay que digitalizar: **Digitaliza el punto de paso *nombre* en la imagen izquierda** y **Digitaliza el punto de paso *nombre* en la imagen derecha**. La tecla **Esc** y el botón **Saltar** cancelan la medida y el punto no se añade a la lista. Pulsar **Eliminar paralaje** o **Añadir punto de paso** durante la medida también la cancela.
+
+En la lista de puntos, un punto de paso muestra **Ef(i)**, **Ec(i)**, **Ef(d)**, **Ec(d)** y la descripción **Punto de paso**; las columnas **X**, **Y**, **Z**, **Ex**, **Ey** y **Ez** quedan vacías. Los residuos de los puntos de paso entran en las estadísticas de **Ef** y **Ec**, y no en las de **Ex**, **Ey** y **Ez**. Al hacer clic en un punto de paso, Digi3D.AI lo selecciona y, si hay un ajuste calculado, lleva el cursor a sus coordenadas ajustadas; el punto de paso no se vuelve a medir con el botón de registro. **Desmedir** y **Quitar punto** quitan el punto de paso de la lista. **¿Peor 2D?** y **¿Peor 3D?** no seleccionan puntos de paso.
+
+Los parámetros que estima el ajuste dependen de los puntos medidos:
+
+| Puntos medidos | Parámetros estimados |
+|---|---|
+| Solo puntos de paso | Desplazamiento de la imagen derecha (A0 y B0). La imagen izquierda no se corrige. No se aplica [Número de puntos para calcular](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md). |
+| 1 punto de apoyo y al menos un punto de paso | Desplazamiento de las dos imágenes. |
+| 2 o más puntos de apoyo, con o sin puntos de paso | Corrección afín de las dos imágenes, como sin puntos de paso; los puntos de paso entran como observaciones adicionales. |
+
+El umbral **Número de puntos para calcular** cuenta solo los puntos de apoyo medidos.
+
+Sin puntos de apoyo, el ajuste elimina el paralaje en Y. El desplazamiento en la dirección del paralaje en X no se distingue de un cambio de cota, así que las cotas conservan el error absoluto de los RPC originales.
 
 ## Botones
 
 | Botón | Acción |
 |---|---|
-| **Saltar (Esc)** | Deselecciona el punto que se está midiendo. Durante **Eliminar paralaje**, cancela la eliminación. Equivale a pulsar la tecla **Esc**. |
+| **Saltar (Esc)** | Deselecciona el punto que se está midiendo. Durante **Eliminar paralaje**, cancela la eliminación. Durante la medida de un punto de paso, cancela la medida y el punto no se añade a la lista. Equivale a pulsar la tecla **Esc**. |
 | **Eliminar paralaje** | Desplaza los RPC de la imagen derecha para eliminar el paralaje en un punto. Digitaliza un punto: Digi3D.AI bloquea la imagen izquierda en esa posición. Digitaliza el mismo punto en la imagen derecha después de digitalizarlo en la imagen izquierda: la diferencia de fila y de columna entre las dos pulsaciones se suma a la corrección de la imagen derecha. La barra de estado indica qué imagen hay que digitalizar. La corrección se mantiene hasta que se recalcula el ajuste: al medir, desmedir, quitar o saltar un punto, o al cambiar de archivo de puntos. Si pulsas **Aceptar** antes de que se recalcule el ajuste, la corrección se guarda con el ajuste. |
-| **Desmedir** | Borra las medidas del punto seleccionado y recalcula el ajuste. El punto sigue en la lista. |
+| **Añadir punto de paso** | Crea un punto de paso y empieza su medida en la imagen izquierda y en la imagen derecha. Consulta [Puntos de paso](#puntos-de-paso). |
+| **Desmedir** | Borra las medidas del punto seleccionado y recalcula el ajuste. El punto sigue en la lista, salvo que sea un punto de paso: en ese caso, lo quita de la lista. |
 | **Quitar punto** | Quita el punto seleccionado de la lista y borra sus medidas. El archivo de puntos no se modifica. Si el punto quitado era el que se estaba midiendo, deja de estar seleccionado. |
 | **¿Peor 2D?** | Selecciona el punto con mayor residuo en imagen (el mayor valor absoluto de fila o columna en cualquiera de las dos imágenes) y lleva el cursor a él para remedirlo. |
 | **¿Peor 3D?** | Selecciona el punto con mayor diferencia en X, Y o Z entre su posición ajustada y sus coordenadas del archivo de puntos, y lleva el cursor a él. |
@@ -81,7 +106,7 @@ Un residuo que Digi3D.AI no puede calcular aparece como valor no numérico en la
 **Aceptar** guarda el ajuste si está calculado:
 
 * Los RPC corregidos de cada imagen, en `<directorio de trabajo>\<nombre de la imagen>.digi3d_rpcba`. El sensor Satélite RPC carga este archivo al abrir el modelo.
-* Las medidas, en `<directorio de trabajo>\<nombre del modelo>.rpcba`. El nombre del modelo es el nombre del archivo `.d3d` sin la extensión.
+* Las medidas, en `<directorio de trabajo>\<nombre del modelo>.rpcba`. El nombre del modelo es el nombre del archivo `.d3d` sin la extensión. La línea de cada punto de paso lleva un sexto campo `tie`. Al volver a abrir el panel, Digi3D.AI carga esas líneas como puntos de paso; un punto marcado `tie` cuyo nombre está en el archivo de puntos se carga como punto de apoyo con esas medidas.
 * El informe del ajuste, en `<directorio de trabajo>\<nombre del modelo>.rpcba.txt`. Consulta [Informe del ajuste](#informe-del-ajuste). El panel Resultados muestra la ruta del informe.
 
 Después de guardar el ajuste calculado al pulsar **Aceptar**, Digi3D.AI muestra en la ventana fotogramétrica los puntos de apoyo medidos. Consulta [Puntos de apoyo medidos en la ventana fotogramétrica](#puntos-de-apoyo-medidos-en-la-ventana-fotogramétrica).
@@ -94,14 +119,14 @@ Si pulsas **Cancelar** o terminas la orden de cualquier otra forma sin aceptar u
 
 El archivo `<nombre del modelo>.rpcba.txt` es un archivo de texto en UTF-8, en el idioma de la interfaz de Digi3D.AI, con estas secciones:
 
-1. Una cabecera con el título «Digi3D.AI - Informe del ajuste en bloque de coeficientes polinómicos racionales (RPC)», la fecha y la hora en que se genera el informe, el nombre del modelo, los nombres de las dos imágenes, la ruta del archivo de puntos, el sistema de referencia de coordenadas del terreno y el de los RPC, el número de puntos del ajuste y el significado de cada columna.
-2. Una tabla por imagen con estas columnas para cada punto del ajuste:
+1. Una cabecera con el título «Digi3D.AI - Informe del ajuste en bloque de coeficientes polinómicos racionales (RPC)», la fecha y la hora en que se genera el informe, el nombre del modelo, los nombres de las dos imágenes, la ruta del archivo de puntos, el sistema de referencia de coordenadas del terreno y el de los RPC, el número de puntos de apoyo y de puntos de paso del ajuste, en dos líneas («Puntos de apoyo en el ajuste» y «Puntos de paso en el ajuste»), y el significado de cada columna. Si hay puntos de paso, la cabecera añade un párrafo que los define y explica que, en las tablas de cada imagen, sus filas solo muestran el nombre del punto y los valores **Ef** y **Ec**, y que la tabla del modelo estereoscópico no los incluye.
+2. Una tabla por imagen con estas columnas para cada punto del ajuste (los puntos de paso tienen vacías **X**, **Y**, **Z**, **DX** y **DY**):
    * **Punto**, **X**, **Y** y **Z**: nombre y coordenadas del punto en el archivo de puntos.
    * **Ef** y **Ec**: fila y columna calculadas con el ajuste menos fila y columna medidas, en píxeles. Son los valores de las columnas **Ef(i)** y **Ec(i)**, o **Ef(d)** y **Ec(d)**, de la lista del panel.
    * **DX** y **DY**: coordenadas X e Y del punto donde el rayo correspondiente a la fila y la columna medidas en esa imagen interseca la superficie de altura constante situada a la cota del punto, menos las coordenadas X e Y del archivo de puntos.
 
    Debajo de la tabla, el informe muestra los coeficientes de corrección de los RPC de la imagen (`IOCOEF_LINE` e `IOCOEF_SAMPLE`).
-3. Una tabla del modelo estereoscópico con **DX**, **DY** y **DZ**: coordenadas ajustadas del punto menos coordenadas del archivo de puntos. Son los valores de las columnas **Ex**, **Ey** y **Ez** de la lista del panel.
+3. Una tabla del modelo estereoscópico, sin puntos de paso, con **DX**, **DY** y **DZ**: coordenadas ajustadas del punto menos coordenadas del archivo de puntos. Son los valores de las columnas **Ex**, **Ey** y **Ez** de la lista del panel.
 
 Debajo de cada tabla, el informe muestra el error medio cuadrático, la media y el máximo valor absoluto de cada columna de residuos. Si Digi3D.AI no puede calcular un valor de **DX** o **DY** de una imagen, deja la celda vacía y no la tiene en cuenta en las estadísticas de esa columna. X, Y, Z, DX, DY y DZ están en unidades del sistema de referencia de coordenadas del terreno.
 
@@ -117,7 +142,8 @@ Imagen derecha: IMG_PNEO4_202308011531166_PMS_SEN_PWOI_000126295_2_1_F_1_RGBN_R1
 Archivo de puntos: D:\Proyecto\puntos_de_apoyo.txt
 Sistema de referencia de coordenadas del terreno: WGS 84 / UTM zone 19N + Sistema de coordenadas vertical local
 Sistema de referencia de coordenadas de los RPC: WGS 84
-Puntos en el ajuste: 14
+Puntos de apoyo en el ajuste: 14
+Puntos de paso en el ajuste: 0
 
 Ef, Ec: fila y columna calculadas con el ajuste menos fila y columna medidas, en píxeles. DX y DY de cada imagen: coordenadas X e Y, respectivamente, del punto donde el rayo correspondiente a la fila y la columna medidas en esa imagen interseca la superficie de altura constante situada a la cota del punto, menos las coordenadas X e Y del archivo de puntos. DX, DY, DZ del modelo estereoscópico: coordenadas ajustadas menos las coordenadas del archivo de puntos. X, Y, Z, DX, DY y DZ están en unidades del sistema de referencia de coordenadas del terreno.
 
@@ -200,6 +226,8 @@ MAGP7B              266170.871     2081581.675     413.396      0.012      0.047
 ```
 
 ## Puntos de apoyo medidos en la ventana fotogramétrica
+
+La ventana fotogramétrica también dibuja los puntos de paso medidos, con círculos del mismo color y tamaño que los de los puntos de apoyo y con el nombre de cada punto de paso.
 
 Si existe el archivo `<directorio de trabajo>\<nombre del modelo>.rpcba` o, si ese no existe, el archivo `<directorio de trabajo>\<imagen izquierda>-<imagen derecha>.rpcba` (con los nombres de las imágenes sin extensión), la ventana fotogramétrica dibuja en cada imagen, para cada punto medido, un círculo en la posición medida y el nombre del punto. Digi3D.AI lee el archivo al abrir el modelo y al pulsar **Aceptar** en este panel. Si no existe ninguno de los dos archivos, la ventana fotogramétrica no dibuja ningún punto de apoyo medido, tampoco al cambiar a ese modelo desde otro del mismo proyecto.
 
