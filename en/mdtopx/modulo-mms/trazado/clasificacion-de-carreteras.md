@@ -12,7 +12,8 @@ It detects the following elements:
 * the vehicles on the carriageway (also one seen only from one side and one travelling at the speed of the sensor, which comes out stretched); the pavement seen below them, carriageway;
 * the overpasses and the tunnels;
 * the sign gantries and cantilever signs, with the pillars that hold them;
-* the safety barriers: the W-beams and the walls (New Jersey barriers, parapets);
+* the safety barriers: the W-beams (with the motorcyclist protection screen below the beam, if they have one) and the walls
+  (New Jersey barriers, parapets);
 * the street lights, the signs and the signs on posts;
 * the bollards (the plastic cylindrical delineators that separate the lanes) and the delineator posts;
 * the low vegetation and the noise below the ground.
