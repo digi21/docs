@@ -1,6 +1,6 @@
 # CAPTURE\_STEREO\_SBS
 <!-- id: capturar-estereo-sbs -->
-<!-- origen: ec9df4d07ad9b4bd93491ece3e3ab404be3856c7 -->
+<!-- origen: b938c4ac27c056bafff301ff2951fc6540d562db -->
 
 Saves what the photogrammetric window shows as a JPEG file, drawn off-screen with the width and height that you choose, in one of these two stereoscopy types:
 
@@ -72,7 +72,7 @@ With parameter 1, the command replaces without asking for confirmation any file 
 Before saving the file, the command draws the scene off-screen and waits for the visible data to load, for a maximum of 4 seconds from the first drawing:
 
 * **With images**: after each drawing, the command checks whether any visible tile is still not loaded. A tile is a fragment of the image that Digi3D.AI loads separately. The command checks the tiles of the pyramid level of the capture, which is the version of the image whose resolution suits the size of the capture. If any is missing, it waits 100 milliseconds and draws again.
-* **With sensors that draw by themselves** ([PointCloud](/digi3d-ai/referencia/ventana-fotogrametrica/sensores/point-cloud.md), [3D models](/digi3d-ai/referencia/ventana-fotogrametrica/sensores/modelos-3d.md) and [Stereoscopic Orthophoto](/digi3d-ai/referencia/ventana-fotogrametrica/sensores/ortofoto-estereoscopica.md)): after each drawing, the command waits 150 milliseconds and asks the sensor whether it has data pending to load. With the PointCloud sensor, the command draws again only if the previous drawing added newly loaded nodes: if reading a node takes longer than one drawing, for example with a remote cloud, the image may be saved with less detail and without a warning.
+* **With sensors that draw by themselves** ([PointCloud](/digi3d-ai/referencia/ventana-fotogrametrica/sensores/point-cloud.md), [3D models](/digi3d-ai/referencia/ventana-fotogrametrica/sensores/modelos-3d.md) and [Stereoscopic Orthophoto](/digi3d-ai/referencia/ventana-fotogrametrica/sensores/ortofoto-estereoscopica.md)): after each drawing, the command waits 150 milliseconds and asks the sensor whether it has data pending to load. With the PointCloud sensor, the command draws again while the drawing of either eye needs, for the size of the capture, cloud nodes that are not loaded yet.
 
 The command saves the image of the last drawing when no data is missing or when 4 seconds have elapsed. If data is still missing after 4 seconds, the final balloon shows a warning icon and adds the text "When the wait of 4 seconds ended, some visible tiles were still not loaded, so parts of the image may be missing. Capture the image again once the tiles are loaded.". In that case, repeat the capture when loading finishes.
 
