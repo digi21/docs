@@ -835,6 +835,8 @@
         * [E](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/e/README.md)
           * [ESCALAR\_VELOCIDAD](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/e/escalar-velocidad.md)
         * [F](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/f/README.md)
+        * [G](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/g/README.md)
+          * [GRABAR\_VIDEO\_ESTEREO](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/g/grabar-video-estereo.md)
         * [I](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/README.md)
           * [IR\_A\_PUNTO\_APOYO](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-apoyo.md)
           * [IR\_A\_PUNTO\_ORIGEN](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-origen.md)
