@@ -28,6 +28,7 @@ Este cuadro de diálogo, que abre el botón **Clases LiDAR...** de los cuadros d
 | Sobre la plataforma | Señales | 85 |
 | Sobre la plataforma | Bolardos | 87 |
 | Sobre la plataforma | Hitos de arista | 86 |
+| Sobre la plataforma | Cables aéreos | 92 |
 | Otros | Vegetación baja | 3 |
 | Otros | Sin clasificar | 1 |
 | Otros | Ruido (bajo el suelo) | 7 |

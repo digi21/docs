@@ -29,6 +29,7 @@ This dialog, opened by the **LiDAR classes...** button of the [Road classificati
 | Above the platform | Signs | 85 |
 | Above the platform | Bollards | 87 |
 | Above the platform | Delineator posts | 86 |
+| Above the platform | Overhead cables | 92 |
 | Others | Low vegetation | 3 |
 | Others | Unclassified | 1 |
 | Others | Noise (below the ground) | 7 |

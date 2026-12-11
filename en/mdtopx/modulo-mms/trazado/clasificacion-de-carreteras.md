@@ -16,6 +16,8 @@ It detects the following elements:
   (New Jersey barriers, parapets);
 * the street lights, the signs and the signs on posts;
 * the bollards (the plastic cylindrical delineators that separate the lanes) and the delineator posts;
+* the overhead cables (the power and telephone lines that cross the road or run along it), only with the class of their points:
+  they go neither to the vector data nor to the database;
 * the low vegetation and the noise below the ground.
 
 If requested, it fills the gaps that the vehicles leave in the carriageway with synthetic points.

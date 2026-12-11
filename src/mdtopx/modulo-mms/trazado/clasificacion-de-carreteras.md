@@ -15,6 +15,8 @@ Detecta los elementos siguientes:
   Jersey, pretiles);
 * las farolas, las señales y los carteles sobre postes;
 * los bolardos (las balizas cilíndricas de plástico que separan los carriles) y los hitos de arista;
+* los cables aéreos (las líneas eléctricas y telefónicas que cruzan la carretera o van a lo largo), solo con la clase de sus
+  puntos: no van al vectorial ni a la base de datos;
 * la vegetación baja y el ruido bajo el suelo.
 
 Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos.
