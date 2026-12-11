@@ -14,7 +14,7 @@ It detects the following elements:
 * the sign gantries and cantilever signs, with the pillars that hold them;
 * the safety barriers: the W-beams (with the motorcyclist protection screen below the beam, if they have one) and the walls
   (New Jersey barriers, parapets);
-* the street lights, the signs and the signs on posts;
+* the street lights, the signs and the signs on posts (also a street light next to a hedge or behind a W-beam);
 * the bollards (the plastic cylindrical delineators that separate the lanes) and the delineator posts;
 * the overhead cables (the power and telephone lines that cross the road or run along it), only with the class of their points:
   they go neither to the vector data nor to the database;
