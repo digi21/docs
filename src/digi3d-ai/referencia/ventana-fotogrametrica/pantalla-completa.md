@@ -21,7 +21,8 @@ Pulsa **F11** o elige la opción **Pantalla completa en el monitor configurado**
 
 * La opción está deshabilitada, y F11 no tiene efecto, si la propiedad vale **Ninguno (ventana normal)** o el monitor elegido no está conectado. Mientras la ventana fotogramétrica está a pantalla completa, la opción está habilitada y devuelve la ventana al modo normal.
 * **F11** ejecuta esta opción solo si el [archivo de configuración de teclas](../archivos/archivo-de-configuracion-de-teclas/README.md) no asigna otra orden a F11.
-* Al restaurar el modo de ventana normal, Digi3D.AI restablece la posición y el tamaño de la ventana fotogramétrica, y muestra las barras de herramientas y los paneles que estaban visibles antes de activar la pantalla completa.
+* Un panel de la ventana fotogramétrica que se abre durante la pantalla completa, como **Propiedades de visualización** desde el menú **Ventana fotogramétrica**, flota centrado en el monitor de la ventana principal, porque en el monitor de las gafas solo lo vería un ojo.
+* Al restaurar el modo de ventana normal, Digi3D.AI restablece la posición y el tamaño de la ventana fotogramétrica, y muestra las barras de herramientas y los paneles que estaban visibles antes de activar la pantalla completa. Los paneles que flotaban en el monitor de la ventana principal vuelven a acoplarse en la ventana fotogramétrica.
 * Si la ventana fotogramétrica estaba maximizada antes de activar la pantalla completa, Digi3D.AI guarda su estado como no maximizado al cerrarla.
 * Solo una ventana fotogramétrica está a pantalla completa a la vez. Al poner una a pantalla completa, las demás que lo estuvieran vuelven a ventana normal.
 * Con dos ventanas fotogramétricas abiertas, F11 actúa sobre la última que tuvo el foco.
