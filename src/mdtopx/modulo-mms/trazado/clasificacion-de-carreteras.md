@@ -13,7 +13,7 @@ Detecta los elementos siguientes:
 * los pórticos y banderolas de señalización, con los pilares que los sostienen;
 * las barreras: las biondas (con la pantalla de protección de motoristas de debajo de la valla, si la llevan) y los muros (New
   Jersey, pretiles);
-* las farolas, las señales y los carteles sobre postes (también una farola pegada a un seto o tras una bionda);
+* las farolas, las señales y los carteles sobre postes (también una farola pegada a un seto o tras una bionda y una señal con dos placas giradas);
 * los bolardos (las balizas cilíndricas de plástico que separan los carriles) y los hitos de arista;
 * los cables aéreos (las líneas eléctricas y telefónicas que cruzan la carretera o van a lo largo), solo con la clase de sus
   puntos: no van al vectorial ni a la base de datos;
