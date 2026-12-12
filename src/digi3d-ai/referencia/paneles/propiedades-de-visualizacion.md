@@ -17,7 +17,7 @@ Este panel modifica cómo se dibujan las imágenes y los vectores en la ventana 
 * **Negativo**: invierte los colores de las imágenes.
 * **Tonos de gris**: dibuja las imágenes en escala de grises.
 * **Interpolación bilineal**: suaviza los píxeles al ampliar la imagen. Si se desactiva, cada píxel se dibuja como un cuadrado de color uniforme.
-* **Escalar color**: número de bits significativos de las imágenes de 16 bits por banda. Digi3D.AI multiplica el valor de cada píxel para que ocupe el rango completo de 16 bits. Por ejemplo, con **Imagen de 11 bits** cada valor se multiplica por 32. Con **No escalar color** no se modifica.
+* **Escalar color**: número de bits significativos de las imágenes de 16 bits por banda. Digi3D.AI multiplica el valor de cada píxel para que ocupe el rango completo de 16 bits. Por ejemplo, con **Imagen de 11 bits** cada valor se multiplica por 32. Con **No escalar color** no se modifica. Con **Automático**, el valor predeterminado, Digi3D.AI calcula el número de bits de cada imagen al cargar el modelo. En una imagen de 8 bits por banda no modifica los valores. En una imagen de 16 bits por banda, como las de los satélites o las de ICEYE, lee el centro del nivel piramidal más pequeño y usa el número de bits del percentil 99,5 de los valores de píxel leídos, sin contar los ceros, limitado a entre 9 y 16 bits. Si el cálculo da 16 bits, no modifica los valores de los píxeles.
 * **Color de fondo**: color de las zonas de la ventana fotogramétrica que no cubre ninguna imagen.
 * **Mostrar vectores**: dibuja las entidades de los archivos de dibujo sobre las imágenes.
 * **Mostrar puntos medidos**: dibuja los puntos medidos en las orientaciones.

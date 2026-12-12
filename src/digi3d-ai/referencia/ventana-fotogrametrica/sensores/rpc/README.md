@@ -7,6 +7,8 @@ Puede obtener los coeficientes RPC de las imágenes de distintos formatos y prov
 
 Con el sensor estereoscópico, la opción **Ventana fotogramétrica/Ajuste en bloque de RPCs** corrige los coeficientes RPC de las dos imágenes a partir de puntos de apoyo. Consulta [Ajuste en bloque de RPCs](ajuste-en-bloque-de-rpcs.md).
 
+Al abrir un par, el sensor estereoscópico proyecta las dos imágenes al sistema de referencia de coordenadas del modelo y las gira para que la paralaje quede horizontal. Consulta [Orientación de los pares estereoscópicos en la pantalla](orientacion-de-los-pares-en-pantalla.md).
+
 ## Proyectos con varios pares
 
 Un archivo de proyecto fotogramétrico (`.d3dprj`) puede reunir varios pares del sensor **Satélite RPC (estereoscópico)**, por ejemplo cuando las imágenes de un solo par no cubren toda la zona de trabajo. El panel [Proyecto fotogramétrico](../../../paneles/proyecto-fotogrametrico.md) carga cada par al seleccionarlo y puede cambiar de par automáticamente según la posición del cursor.

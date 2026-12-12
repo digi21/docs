@@ -1,6 +1,6 @@
 # Display properties
 <!-- id: propiedades-de-visualizacion -->
-<!-- origen: 6c02c80d28181fd9f8a504a5094593bd04ecb872 -->
+<!-- origen: 2bff8a41f50b0353d8d3ea93ccaed48d626244ac -->
 
 ![Display properties pane](../../../images/panel-propiedades-de-visualizacion.png)
 
@@ -18,7 +18,7 @@ This pane changes how images and vectors are drawn in the active photogrammetric
 * **Negative**: inverts image colors.
 * **Grayscale**: draws grayscale images.
 * **Bilinear interpolation**: smooths pixels when zooming in. When disabled, each pixel is drawn as a uniformly colored square.
-* **Color scale**: significant bit count for images with 16 bits per band. Multiplies pixel values to fill the 16-bit range. For example, **11-bit image** multiplies each value by 32. **Do not scale color** leaves values unchanged.
+* **Color scale**: significant bit count for images with 16 bits per band. Multiplies pixel values to fill the 16-bit range. For example, **11-bit image** multiplies each value by 32. **No color scale** leaves values unchanged. With **Automatic**, the default value, Digi3D.AI computes the bit count of each image when the model is loaded. It leaves 8-bit-per-band images unchanged. For 16-bit-per-band images, such as satellite or ICEYE images, it reads the center of the smallest pyramid level and uses the bit count of the 99.5th percentile of the pixel values read, excluding zeros, limited to between 9 and 16 bits. If the calculation yields 16 bits, Digi3D.AI leaves pixel values unchanged.
 * **Background color**: color of photogrammetric window areas not covered by images.
 * **Show vectors**: draws drawing file entities over images.
 * **Show measured points**: draws points measured in orientations.

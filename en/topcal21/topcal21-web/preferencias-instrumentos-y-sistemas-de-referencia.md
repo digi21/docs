@@ -1,6 +1,6 @@
 # Preferences, instruments and reference systems
 <!-- id: topcal21-web-preferencias -->
-<!-- origen: 2eef724515f6b8ce323b15c1e688370363d37fb8 -->
+<!-- origen: 3861eebc024b1c52a3f23b6e170abf56495bd59b -->
 
 The preferences, the surveying instruments, the reference systems, the code library and the symbol library of each user are stored in the `.topcal21` folder of the file space. "My files" does not show that folder and rejects operations on it. The workspace dialog boxes edit those files: those of preferences, instruments and reference systems are described on this page and those of the sketch, in [Sketches](croquis.md#sketch-preferences). When the website creates the file space of a user, it copies into that folder an initial list of instruments and reference systems and a code library. While the folder does not contain `Simbolos.dat`, the website uses the symbol library that is installed with Topcal21 and writes it to `Simbolos.dat` when the user accepts the "Symbols library" dialog box.
 
@@ -37,7 +37,7 @@ The "Topographic instruments" dialog box lists the instruments in `Instrumentos.
 
 The "Reference systems" dialog box lists the systems in `Sistema de Referencia.dat` and shows the projection features of the chosen system. The **Edit...**, **New...**, **Duplicate...** and **Delete...** buttons work as in [Topcal21 for Windows](../otros-comandos/sistemas-de-referencia/README.md).
 
-The **From EPSG...** button, between **New...** and **Duplicate...**, creates a reference system from the EPSG catalog. Topcal21 for Windows does not have this button. See [EPSG catalog reference systems](sistemas-de-referencia-epsg.md).
+The **From EPSG...** button, between **New...** and **Duplicate...**, creates a reference system from the EPSG catalog. Topcal21 for Windows has the same button; see [Reference systems](../otros-comandos/sistemas-de-referencia/listado-de-sistemas-de-referencia.md). See [EPSG catalog reference systems](sistemas-de-referencia-epsg.md).
 
 ## Saving, importing and downloading
 

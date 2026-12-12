@@ -1,8 +1,8 @@
 # Computations in Topcal21 web
 <!-- id: topcal21-web-calculos -->
-<!-- origen: 920e4960015e2a01cc9ae73273e37bfbf4531e95 -->
+<!-- origen: 032d866a0c88377e18235f7173a2c55d344f677a -->
 
-Topcal21 web computations run on the server with the same constants and convergence criteria as Topcal21 for Windows and, with the **Topcal21 formulas** option of the [Geodetic calculation formulas](formulas-de-calculo-geodesico.md) dialog box, with the same geodetic formulas. The website computes with EPSG formulas that Topcal21 for Windows does not have when you select **EPSG formulas (crskit)**, when the reference system has the "EPSG" type, or when the reference system uses 1-parallel Lambert with a scale factor other than 1. EPSG is a public catalog of coordinate reference systems. crskit is the coordinate reference system library of Digi21. Each wizard has the same steps and asks for the same data as in Windows; this page indicates where each computation starts, which Windows page explains it and what changes in the web version.
+Topcal21 web computations run on the server with the same constants and convergence criteria as Topcal21 for Windows and, with the **Topcal21 formulas** option of the [Geodetic calculation formulas](formulas-de-calculo-geodesico.md) dialog box, with the same geodetic formulas. The website and Topcal21 for Windows compute with the EPSG formulas of crskit when you select **EPSG formulas (crskit)**, when the reference system has the "EPSG" type, or when the reference system uses 1-parallel Lambert with a scale factor other than 1. EPSG is a public catalog of coordinate reference systems. crskit is the coordinate reference system library of Digi21. Each wizard has the same steps and asks for the same data as in Windows; this page indicates where each computation starts, which Windows page explains it and what changes in the web version.
 
 The website does not use a dongle: all the computations of the Tools menu and of the Computations menu are available to any active account, and the wizards that write listings always offer the "Computation listing" group.
 

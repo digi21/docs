@@ -1,6 +1,6 @@
 # Sketches
 <!-- id: topcal21-web-croquis -->
-<!-- origen: 1d7164bcce2e63df21c78c2ca70193610137c723 -->
+<!-- origen: 8684754ec15df2110c5491cb6b93ff04de5bd310 -->
 
 A sketch (`.crq`) contains the drawing entities of a project (lines, arcs, symbols, texts and sheets) and the paths of the point files it is linked to. Topcal21 web opens, draws, edits, saves and exports sketches with the rules of [Topcal21 for Windows](../estructura-de-archivos/fichero-de-croquis.md).
 
@@ -126,7 +126,7 @@ For each point, the website sorts the transformation operations from most to lea
 
 With a system without a projection, with a UTM projection or with 1-parallel Lambert, the conversion to geographic coordinates depends on the [geodetic calculation formulas](formulas-de-calculo-geodesico.md): when you export, the website asks you to choose them if the job does not have them yet.
 
-Topcal21 for Windows interprets X and Y of all the points as UTM coordinates of zone 30 north with the WGS 84 ellipsoid, with any reference system, and does not transform the datum. With a point cloud without a projection, the website interprets X and Y as UTM coordinates of zone 30 north with the WGS 84 ellipsoid, and, when the website applies no datum transformation, the KML exports of the website and of Topcal21 for Windows have the same coordinates. With a point cloud with a projection, the coordinates of the website and those of Topcal21 for Windows differ, unless the system is UTM zone 30 north with the WGS 84 ellipsoid and without a datum transformation.
+Topcal21 for Windows exports the KML with the same rules as the website: with a system without a projection it interprets X and Y as UTM coordinates of zone 30 north with the WGS 84 ellipsoid, and with a system with a projection it converts the coordinates of each point to geographic coordinates with the projection and the ellipsoid of the system and, if the datum is known and different from WGS 84, transforms the coordinates of the point to WGS 84 with the crskit operations. When it exports a sketch without a saved choice of formulas, Topcal21 for Windows asks you to choose the geodetic calculation formulas if a cloud of the sketch with points that are not deleted uses a system without a projection, UTM or 1-parallel Lambert; see [Geodetic calculation formulas](../otros-comandos/formulas-de-calculo-geodesico.md). A version of Topcal21 for Windows without crskit interprets X and Y of all the points as UTM coordinates of zone 30 north with the WGS 84 ellipsoid, with any reference system, and does not transform the datum.
 
 ## Sketch properties
 

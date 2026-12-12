@@ -1,7 +1,7 @@
 # Fórmulas de cálculo geodésico
 <!-- id: topcal21-web-formulas-de-calculo-geodesico -->
 
-Topcal21 web calcula algunos resultados con dos conjuntos de fórmulas. El cuadro «Fórmulas de cálculo geodésico» pide al usuario que elija uno de los dos conjuntos de fórmulas antes del primer cálculo que depende de la elección. Topcal21 para Windows no tiene este cuadro: siempre calcula con las fórmulas de Topcal21.
+Topcal21 web calcula algunos resultados con dos conjuntos de fórmulas. El cuadro «Fórmulas de cálculo geodésico» pide al usuario que elija uno de los dos conjuntos de fórmulas antes del primer cálculo que depende de la elección. Topcal21 para Windows tiene el mismo cuadro con las mismas dos opciones; ver [Fórmulas de cálculo geodésico](../otros-comandos/formulas-de-calculo-geodesico.md).
 
 ## Las dos opciones
 
@@ -9,7 +9,7 @@ El cuadro tiene dos opciones. **Fórmulas de Topcal21** está marcada cuando se 
 
 | Opción | Texto del cuadro | Fórmulas que aplica la web |
 |---|---|---|
-| **Fórmulas de Topcal21** | «El Topcal21 de escritorio usa estas fórmulas desde hace unos 30 años. Los resultados coinciden con los del escritorio.» | Las mismas fórmulas que Topcal21 para Windows. |
+| **Fórmulas de Topcal21** | «Utilizar las fórmulas de Topcal21 de escritorio» | Las mismas fórmulas que Topcal21 para Windows. |
 | **Fórmulas EPSG (crskit)** | «Estas fórmulas están validadas con los datos de prueba GIGS de IOGP y con los ejemplos de la Guidance Note 7-2. Los resultados coinciden con los de otros programas que usan EPSG.» | Las fórmulas de crskit, la biblioteca de sistemas de referencia de coordenadas de Digi21, que usa la base de datos EPSG. |
 
 EPSG es un catálogo público de sistemas de referencia de coordenadas y de sus fórmulas que mantiene IOGP (International Association of Oil & Gas Producers). GIGS (Geospatial Integrity of Geoscience Software) es una serie de datos de prueba de IOGP. La Guidance Note 7-2 es un documento de IOGP que contiene las fórmulas de los métodos de EPSG.
@@ -50,7 +50,7 @@ Si el usuario pulsa **Cancelar** en el cuadro cuando lo pide un asistente, el as
 * **Archivo del proyecto.** Si hay un proyecto abierto y el cálculo usa el proyecto o un archivo que pertenece a él, la web guarda la elección en el proyecto y el cuadro indica: «La elección se guarda en el proyecto y se puede cambiar en «Propiedades de proyecto». Cada listado indica qué fórmulas se usaron.» Esa información aparece solo en los listados de cálculo indicados en la sección «Fórmulas en los listados de cálculo» y solo cuando el cálculo depende de la elección. Con **Aceptar**, la web escribe la elección en el archivo `.prt`, salvo en estos casos, en los que el proyecto queda con cambios sin guardar: la cuenta está suspendida, el proyecto tiene archivos nuevos sin guardar o el `.prt` está en la carpeta `.topcal21`. Si otro proceso modificó o eliminó el `.prt` desde que se abrió, la web no lo escribe y muestra el cuadro de conflicto de guardado, en el que eliges cómo resolverlo.
 * **Archivos fuera del proyecto.** Si el archivo no pertenece al proyecto abierto o no hay ningún proyecto abierto, la web conserva la elección hasta que se cierre la sesión de trabajo. La web no tiene ningún cuadro para cambiar esa elección: en la sesión de trabajo siguiente, el cálculo vuelve a pedir las fórmulas. En este caso, el cuadro indica: «El archivo no pertenece al proyecto abierto: la elección se conserva hasta que se cierre la sesión de trabajo. Cada listado indica qué fórmulas se usaron.» Esa información aparece solo en los listados de cálculo indicados en la sección «Fórmulas en los listados de cálculo» y solo cuando el cálculo depende de la elección.
 
-La web guarda la elección en el `.prt` en un bloque de 16 bytes que escribe detrás de las rutas de los archivos del proyecto. Topcal21 para Windows abre el `.prt` sin leer ese bloque y lo descarta cuando guarda el proyecto. Después de guardar el proyecto con Topcal21 para Windows, la web vuelve a pedir las fórmulas en el primer cálculo que depende de la elección.
+La web guarda la elección en el `.prt` en un bloque de 16 bytes que escribe detrás de las rutas de los archivos del proyecto. Topcal21 para Windows lee y escribe ese mismo bloque en el mismo lugar del `.prt`, así que Topcal21 para Windows aplica al abrir el proyecto la elección guardada con la web, y la web aplica al abrir el proyecto la elección guardada con Topcal21 para Windows. Una versión de Topcal21 para Windows sin el cuadro «Fórmulas de cálculo geodésico» abre el `.prt` sin leer ese bloque y lo descarta cuando guarda el proyecto; después de guardar el proyecto con esa versión, la web vuelve a pedir las fórmulas en el primer cálculo que depende de la elección.
 
 ## Cambiar las fórmulas de un proyecto
 
@@ -77,4 +77,4 @@ Cada excepción se aplica a los cálculos cuyo sistema de referencia cumple su c
 
 ## Diferencias con Topcal21 para Windows
 
-Con la opción **Fórmulas de Topcal21**, los cálculos de esta página usan las mismas fórmulas que Topcal21 para Windows, salvo en los casos de la sección anterior. Con la opción **Fórmulas EPSG (crskit)**, los resultados pueden diferir de los de Topcal21 para Windows en las cantidades que indica el cuadro. Ver [Diferencias con Topcal21 para Windows](diferencias-con-el-escritorio.md).
+Topcal21 para Windows tiene los dos conjuntos de fórmulas y las mismas excepciones de la sección anterior: con un sistema de tipo «EPSG», o con Lambert de 1 paralelo y un factor de escala distinto de 1, calcula con crskit y no muestra el cuadro. Con la opción **Fórmulas de Topcal21**, los cálculos de esta página usan las mismas fórmulas en la web y en Topcal21 para Windows; con la opción **Fórmulas EPSG (crskit)**, los dos programas usan las fórmulas de crskit. Ver [Fórmulas de cálculo geodésico](../otros-comandos/formulas-de-calculo-geodesico.md) y [Diferencias con Topcal21 para Windows](diferencias-con-el-escritorio.md).

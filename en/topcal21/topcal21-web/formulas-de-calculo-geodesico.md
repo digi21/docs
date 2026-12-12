@@ -1,8 +1,8 @@
 # Geodetic calculation formulas
 <!-- id: topcal21-web-formulas-de-calculo-geodesico -->
-<!-- origen: 50be0bf567af4ac66a75d83cb8b01985c87368fb -->
+<!-- origen: 683dbb8baa6c02e80d726b7210bad95d30ac1d09 -->
 
-Topcal21 web computes some results with two sets of formulas. The "Geodetic calculation formulas" dialog box asks the user to choose one of the two sets of formulas before the first computation that depends on the choice. Topcal21 for Windows does not have this dialog box: it always computes with the Topcal21 formulas.
+Topcal21 web computes some results with two sets of formulas. The "Geodetic calculation formulas" dialog box asks the user to choose one of the two sets of formulas before the first computation that depends on the choice. Topcal21 for Windows has the same dialog box with the same two options; see [Geodetic calculation formulas](../otros-comandos/formulas-de-calculo-geodesico.md).
 
 ## The two options
 
@@ -10,7 +10,7 @@ The dialog box has two options. **Topcal21 formulas** is selected when the dialo
 
 | Option | Text of the dialog box | Formulas that the website applies |
 |---|---|---|
-| **Topcal21 formulas** | "The Topcal21 desktop application has used these formulas for about 30 years. The results match those of the desktop application." | The same formulas as Topcal21 for Windows. |
+| **Topcal21 formulas** | "Use the formulas of the Topcal21 desktop application" | The same formulas as Topcal21 for Windows. |
 | **EPSG formulas (crskit)** | "These formulas are validated with the IOGP GIGS test data and with the examples in Guidance Note 7-2. The results match those of other programs that use EPSG." | The formulas of crskit, the coordinate reference system library of Digi21, which uses the EPSG database. |
 
 EPSG is a public catalog of coordinate reference systems and their formulas maintained by IOGP (International Association of Oil & Gas Producers). GIGS (Geospatial Integrity of Geoscience Software) is a series of test data from IOGP. Guidance Note 7-2 is an IOGP document that contains the formulas of the EPSG methods.
@@ -51,7 +51,7 @@ If the user clicks **Cancel** in the dialog box when a wizard asks for it, the w
 * **Project file.** If a project is open and the computation uses the project or a file that belongs to it, the website saves the choice in the project and the dialog box indicates: "The choice is saved in the project and can be changed in «Project properties». Each listing states which formulas were used." Formula information appears only in the computation listings identified in the "Formula information in computation listings" section, and only when the computation depends on the formula choice. With **OK**, the website writes the choice to the `.prt` file, except in these cases, in which the project keeps unsaved changes: the account is suspended, the project has new unsaved files or the `.prt` is in the `.topcal21` folder. If another process modified or deleted the `.prt` after it was opened, the website does not write it and shows the save conflict dialog box, in which you choose how to resolve it.
 * **Files outside the project.** If the file does not belong to the open project or no project is open, the website keeps the choice until the work session closes. The website has no dialog box to change that choice: in the next work session, the computation asks for the formulas again. In this case, the dialog box indicates: "The file does not belong to the open project: the choice is kept until the work session closes. Each listing states which formulas were used." Formula information appears only in the computation listings identified in the "Formula information in computation listings" section, and only when the computation depends on the formula choice.
 
-The website saves the choice in the `.prt` in a 16-byte block that it writes after the paths of the project files. Topcal21 for Windows opens the `.prt` without reading that block and discards it when it saves the project. After you save the project with Topcal21 for Windows, the website asks for the formulas again in the first computation that depends on the choice.
+The website saves the choice in the `.prt` in a 16-byte block that it writes after the paths of the project files. Topcal21 for Windows reads and writes that same block in the same place of the `.prt`, so Topcal21 for Windows applies the choice saved with the website when it opens the project, and the website applies the choice saved with Topcal21 for Windows when it opens the project. A version of Topcal21 for Windows without the "Geodetic calculation formulas" dialog box opens the `.prt` without reading that block and discards it when it saves the project; after you save the project with that version, the website asks for the formulas again in the first computation that depends on the choice.
 
 ## Changing the formulas of a project
 
@@ -78,4 +78,4 @@ Each exception applies to the computations whose reference system meets its cond
 
 ## Differences from Topcal21 for Windows
 
-With the **Topcal21 formulas** option, the computations on this page use the same formulas as Topcal21 for Windows, except in the cases of the previous section. With the **EPSG formulas (crskit)** option, the results can differ from those of Topcal21 for Windows by the amounts that the dialog box indicates. See [Differences from Topcal21 for Windows](diferencias-con-el-escritorio.md).
+Topcal21 for Windows has the two sets of formulas and the same exceptions as the previous section: with a system of the "EPSG" type, or with 1-parallel Lambert and a scale factor other than 1, it computes with crskit and does not show the dialog box. With the **Topcal21 formulas** option, the computations on this page use the same formulas in the website and in Topcal21 for Windows; with the **EPSG formulas (crskit)** option, both programs use the crskit formulas. See [Geodetic calculation formulas](../otros-comandos/formulas-de-calculo-geodesico.md) and [Differences from Topcal21 for Windows](diferencias-con-el-escritorio.md).
