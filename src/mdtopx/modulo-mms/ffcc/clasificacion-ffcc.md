@@ -20,7 +20,7 @@ Hace falta la trayectoria del vehículo, o el eje de la línea, en cualquier for
 * **La clase de cada punto**, con las clases de la tabla de abajo.
 * **Puntos sintéticos** (opcional) en los huecos de los carriles (sobre el carril ajustado, como el del vectorial) y del suelo. Llevan la clase de lo que rellenan y la marca de punto sintético, de modo que en otra pasada se reconocen y se sustituyen.
 * **Objetos de «Editar objetos»**: uno por cada carril, traviesa, andén, muro, túnel, contracarril, poste de la catenaria (con su ménsula), hilo de la catenaria, mata de vegetación, techado, señal, piquete, baliza, caja de registro, armario y farola. En un proyecto se guardan en el .OBJ de al lado de cada fichero.
-* **El vectorial** (opcional), en un documento nuevo: los ejes de los carriles y de las vías (ajustados: los dos carriles de cada vía, paralelos y sin quiebros, también por los huecos donde no se ven; un desvío o el extremo de un carril sin ver, como se siguieron), las traviesas y los contornos de los carriles y de las traviesas, la cara de los andenes hacia la vía (un plano vertical: su borde, a la cota de su superficie, y su pie), la cara de los muros (un plano vertical cerrado, uno solo por muro, también cortado en el borde de un fichero de un proyecto: su coronación y su pie, que siguen la pendiente; el de un muro de andén, en su losa), el contorno de cada techado (la marquesina de un andén, el techado de una estación: una línea cerrada en planta, de lados rectos y con los quiebros en ángulo recto, a la cota del techado, que se rellena si su código tiene marcado [Rellenar si está cerrada](../../otras-herramientas/lista-de-codigos/codigo-nuevo.md)), los perfiles de los túneles, los contracarriles, los hilos de la catenaria, las péndolas, los postes (el prisma de su planta), las ménsulas, las conexiones transversales y el prisma de cada señal, piquete, baliza, caja de registro y armario (su planta abajo y arriba, y sus cuatro aristas) y los dos de cada farola (ver [abajo](#las-farolas)).
+* **El vectorial** (opcional), en un documento nuevo: los ejes de los carriles y de las vías (ajustados: los dos carriles de cada vía, paralelos y sin quiebros, también por los huecos donde no se ven; un desvío o el extremo de un carril sin ver, como se siguieron), las traviesas y los contornos de los carriles y de las traviesas, la cara de los andenes hacia la vía (un plano vertical: su borde, a la cota de su superficie, y su pie), la cara de los muros (un plano vertical cerrado, uno solo por muro, también cortado en el borde de un fichero de un proyecto: su coronación y su pie, que siguen la pendiente; el de un muro de andén, en su losa), el contorno de cada techado (la marquesina de un andén, el techado de una estación: una línea cerrada en planta, de lados rectos y con los quiebros en ángulo recto, a la cota del techado, que se rellena si su código tiene marcado [Rellenar si está cerrada](../../otras-herramientas/lista-de-codigos/codigo-nuevo.md)), los perfiles de los túneles, los contracarriles, los hilos de la catenaria, las péndolas, los postes (el prisma de su planta), las ménsulas, las conexiones transversales y el prisma de cada señal, piquete, baliza, caja de registro y armario (su planta abajo y arriba, y sus cuatro aristas) y los dos de cada farola (ver [abajo](#las-farolas)). Con una base de datos de sus objetos, a la que enlaza cada línea (ver [abajo](#los-objetos-del-vectorial)).
 * **El trazado** (opcional), en un documento de viales nuevo: la geometría de las vías, con su sección tipo y sus perfiles, como en [Ajustar geometría de eje](ajustar-geometria-de-eje.md).
 * **La base de datos del inventario** (opcional), en el fichero que se elija en el cuadro (de texto o, con extensión .html o .htm, una página web): una fila por poste de la catenaria, pórtico, túnel, muro, señal, piquete, baliza, caja de registro, armario, farola, andén, desvío y mata de vegetación cercana a la vía. Y en el fichero de al lado, con «_PK» antes de la extensión, una tabla por PK de cada vía con su ancho, su peralte, su entreeje, sus gálibos y la distancia a la vegetación. Ver [abajo](#la-base-de-datos-del-inventario).
 
@@ -86,6 +86,34 @@ Los trozos de un mismo hilo de una vía (el contacto o el sustentador) se unen e
 Una vía sin hilo de contacto visto, junto a otra que lo tiene (en un túnel, la vía por la que va el vehículo, cuyo contacto queda sobre el escáner y apenas se ve), tiene el suyo: a la altura que dan sus pocos puntos, cerca de la del contacto de la otra, y solo donde esos puntos lo confirman. Y un hilo a la altura del sustentador de su vía, sin el contacto debajo, es el sustentador.
 
 Una péndola se lleva lo que hay entre el contacto y el sustentador a 8 cm o menos de ella de través y a 20 cm o menos a lo largo (el sistema de cartografía móvil alarga a lo largo lo vertical); junto a un poste (a 1,5 m o menos), a 8 cm también a lo largo: lo de al lado es de su ménsula.
+
+## Los objetos del vectorial
+
+El vectorial de Clasificación FFCC y el de Vectorial FFCC llevan una base de datos con una fila por objeto: cada vía, contracarril, traviesa, hilo o cable de la catenaria, poste, pórtico, ménsula, túnel, andén, muro, techado, señal, piquete, baliza, caja de registro, armario y farola. Cada línea del dibujo enlaza con la fila de su objeto, y las líneas de un mismo objeto (los dos carriles, el eje y los contornos de una vía; los dos prismas de una farola), con la misma.
+
+Las columnas, vacías donde no hay dato:
+
+| Columna | Qué es |
+| --- | --- |
+| ID | El número del objeto, desde 1. |
+| CODIGO | Su código en el vectorial. Sus líneas pueden llevar además otros, como los contornos de los carriles de una vía. |
+| OBJETO | Su nombre: Vía, Poste, Andén… |
+| VIA | El número de su vía, desde 1. |
+| PK_INI, PK_FIN | Donde empieza y donde acaba, como «2 + 555». |
+| M_INI, M_FIN | Los mismos PK, en metros, para ordenar y filtrar. |
+| LADO | El lado de la línea: Izq, Der, Ambos o Centro. |
+| X_INI, Y_INI, X_FIN, Y_FIN | Las coordenadas de sus extremos. |
+| Z_BAJA | Su cota más baja. |
+| ALTURA | Lo que sube sobre su pie. En un muro o un andén, la media a lo largo de él, sin la pendiente de la vía. |
+| LONGITUD, AREA | En metros y metros cuadrados. El área queda vacía en un andén o un techado cortado por el límite de los ficheros. |
+| DIST_EJE | La distancia media a la línea. |
+| DETALLE | Lo propio de cada objeto: el ancho y el peralte de una vía, la altura de un hilo sobre el carril, los postes de un pórtico… |
+
+* **La tabla entera**: cinta **Editar**, grupo **Bases de datos**, **Base de datos**.
+* **El objeto de una línea**: con la línea seleccionada, **Información** (cinta **Editar**, grupo **Elementos**) y el botón **Ver atr**, que da su registro. El registro empieza en 0: el 311 es el objeto con ID 312.
+* **Las líneas de un objeto**: **Sel. según atributos** (cinta **Editar**, grupo **Bases de datos**), con la tabla 2 y su registro.
+
+Al guardar el vectorial en .bin, la base de datos va al lado, en un .dbf con el mismo nombre. Su ALTURA no es la de la [base de datos del inventario](#la-base-de-datos-del-inventario), que en un objeto largo cuenta también lo que sube la vía.
 
 ## La base de datos del inventario
 
@@ -163,7 +191,7 @@ Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación ur
 
 ## Las farolas
 
-Es farola un poste fino (de 0,35 m o menos) de 3 m de alto o más sobre lo que pisa (en un andén, su losa), con un brazo arriba de 0,5 m o más (la luminaria) o de 9 m o más sin él, lejos de los postes de la catenaria y a 3,5 m o más del eje de cualquier vía (más cerca van los postes de la catenaria y las señales). No son farolas un árbol (su copa es gruesa), un pilar de una marquesina o de una estación bajo tierra (bajo un techado o la bóveda de un túnel, a 1 m o menos sobre su cima, o pegado a ellos) ni lo que va pegado a un muro. Tampoco es farola un cartel en lo alto de un poste de 5 m o menos, aunque esté fuera del andén (un panel fino, de 1,2 m de largo y 0,4 m de alto o más, como el nombre de una estación en banderola): es señal, con su prisma en el vectorial.
+Es farola un poste fino (de 0,35 m o menos) de 3 m de alto o más sobre lo que pisa (en un andén, su losa), con un brazo arriba de 0,5 m o más (la luminaria) o de 9 m o más sin él, lejos de los postes de la catenaria y a entre 3,5 y 15 m del eje de la vía más cercana (más cerca van los postes de la catenaria y las señales). El fuste tiene que ser uno, fino y recto; un cartel, una banderola o una rama pegados a él no importan. No son farolas un árbol (su copa es gruesa, o su tronco se tuerce o se abre en ramas), un pilar de una marquesina o de una estación bajo tierra (bajo un techado o la bóveda de un túnel, a 1 m o menos sobre su cima, o pegado a ellos) ni lo que va pegado a un muro. Tampoco es farola un cartel en lo alto de un poste de 5 m o menos, aunque esté fuera del andén (un panel fino, de 1,2 m de largo y 0,4 m de alto o más, como el nombre de una estación en banderola): es señal, con su prisma en el vectorial.
 
 Lo que ya era farola (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana.md)) y ahora no sale pasa a sin clasificar, pero solo en el corredor de las vías.
 
