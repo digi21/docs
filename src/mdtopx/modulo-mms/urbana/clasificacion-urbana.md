@@ -104,6 +104,16 @@ Solo se clasifican como **Vegetación** los puntos que forman un árbol, un seto
 
 La hierba de un borde, un seto bajo y un arbusto medidos con detalle se quedan en **Vegetación** aunque estén junto a un coche o en una mediana. Para distinguirlos hace falta color: en una nube sin color, la hierba lisa queda sin clasificar.
 
+## Puntos sin clasificar que completan un objeto
+
+Al final, los grupos de puntos sin clasificar que son parte de un objeto ya identificado pasan a su clase y a su agrupación:
+
+* El brazo, la luminaria y la parte baja de una **farola**, y las cabezas de un **semáforo**. También una farola entera sin clasificar, si se ve el fuste y un brazo que acaba en una luminaria.
+* Lo que está en el plano de una fachada, a **edificación**; y lo que vuela de ella, a **elemento de fachada**.
+* Lo que rodea un **vehículo** o un mueble, y la otra cara de una **barrera**.
+
+Los cables, las ramas sin hojas, los toldos y lo que está apoyado en una fachada (una bicicleta, por ejemplo) quedan sin clasificar.
+
 ## Antenas y barandillas de las azoteas
 
 Las antenas y las barandillas que asoman por encima de los edificios no forman una superficie. Se clasifican como **Elemento de fachada** (la 89 por defecto, que se puede cambiar en **Clases LiDAR…**), no como edificación:
