@@ -1,6 +1,6 @@
 # Hypsometric tint map
 <!-- id: mapa-de-tintas-hipsometricas -->
-<!-- origen: 877f6dc61408812e0665803c1763bc44e2a0b4cf -->
+<!-- origen: 767067fc60d0f08f3a61e4a8a7f9ee0d7bc617c3 -->
 
 [Hypsometric tint map](/mdtopx/desde-linea-de-comando/linea-de-comando-mapa-de-tintas-hipsometricas.md)
 
@@ -11,6 +11,7 @@ Complete these fields:
 * **Pixel size**: pixel size in meters for the raster hypsometric tint map. Larger pixels reduce image quality, but excessively small pixels increase memory and disk requirements.
 * **Min height and Max height**: digital model elevation limits, shown to help construct the height interval table.
 * **List of colour sequences**: name of the color range to use. Add, delete or duplicate tables under another name for use in different files.
+* **Default values**: adds the color ranges supplied with the program to the list. It does not change your own ranges; if you have modified a supplied one, its values are restored. See [Default ranges](#default-ranges).
 * **Height interval table**: relates colors to different heights. Add, delete or edit intervals to match the document's elevation range. Surfaces above or below this table's limits are not colored.
 * **Fit to range...**: adjusts an interval table to user-specified elevation limits through this [dialog](ajustar-a-rango-de-altitudes.md).
 * [**Hypso curve...**](../../otras-herramientas/curva-hipsometrica.md): displays file surface area distribution by elevation to help design the color range.
@@ -24,6 +25,21 @@ Complete these fields:
 * **Limit file**: optional file defining the hypsometric map area. Formats: DIGI BIN, AutoCad DXF, MicroStation DGN or ASCII coordinates defining the boundary. The boundary can contain one or more closed lines; ASCII supports only one line.
 
 Requires an active triangulated digital model document.
+
+## Default ranges
+
+All of them are spread between the minimum and maximum elevation of the digital model, except “Absolute heights”, which uses fixed elevations.
+
+| Range | Colors | Use |
+| --- | --- | --- |
+| World relief | Green, ochre, brown and white | General relief |
+| Elevation | Turquoise, green, yellow, orange, brown and gray | Telling elevations apart |
+| Terrain | Blue, green, yellow, brown and white | Like a physical map, with the lowest areas in blue |
+| Topographic map | Soft greens, ochres and browns, and white | Background for other information |
+| Blue to red | Blue, green, yellow and red | The usual one for point clouds |
+| Viridis | Purple, blue, green and yellow | Gets lighter with elevation; also suitable for people who cannot tell red from green |
+| Greys, black to white | Grays | Black and white printing |
+| Absolute heights | Blues below elevation 0; green, ochres, grays and white above it | Comparing models of different areas: each color is always the same elevation |
 
 ## Example
 

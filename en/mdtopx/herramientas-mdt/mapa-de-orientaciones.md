@@ -1,6 +1,6 @@
 # Aspect map
 <!-- id: mapa-de-orientaciones -->
-<!-- origen: c38e42d382945e3f79e970538b1bd7b0513f4ee4 -->
+<!-- origen: 59988b42d27523e58ed1efad963e375a8dcd9263 -->
 
 [Aspect map](/mdtopx/como/como-mapa-de-orientaciones.md)
 
@@ -10,6 +10,7 @@ Complete these fields:
 
 * **Pixel size**: pixel size in meters for the raster aspect map. Larger pixels reduce image quality, but excessively small pixels increase memory and disk requirements.
 * **Range name**: color range name. Add, delete or duplicate tables under another name for use in different files.
+* **Default values**: adds the color ranges supplied with the program to the list. It does not change your own ranges; if you have modified a supplied one, its values are restored. See [Default ranges](#default-ranges).
 * **Azimuth interval table**: relationship between colors and azimuth ranges. Add, delete or edit intervals. Azimuths are in grads.
 * **Use shading**: combines the aspect map with black oblique shading of the digital model to show relief more realistically. See [Shading](/mdtopx/desde-linea-de-comando/linea-de-comando-sombreado.md).
 * **Ray configuration**: with Use shading enabled, configure shading in this [dialog](sombreado/configurar-rayo.md).
@@ -21,3 +22,15 @@ Complete these fields:
 * **Boundary file**: optional file defining the area for the aspect map. Formats: DIGI BIN, AutoCad DXF, MicroStation DGN or ASCII coordinates defining the boundary. The boundary can comprise one or more closed lines; ASCII files support only one line.
 
 Requires an active triangulated digital model document.
+
+## Default ranges
+
+| Range | Colors |
+| --- | --- |
+| 8 directions | Red to the north, yellow to the east, light blue to the south and blue to the west, with one more color between each pair |
+| 4 directions | Green to the north, yellow to the east, red to the south and light blue to the west |
+| Colour wheel | Twelve consecutive hues, starting with red at the north |
+| Twilight | Light to the north, blue to the east, almost black to the south and reddish to the west |
+| Greys: dark north, light south | From black at the north to white at the south, like shady and sunny slopes in the northern hemisphere |
+
+To show each class in a single color, clear **Use color gradients**.

@@ -1,6 +1,6 @@
 # Slope map
 <!-- id: mapa-de-pendientes -->
-<!-- origen: 512d73cfcf57d4172cc836a622eee18ba663d34b -->
+<!-- origen: edb9a32e4d6d4560648f15cd94c661c2f76e04c6 -->
 
 [Slope map](/mdtopx/como/como-mapa-de-pendientes.md)
 
@@ -10,6 +10,7 @@ Complete these fields:
 
 * **Pixel size**: pixel size in meters for the raster slope map. Larger pixels reduce image quality, but excessively small pixels increase memory and disk requirements.
 * **Range name**: color range name. Add, delete or duplicate tables under another name for use in different files.
+* **Default values**: adds the color ranges supplied with the program to the list. It does not change your own ranges; if you have modified a supplied one, its values are restored. See [Default ranges](#default-ranges).
 * **Slope interval table**: relationship between colors and slope ranges. Add, delete or edit intervals. Slopes are in degrees.
 * **Use shading**: combines the slope map with black oblique shading of the digital model to show relief more realistically. See [Shading](../como/como-sombreado.md).
 * **Ray configuration**: with Use shading enabled, configure shading in this [dialog](sombreado/configurar-rayo.md).
@@ -21,3 +22,16 @@ Complete these fields:
 * **Boundary file**: optional file defining the area for the slope map. Formats: DIGI BIN, AutoCad DXF, MicroStation DGN or ASCII coordinates defining the boundary. The boundary can comprise one or more closed lines; ASCII files support only one line.
 
 Requires an active triangulated digital model document.
+
+## Default ranges
+
+| Range | Limits in degrees | Use |
+| --- | --- | --- |
+| Slopes | 2, 5, 10, 15, 30 and 50 | Very different colors |
+| Green to red, every 5 degrees | Every 5, up to 45 | General slope |
+| FAO classes | 0.11, 0.29, 0.57, 1.15, 2.86, 5.71, 8.53, 16.70 and 30.96 | Flat land and agricultural use. These are the FAO limits: 0.2, 0.5, 1, 2, 5, 10, 15, 30 and 60% |
+| Geomorphological classes | 2, 5, 15, 35 and 55 | Geomorphological maps |
+| Avalanche terrain | 30, 35, 40, 45 and 50 | Slopes where avalanches can occur; white below 30 |
+| Greys, white to black | Every 10 | Black and white printing |
+
+To show each class in a single color, clear **Use color gradients**.
