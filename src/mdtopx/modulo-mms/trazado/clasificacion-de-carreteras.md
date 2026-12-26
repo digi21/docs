@@ -23,12 +23,16 @@ Detecta los elementos siguientes:
 La mediana, las cunetas, los taludes, el otro asfalto y el resto del suelo toman en cada sitio lo más abundante en 5 m a lo
 largo de la carretera: así no salen a rayas.
 
+Una cuneta con un trozo sin reconocer en medio, de 60 m o menos, sigue por él si la hondonada también sigue; un apartadero, un
+acceso o un paso a ras, no. El borde del pavimento, con tierra o con el hormigón de la cuneta, no es una marca vial.
+
 Lo de detrás de la barrera del borde es suelo, cuneta o talud, salvo que sea una calzada o un ramal: con una línea pintada de
 20 m o más, unido a la plataforma en una nariz, de 6 m o más de ancho, que sale a ella por un hueco de la barrera o que sigue
 en su plano, liso, 6 m o más (la calzada de enfrente, tras la mediana). La berma al pie de un desmonte, de 1,5 m o menos, es
 talud.
 
-Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos.
+Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos. Un hueco que linda con el terreno,
+como el triángulo de entre dos calzadas, se rellena de suelo (o de mediana), con la cota interpolada entre sus dos lados.
 
 Solo cambia lo que tiene que ver con la carretera: fuera del corredor, cada punto conserva su clase. Dentro, lo que no se
 reconoce queda sin clasificar. Donde no hay suelo debajo (la sombra de un New Jersey o de un muro, lo alto de un talud), se toma
@@ -52,7 +56,7 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
 ## Qué genera
 
 * **La clase de cada punto**, con las clases de la tabla de abajo.
-* **Puntos sintéticos** (opcional) en los huecos de la calzada tras los vehículos, sobre la superficie de la calzada. Llevan la clase de la calzada inferida y la marca de punto sintético, de modo que en otra pasada se reconocen y se sustituyen.
+* **Puntos sintéticos** (opcional) en los huecos de la calzada tras los vehículos, sobre la superficie de la calzada. Llevan la clase de la calzada inferida (la del suelo, en los huecos que lindan con el terreno) y la marca de punto sintético, de modo que en otra pasada se reconocen y se sustituyen.
 * **Objetos de «Editar objetos»**: uno por vehículo. En un proyecto se guardan en el .OBJ de al lado de cada fichero.
 * **El vectorial** (opcional), en un documento nuevo:
   * los límites de la calzada y del otro asfalto;
