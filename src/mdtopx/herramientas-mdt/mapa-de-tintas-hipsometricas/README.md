@@ -40,6 +40,12 @@ Todas se reparten entre la cota mínima y la máxima del modelo digital, menos �
 | Grises, de negro a blanco | Grises | Impresión en blanco y negro |
 | Cotas absolutas | Azules por debajo de la cota 0; verde, ocres, grises y blanco por encima | Comparar modelos de zonas distintas: cada color es siempre la misma cota |
 
+## La gama se guarda con la imagen
+
+Al guardar la imagen, la gama con la que se ha generado se escribe en su [archivo ORT](../../herramientas-para-imagenes/editar-orientacion-de-imagen.md), con la cota y el color de cada intervalo. Así se puede saber más adelante qué altitud representa cada color.
+
+Si después se cambian los colores de la imagen (invertirlos, brillo, histograma, segmentar, clasificar u otro filtro), la gama se quita, porque ya no corresponde a lo que se ve. Al deshacer el cambio, vuelve.
+
 ## Ejemplo
 
 Una buena gama para un fichero entre 0 y 950 metros combinado con sombreado sería:

@@ -33,3 +33,9 @@ Para poder utilizar esta herramienta es necesario tener activo un documento de t
 | Grises: norte oscuro, sur claro | De negro al norte a blanco al sur, como la umbría y la solana en el hemisferio norte |
 
 Si se quiere ver cada clase con un solo color, hay que desmarcar **Utilizar degradación entre tintas**.
+
+## La gama se guarda con la imagen
+
+Al guardar la imagen, la gama con la que se ha generado se escribe en su [archivo ORT](../herramientas-para-imagenes/editar-orientacion-de-imagen.md), con el acimut y el color de cada intervalo. Así se puede saber más adelante qué orientación representa cada color.
+
+Si después se cambian los colores de la imagen (invertirlos, brillo, histograma, segmentar, clasificar u otro filtro), la gama se quita, porque ya no corresponde a lo que se ve. Al deshacer el cambio, vuelve.

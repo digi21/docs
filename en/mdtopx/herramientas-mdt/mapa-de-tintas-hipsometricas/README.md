@@ -1,6 +1,6 @@
 # Hypsometric tint map
 <!-- id: mapa-de-tintas-hipsometricas -->
-<!-- origen: 767067fc60d0f08f3a61e4a8a7f9ee0d7bc617c3 -->
+<!-- origen: 6deafe93f55513930e086172ab9e2d3c138dabe2 -->
 
 [Hypsometric tint map](/mdtopx/desde-linea-de-comando/linea-de-comando-mapa-de-tintas-hipsometricas.md)
 
@@ -40,6 +40,12 @@ All of them are spread between the minimum and maximum elevation of the digital 
 | Viridis | Purple, blue, green and yellow | Gets lighter with elevation; also suitable for people who cannot tell red from green |
 | Greys, black to white | Grays | Black and white printing |
 | Absolute heights | Blues below elevation 0; green, ochres, grays and white above it | Comparing models of different areas: each color is always the same elevation |
+
+## The range is saved with the image
+
+When you save the image, the color range used to generate it is written to its [ORT file](../../herramientas-para-imagenes/editar-orientacion-de-imagen.md), with the elevation and color of each interval. You can then find out later which elevation each color represents.
+
+If you change the image colors afterwards (invert, brightness, histogram, segmentation, classification or any other filter), the range is removed because it no longer matches the image. Undoing the change restores it.
 
 ## Example
 

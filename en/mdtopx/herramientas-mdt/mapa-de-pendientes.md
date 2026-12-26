@@ -1,6 +1,6 @@
 # Slope map
 <!-- id: mapa-de-pendientes -->
-<!-- origen: edb9a32e4d6d4560648f15cd94c661c2f76e04c6 -->
+<!-- origen: 547ca8ee05179bba12201747857eebc154db5c72 -->
 
 [Slope map](/mdtopx/como/como-mapa-de-pendientes.md)
 
@@ -35,3 +35,9 @@ Requires an active triangulated digital model document.
 | Greys, white to black | Every 10 | Black and white printing |
 
 To show each class in a single color, clear **Use color gradients**.
+
+## The range is saved with the image
+
+When you save the image, the color range used to generate it is written to its [ORT file](../herramientas-para-imagenes/editar-orientacion-de-imagen.md), with the slope and color of each interval. You can then find out later which slope each color represents.
+
+If you change the image colors afterwards (invert, brightness, histogram, segmentation, classification or any other filter), the range is removed because it no longer matches the image. Undoing the change restores it.

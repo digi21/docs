@@ -1,6 +1,6 @@
 # Aspect map
 <!-- id: mapa-de-orientaciones -->
-<!-- origen: 59988b42d27523e58ed1efad963e375a8dcd9263 -->
+<!-- origen: ebffe12ff1d174378a29c5daacbf315a98d7cda7 -->
 
 [Aspect map](/mdtopx/como/como-mapa-de-orientaciones.md)
 
@@ -34,3 +34,9 @@ Requires an active triangulated digital model document.
 | Greys: dark north, light south | From black at the north to white at the south, like shady and sunny slopes in the northern hemisphere |
 
 To show each class in a single color, clear **Use color gradients**.
+
+## The range is saved with the image
+
+When you save the image, the color range used to generate it is written to its [ORT file](../herramientas-para-imagenes/editar-orientacion-de-imagen.md), with the azimuth and color of each interval. You can then find out later which aspect each color represents.
+
+If you change the image colors afterwards (invert, brightness, histogram, segmentation, classification or any other filter), the range is removed because it no longer matches the image. Undoing the change restores it.
