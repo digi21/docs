@@ -110,10 +110,10 @@ Las columnas, vacías donde no hay dato:
 | DETALLE | Lo propio de cada objeto: el ancho y el peralte de una vía, la altura de un hilo sobre el carril, los postes de un pórtico… |
 
 * **La tabla entera**: cinta **Editar**, grupo **Bases de datos**, **Base de datos**.
-* **El objeto de una línea**: con la línea seleccionada, **Información** (cinta **Editar**, grupo **Elementos**) y el botón **Ver atr**, que da su registro. El registro empieza en 0: el 311 es el objeto con ID 312.
+* **El objeto de una línea**: con la línea seleccionada, **Información** (cinta **Editar**, grupo **Elementos**) y el botón **[Ver atr](../../otras-herramientas/editar-elementos/informacion-de-atributos.md)**, que da su registro y su ficha, con todas las columnas. El registro empieza en 0: el 311 es el objeto con ID 312.
 * **Las líneas de un objeto**: **Sel. según atributos** (cinta **Editar**, grupo **Bases de datos**), con la tabla 2 y su registro.
 
-Al guardar el vectorial en .bin, la base de datos va al lado, en un .dbf con el mismo nombre. Su ALTURA no es la de la [base de datos del inventario](#la-base-de-datos-del-inventario), que en un objeto largo cuenta también lo que sube la vía.
+Al guardar el vectorial en .bin, DXF, DWG o DGN, la base de datos va al lado, en un .dbf con el mismo nombre, y se lee al abrirlo. En DXF, DWG y DGN, si en la carpeta hay un Shapefile con ese nombre, el .dbf es suyo: la base de datos no se guarda y el panel lo avisa. Su ALTURA no es la de la [base de datos del inventario](#la-base-de-datos-del-inventario), que en un objeto largo cuenta también lo que sube la vía.
 
 ## La base de datos del inventario
 

@@ -111,10 +111,10 @@ The columns, empty where there is no data:
 | DETALLE | What is specific to each object: the gauge and the cant of a track, the height of a wire above the rail, the masts of a portal… |
 
 * **The whole table**: **Edit** ribbon, **Databases** group, **Database**.
-* **The object of a line**: with the line selected, open its [information](../../otras-herramientas/editar-elementos/informacion-de-linea.md) and press the **View links** button, which gives its record. Records start at 0: record 311 is the object with ID 312.
+* **The object of a line**: with the line selected, open its [information](../../otras-herramientas/editar-elementos/informacion-de-linea.md) and press the **[View links](../../otras-herramientas/editar-elementos/informacion-de-atributos.md)** button, which gives its record and all its columns. Records start at 0: record 311 is the object with ID 312.
 * **The lines of an object**: **Select by links** (**Edit** ribbon, **Databases** group), with table 2 and its record.
 
-When the vector data are saved as .bin, the database goes next to it, in a .dbf file with the same name. Its ALTURA is not the one of the [inventory database](#the-inventory-database), which in a long object also counts how much the track rises.
+When the vector data are saved as .bin, DXF, DWG or DGN, the database goes next to it, in a .dbf file with the same name, and is read when it is opened. With DXF, DWG and DGN, if the folder has a Shapefile with that name, the .dbf belongs to it: the database is not saved and the panel says so. Its ALTURA is not the one of the [inventory database](#the-inventory-database), which in a long object also counts how much the track rises.
 
 ## The inventory database
 
