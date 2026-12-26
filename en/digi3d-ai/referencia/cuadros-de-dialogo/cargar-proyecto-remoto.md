@@ -1,6 +1,6 @@
 # Load a project from a URL
 <!-- id: cargar-proyecto-remoto -->
-<!-- origen: 8743148ba91886525257824c6529cf7a03eae350 -->
+<!-- origen: 490dc7244949b51824800e2ca6fae9895e0b107f -->
 
 This dialog loads a photogrammetric project published at a URL (the address of a resource on the network) into the [Photogrammetric project](../paneles/proyecto-fotogrametrico.md) pane. It also changes the authorization of a remote project that is already loaded.
 
@@ -38,9 +38,10 @@ The dialog opens in three ways:
 When you click **OK**, Digi3D.AI checks the fields in this order. At the first check that fails, it displays a warning message, keeps the dialog open and puts the cursor in **Project URL**:
 
 1. “The project URL must start with http:// or https://.”
-2. “The project file must have the extension .d3dprj, .prj, .smtxml or .xml.”
-3. “The images URL must start with http:// or https://.” Checked only if **Images URL** is not empty.
-4. “The shared access signature (SAS) contains sr=b, which limits access to one object (blob) in Azure Blob Storage. Replace the query containing sr=b in the project URL or images URL with a SAS for the container or directory that holds the project and images, with read permission (sp=r).”
+2. “The project URL or the images URL contains %3F (an encoded question mark) and, after it, an equals sign. The authorization query (SAS) must start with an unencoded question mark. Replace %3F with ? in the URL that contains %3F.” For example, the message appears with the URL `https://servidor/fotos%3Fsv=...`.
+3. “The project file must have the extension .d3dprj, .prj, .smtxml or .xml.”
+4. “The images URL must start with http:// or https://.” Checked only if **Images URL** is not empty.
+5. “The shared access signature (SAS) contains sr=b, which limits access to one object (blob) in Azure Blob Storage. Replace the query containing sr=b in the project URL or images URL with a SAS for the container or directory that holds the project and images, with read permission (sp=r).”
 
 ## What happens on OK
 
