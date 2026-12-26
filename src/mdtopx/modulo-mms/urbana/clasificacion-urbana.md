@@ -94,12 +94,15 @@ La fachada (**edificación**) es el plano que forma la mayor parte del muro. Lo 
 
 ## Vegetación suelta
 
-Solo se clasifican como **Vegetación** los puntos que forman un árbol, un seto o una mata. Los que no, cambian de clase:
+Solo se clasifican como **Vegetación** los puntos que forman un árbol, un seto, una mata o una franja de hierba. Los que no, cambian de clase:
 
 * Los que están repartidos por un muro, o en alto y pegados a él, pasan a la clase de ese muro: edificación o elemento de fachada.
-* Los pegados a un vehículo pasan a **Vehículo**.
+* Los pegados a un vehículo, o encima de él sin hueco (la parte alta de una furgoneta), pasan a **Vehículo**.
+* Las manchas de vegetación mezcladas con puntos sin clasificar, a poca altura sobre la calzada o la acera, no son plantas: suelen ser un coche en marcha, una moto o un quiosco. Si están en la calzada y miden lo que un vehículo, pasan enteras a **Vehículo**; si no, quedan sin clasificar.
 * Las superficies lisas no son plantas, aunque sean verdes: una persiana pintada, la chapa de un coche o una bionda. Pasan a la clase del vehículo o del muro que tocan; si no tocan ninguno, quedan sin clasificar. Un seto recortado con menos de 5 cm de rugosidad, medido solo por una cara, también puede quedar sin clasificar.
 * Los demás puntos sueltos, en alto o junto al suelo, quedan sin clasificar.
+
+La hierba de un borde, un seto bajo y un arbusto medidos con detalle se quedan en **Vegetación** aunque estén junto a un coche o en una mediana. Para distinguirlos hace falta color: en una nube sin color, la hierba lisa queda sin clasificar.
 
 ## Antenas y barandillas de las azoteas
 
