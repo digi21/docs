@@ -1,6 +1,6 @@
 # Stereoscopy
 <!-- id: stereosat.config.estereoscopia -->
-<!-- origen: 8b5f4755f6a0ab695d3bfcc155cb879c1f896c49 -->
+<!-- origen: 374274d236675740a0149e797f861d79cf2936e0 -->
 
 The “Stereoscopy” section controls how the main window displays the two images in a pair (a pair consists of two
 images of the same terrain, one for each eye).
@@ -16,10 +16,25 @@ Choose an option under “Layout”.
 | “Stereoscope” | The left eye's image is in the left half and the right eye's image is in the right half, without compression |
 | “Vertical split” | The left eye's image is in the lower strip and the right eye's image is in the upper strip |
 | “Anaglyph” | Both fill the entire image area, each in its own color channels; viewed with red and cyan anaglyph glasses |
+| “Quad-buffer” | Both fill the entire image area in full color; the graphics card delivers each image to its eye on a 3D monitor |
 
 The layout applies immediately and is used when StereoSat starts. While the
 [“SBS Stereo”](../pestana-inicio/vision-estereoscopica.md) window (side-by-side glasses) is open, the main
 window shows a single image.
+
+## Quad-buffer
+
+With “Quad-buffer”, the graphics card sends the 3D monitor one image for each eye, without compressing them or
+changing their colors. You need a graphics card, a driver, and a monitor that support the Windows 3D display
+mode, and the monitor's glasses.
+
+1. Open Windows Settings and go to “System” > “Display”.
+2. Turn on “3D display mode”. If the option does not appear, the graphics card, the driver, or the monitor
+   does not support the Windows 3D display mode.
+3. In StereoSat, choose “Quad-buffer” under “Layout”.
+
+If you turn off 3D display mode, StereoSat shows a single image and the “Stereoscopy” section explains why.
+When you turn on 3D display mode again, StereoSat returns to stereo without restarting.
 
 ## North in upper half
 

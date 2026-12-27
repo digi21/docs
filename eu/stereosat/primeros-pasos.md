@@ -1,6 +1,6 @@
 # Lehen urratsak
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Orri honek oinarrizko urratsak azaltzen ditu: adibideko eredu bat ireki, estereoan ikusi, bertan mugitu eta
 lurraren altuera irakurri. Bikote estereoskopikoa, eredu ere deitua, lur-eremu berari posizio
@@ -33,7 +33,8 @@ StereoSat instalatzean, antolamendua «Monoskopikoa» da, eta irudi bakarra erak
 1. Sakatu «Ezarpenak» botoia (titulu-barrako engranajea).
 2. Hautatu [«Estereoskopia»](configuracion/estereoscopia.md) atala.
 3. «Antolamendua» aukeran, aukeratu zure ekipoari dagokion aukera. Anaglifoetarako betaurreko gorri eta
-   zianak badituzu, aukeratu «Anaglifoa».
+   zianak badituzu, aukeratu «Anaglifoa». Windowsen 3D pantaila-moduarekin bateragarria den 3D monitorea
+   baduzu, aukeratu [«Quad-buffer»](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat-ek berehala aplikatzen du aldaketa. Anaglifoak bi ikuspegiak kolore desberdinetan biltzen ditu
 irudi bakarrean, eta betaurrekoek begi bakoitzari dagokiona helarazten diote.

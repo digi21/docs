@@ -1,6 +1,6 @@
 # Primeiros passos
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Esta página explica os passos básicos: abrir um modelo de exemplo, vê-lo em estéreo, navegar nele e
 ler a altura do terreno. Um par estereoscópico, também chamado modelo, é um conjunto de duas imagens do mesmo
@@ -33,7 +33,8 @@ Ao instalar o StereoSat, a disposição é «Monoscópica», que apresenta uma �
 1. Prima o botão «Configuração» (a roda dentada na barra de título).
 2. Selecione a secção [«Estereoscopia»](configuracion/estereoscopia.md).
 3. Escolha em «Disposição» a opção que corresponde ao seu equipamento. Com uns óculos anaglifo de vermelho e ciano,
-   escolha «Anaglifo».
+   escolha «Anaglifo». Com um monitor 3D compatível com o modo de ecrã 3D do Windows, escolha
+   [«Quad-buffer»](configuracion/estereoscopia.md#quad-buffer).
 
 O StereoSat aplica a alteração de imediato. O anaglifo é uma imagem que contém as duas vistas em cores
 diferentes, e os óculos fazem chegar a cada olho a vista correspondente.
