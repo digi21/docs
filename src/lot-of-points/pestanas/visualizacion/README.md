@@ -70,6 +70,8 @@ El botón dividido **Google Maps** abre [Google Maps](google-maps.md). El menú 
 
 El botón dividido **Realidad virtual** inicia la realidad virtual en el dispositivo elegido en el menú: **Visor de realidad virtual (OpenXR)** o **Gafas estereoscópicas lado a lado**. OpenXR es la interfaz estándar de los visores de realidad virtual. Pulsa el botón otra vez para terminar la realidad virtual. El botón no necesita un documento abierto.
 
+Por ejemplo, puedes usar un visor Meta Quest conectado al ordenador con Link. Antes de pulsar **Realidad virtual**, inicia Link en el visor. Si Lot Of Points indica que Windows no tiene ningún runtime (entorno de ejecución) de OpenXR activo, abre Meta Horizon Link en el ordenador y establécelo como runtime de OpenXR activo en sus ajustes generales.
+
 ## Comandos sin botón
 
 Ejecuta estos comandos desde el cuadro de comandos (tecla `Intro`) o con un atajo de teclado:

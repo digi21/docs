@@ -1,6 +1,6 @@
 # Visualization tab
 <!-- id: lop.tab.view -->
-<!-- origen: 5ec787c5b75db0c87cc680eb9ce57e5bb5b8c48f -->
+<!-- origen: 0e1331cf6e1daaffe71d7805c7c69ce23e8db03a -->
 
 The **Visualization** tab moves the camera, controls how the viewer draws the points, the background and the spherical photos, opens web maps and starts virtual reality.
 
@@ -70,6 +70,8 @@ The **Google Maps** split button opens [Google Maps](google-maps.md). The menu o
 ## Virtual reality group
 
 The **Virtual reality** split button starts virtual reality on the device chosen in the menu: **Virtual reality headset (OpenXR)** or **Side-by-side stereoscopic glasses**. OpenXR is the standard interface of virtual reality headsets. Click the button again to stop virtual reality. The button does not need an open document.
+
+For example, you can use a Meta Quest headset connected to the computer with Link. Before you click **Virtual reality**, start Link on the headset. If Lot Of Points reports that Windows has no active OpenXR runtime (execution environment), open Meta Horizon Link on the computer and set it as the active OpenXR runtime in its general settings.
 
 ## Commands without a button
 
