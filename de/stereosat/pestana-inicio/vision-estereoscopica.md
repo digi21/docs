@@ -1,6 +1,6 @@
 # Gruppe „Stereobetrachtung“
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 Die Gruppe „Stereobetrachtung“ rechts auf der Registerkarte „Start“ enthält die Bedienelemente für die
 mittige Messmarke, die Stereobrille und das Fenster für virtuelle Realität. Die Anordnung der Bilder im Hauptfenster wählen Sie unter
@@ -48,9 +48,11 @@ doppelt so breit wie hoch sein; andernfalls zeigt StereoSat einen Hinweis an. De
 
 Mit einem Headset für virtuelle Realität (VR) und einer OpenXR-Laufzeitumgebung (dem Khronos-Standard für
 virtuelle Realität) zeigt „VR-Fenster“ das Paar in einem flachen, im Raum fest positionierten Fenster mit
-räumlicher Tiefenwirkung an.
+räumlicher Tiefenwirkung an. Sie können zum Beispiel ein Meta Quest-Headset verwenden, das über Link mit dem
+Computer verbunden ist.
 
-1. Schließen Sie das VR-Headset an und öffnen Sie die Software des Herstellers.
+1. Schließen Sie das VR-Headset an und öffnen Sie die Software des Herstellers. Starten Sie bei einem Meta
+   Quest-Headset Link im Headset.
 2. Klicken Sie auf „VR-Fenster“.
 3. Bedienen Sie StereoSat mit Maus und Tastatur über das Hauptfenster.
 4. Klicken Sie erneut auf „VR-Fenster“, um die VR-Sitzung zu beenden.

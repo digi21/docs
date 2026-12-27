@@ -1,6 +1,6 @@
 # «Ikuspen estereoskopikoa» taldea
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 «Hasiera» fitxaren eskuinaldeko «Ikuspen estereoskopikoa» taldeak erdiko markaren, betaurreko
 estereoskopikoen eta errealitate birtualeko leihoaren kontrolak biltzen ditu. Leiho nagusiko irudien antolamendua
@@ -46,11 +46,12 @@ bikoitza izan behar du gutxienez; bestela, StereoSat-ek abisu bat erakusten du. 
 
 ## VR leihoa
 
-OpenXR exekuzio-ingurunea (Khronosen errealitate birtualerako estandarra) duten errealitate birtualeko
-(VR) betaurrekoekin, «VR leihoa» aukerak gelan finko dagoen leiho lau batean erakusten du bikotea,
-erliebean ikusteko.
+OpenXR exekuzio-ingurunea (Khronosen errealitate birtualerako estandarra) duten errealitate birtualeko (VR)
+betaurrekoekin, «VR leihoa» aukerak gelan finko dagoen leiho lau batean erakusten du bikotea, erliebean
+ikusteko. Adibidez, Link bidez ordenagailura konektatutako Meta Quest betaurrekoak erabil ditzakezu.
 
-1. Konektatu errealitate birtualeko betaurrekoak eta ireki fabrikatzailearen softwarea.
+1. Konektatu errealitate birtualeko betaurrekoak eta ireki fabrikatzailearen softwarea. Meta Quest
+   betaurrekoekin, abiarazi Link betaurrekoetan.
 2. Sakatu «VR leihoa».
 3. Erabili StereoSat saguarekin eta teklatuarekin leiho nagusian.
 4. Sakatu berriro «VR leihoa» errealitate birtualeko saioa amaitzeko.

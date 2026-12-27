@@ -1,6 +1,6 @@
 # Gruppen ”Stereoskopisk visning”
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 Gruppen ”Stereoskopisk visning”, till höger på fliken ”Start”, innehåller kontrollerna för det centrala
 mätmärket, stereoglasögonen och VR-fönstret. Bildernas layout i huvudfönstret väljs under
@@ -46,11 +46,12 @@ som den är hög; annars visar StereoSat en varning. Bildskärmen väljs under
 
 ## VR-fönster
 
-Med ett VR-headset och en OpenXR-körmiljö (Khronos standard för
-virtuell verklighet) visar ”VR-fönster” stereoparet i ett plant fönster som är förankrat i rummet och ger
-djupseende.
+Med ett VR-headset och en OpenXR-körmiljö (Khronos standard för virtuell verklighet) visar ”VR-fönster”
+stereoparet i ett plant fönster som är förankrat i rummet och ger djupseende. Du kan till exempel använda ett
+Meta Quest-headset som är anslutet till datorn med Link.
 
-1. Anslut VR-headsetet och öppna tillverkarens programvara.
+1. Anslut VR-headsetet och öppna tillverkarens programvara. Med ett Meta Quest-headset startar du Link i
+   headsetet.
 2. Tryck på ”VR-fönster”.
 3. Styr StereoSat med musen och tangentbordet i huvudfönstret.
 4. Tryck på ”VR-fönster” igen för att avsluta VR-sessionen.

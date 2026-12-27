@@ -1,6 +1,6 @@
 # Grupo «Visión estereoscópica»
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 O grupo «Visión estereoscópica», á dereita da lapela «Inicio», contén os controis da marca central,
 das lentes estereoscópicas e da xanela de realidade virtual. A disposición das imaxes na xanela principal escóllese en
@@ -48,9 +48,10 @@ que de alto; se non, StereoSat mostra un aviso. O monitor escóllese en
 
 Cunhas lentes de realidade virtual (RV) cun contorno de execución de OpenXR (o estándar de Khronos para
 realidade virtual), «Xanela de RV» mostra a parella nunha xanela plana fixa na habitación, que se ve en
-relevo.
+relevo. Por exemplo, podes usar unhas lentes Meta Quest conectadas ao ordenador con Link.
 
-1. Conecta as lentes de realidade virtual e abre o software do seu fabricante.
+1. Conecta as lentes de realidade virtual e abre o software do seu fabricante. Cunhas lentes Meta Quest,
+   inicia Link nas lentes.
 2. Preme «Xanela de RV».
 3. Manexa StereoSat co rato e co teclado na xanela principal.
 4. Preme «Xanela de RV» de novo para finalizar a sesión de realidade virtual.

@@ -1,6 +1,6 @@
 # Ryhmä ”Stereokatselu”
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 ”Aloitus”-välilehden oikeassa reunassa oleva ”Stereokatselu”-ryhmä sisältää keskimerkin, stereolasien ja
 virtuaalitodellisuusikkunan säätimet. Kuvien asettelu pääikkunassa valitaan kohdassa
@@ -48,9 +48,11 @@ niin leveä kuin korkea; muuten StereoSat näyttää varoituksen. Näyttö valit
 
 Kun käytössä on virtuaalilasit ja OpenXR-suoritusympäristö (Khronosin virtuaalitodellisuusstandardi),
 ”VR-ikkuna” näyttää stereokuvaparin huoneeseen kiinnitetyssä tasomaisessa ikkunassa. Kuvapari näkyy
-kolmiulotteisena.
+kolmiulotteisena. Voit esimerkiksi käyttää tietokoneeseen Link-yhteydellä liitettyjä Meta Quest
+-virtuaalilaseja.
 
-1. Liitä virtuaalilasit ja avaa niiden valmistajan ohjelmisto.
+1. Liitä virtuaalilasit ja avaa niiden valmistajan ohjelmisto. Jos käytät Meta Quest -virtuaalilaseja,
+   käynnistä Link laseissa.
 2. Paina ”VR-ikkuna”.
 3. Käytä StereoSatia hiirellä ja näppäimistöllä pääikkunassa.
 4. Lopeta virtuaalitodellisuusistunto painamalla ”VR-ikkuna” uudelleen.
