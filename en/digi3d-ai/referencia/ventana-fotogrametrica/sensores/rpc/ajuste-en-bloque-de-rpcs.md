@@ -1,6 +1,6 @@
 # RPC Block Adjustment
 <!-- id: ajuste-en-bloque-de-rpcs -->
-<!-- origen: a7f748720939459f15ee9f174a3ad1627649ebf9 -->
+<!-- origen: f5769f0ca0c93312da59bbe039cef40441757935 -->
 
 ![RPC Block Adjustment pane](../../../../../images/ajuste-en-bloque-de-rpcs.png)
 
@@ -120,7 +120,7 @@ Uncomputable residuals appear as nonnumeric values and are excluded from that co
 
 **OK** saves a calculated adjustment:
 
-* Corrected image RPCs to `<directorio de trabajo>\<nombre de la imagen>.digi3d_rpcba`. Loaded by RPC Satellite when opening the model.
+* Corrected image RPCs to `<directorio de trabajo>\<nombre de la imagen>.digi3d_rpcba`. Loaded by RPC Satellite when opening the model. If the image RPCs are in `_RPC.txt`, ISD or `.blk` files, repeat the adjustments saved with versions earlier than 2027.0.0.447: those versions converted the line, sample and height offsets and scales of the RPCs to integers.
 * Measurements to `<directorio de trabajo>\<nombre del modelo>.rpcba`. The model name is the name of the `.d3d` file without extension. Each tie point line carries a sixth field, `tie`. When the pane is reopened, Digi3D.AI loads those lines as tie points; a point marked `tie` whose name is in the point file loads as a ground control point with those measurements.
 * Report to `<directorio de trabajo>\<nombre del modelo>.rpcba.txt`. See [Adjustment report](#adjustment-report). Results shows its path.
 
@@ -140,12 +140,12 @@ Without a calculated adjustment, **OK** closes without saving.
    * **Ef**, **Ec**: adjusted computed row and column minus measured values, in pixels. Correspond to pane **El(l)** and **Es(l)** or **El(r)** and **Es(r)**.
    * **DX**, **DY**: X and Y of the intersection between the measured image ray and the constant-height surface at the point elevation, minus point file X and Y.
 
-   Image RPC correction coefficients (`IOCOEF_LINE`, `IOCOEF_SAMPLE`) follow each table.
+   Image RPC correction coefficients (`IOCOEF_LINE`, `IOCOEF_SAMPLE`), with 10 decimal places, follow each table.
 3. Stereo model table, without tie points, with **DX**, **DY**, **DZ**: adjusted coordinates minus point file coordinates, matching pane **Ex**, **Ey**, **Ez**.
 
 Each table is followed by root mean square, average and maximum absolute residuals. Uncomputable image **DX** or **DY** cells are blank and excluded from statistics. X, Y, Z, DX, DY and DZ use ground CRS units.
 
-Report for a two-image Pléiades Neo model adjusted with 14 control points in WGS 84 / UTM zone 19N:
+Report for a two-image Pléiades Neo model adjusted with 14 control points in WGS 84 / UTM zone 19N. The report was generated with a Digi3D.AI version earlier than 2027.0.0.447, which wrote the correction coefficients with 6 decimal places:
 
 ```text
 Digi3D.AI - Informe del ajuste en bloque de coeficientes polinómicos racionales (RPC)

@@ -836,6 +836,7 @@
           * [CAPTURE\_STEREO\_SBS](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/capturar-estereo-sbs.md)
           * [CENTER\_VR\_WINDOW](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/centrar-ventana-rv.md)
           * [POINTER\_COLOUR](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/color-indice.md)
+          * [BAND\_COMBINATION](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/combinacion-de-bandas.md)
           * [CORRELATE](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/c/correlar.md)
         * [D](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/d/README.md)
           * [VR\_WINDOW\_DISTANCE](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/d/distancia-ventana-rv.md)

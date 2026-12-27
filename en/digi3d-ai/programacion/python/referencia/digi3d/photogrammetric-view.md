@@ -1,6 +1,6 @@
 # PhotogrammetricView
 <!-- id: photogrammetric-view -->
-<!-- origen: 9821040ff22a246a7a047d2ea7211fb4a6a8b414 -->
+<!-- origen: d7539db2900227ed9fcc8d1b19499650293c9dac -->
 
 Module: `digi3d`
 
@@ -36,7 +36,7 @@ After assigning a position or zoom, read the property again to find the applied 
 
 | Method | Description |
 |---|---|
-| `go_to_origin()` | Moves the cursor to the model origin point. |
+| `go_to_origin()` | Moves the cursor to the same point as the [GO\_TO\_ORIGIN\_POINT](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-origen.md) command. |
 | `close()` | Closes the active photogrammetric window, just as when you close the window. Returns `False` if the window remains open. |
 
 ```python

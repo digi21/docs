@@ -1,6 +1,6 @@
 # Conical
 <!-- id: camara-conica-2 -->
-<!-- origen: 892d9fd1ac8068ae275e24987859d69177b74450 -->
+<!-- origen: 9fc6a77d5614bd13fa2e6576b6491fa4955b6135 -->
 
 The Conical sensor supports photogrammetric models from metric or perspective cameras (classic aerial and terrestrial photogrammetry): interior, relative, and absolute orientation, aerial triangulation measurements, and more.
 
@@ -49,3 +49,5 @@ If aerial triangulation does not specify a coordinate reference system, or speci
 ## Automatic Z
 
 With the stereoscopic sensor, the [AUTO\_Z](../../ordenes/z/z-automatica.md) command and the **Automatic Z** button on the sensor toolbar enable the calculation of the cursor Z by image matching of the two images, without a loaded digital terrain model.
+
+The first time you open a model with the stereoscopic sensor, Digi3D.AI uses image matching to search for a [terrain point](../../ordenes/i/ir-a-punto-origen.md) close to the model origin and, if the search finds one, moves the cursor to the point found.
