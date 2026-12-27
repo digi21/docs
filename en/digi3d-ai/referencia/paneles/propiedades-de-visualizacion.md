@@ -1,6 +1,6 @@
 # Display properties
 <!-- id: propiedades-de-visualizacion -->
-<!-- origen: 040ed21bdaf9ffcecf38c9315a4afa3148a90785 -->
+<!-- origen: c5aac934a0baaf1187264725df2b6e7d1f65fabf -->
 
 ![Display properties pane](../../../images/panel-propiedades-de-visualizacion.png)
 

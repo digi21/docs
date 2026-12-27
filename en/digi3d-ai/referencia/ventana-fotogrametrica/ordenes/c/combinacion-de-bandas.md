@@ -1,6 +1,6 @@
 # BAND\_COMBINATION
 <!-- id: combinacion-de-bandas -->
-<!-- origen: ad5e48a952260dbba4795936c8537d4e7d1e95e1 -->
+<!-- origen: 95443aaf65d0b7c5eeff789763ce98b5781117cc -->
 
 Changes the band combination drawn for the images of the photogrammetric window. The combinations are those of the [Bands](/digi3d-ai/referencia/paneles/propiedades-de-visualizacion.md#bands) section of the **Display properties** pane.
 
