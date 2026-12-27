@@ -1,6 +1,6 @@
 # Lot Of Points
 <!-- id: lot-of-points -->
-<!-- origen: bbc9c3136fcf3fec2a6e031814ffd11d952a3681 -->
+<!-- origen: 1cda914abb0a1078790f560be6e44695f7c089d1 -->
 
 ![Lot Of Points icon](../images/lot-of-points-icono.png){width=128}
 
@@ -8,7 +8,7 @@
 
 Start in the **Layers** panel, where you can open local files and clouds published on Azure with [Lot Of Points Studio](../lot-of-points-studio/README.md). After opening clouds, you can adjust how points are displayed, zoom to an area of interest or save a view to return to it. The [introduction](introduccion.md) explains how to open clouds, adjust their display and save views, and introduces navigation, measurement and editing tools.
 
-To correct a cloud, select a region or use the points selected by a command and apply Delete, Classify or Isolate. Lot Of Points saves edits separately from the original, supports undo, and can export the edited original of a local cloud to a new LAS file (a point cloud interchange format). Edits to remote clouds are stored on the user's computer.
+To correct a cloud, select a region or use the points selected by a command and apply Delete, Classify or Isolate. Lot Of Points saves edits separately from the original and supports undo. [**Export cloud**](introduccion.md#export-cloud) writes the cloud with its edits to a LAS, LAZ or E57 file (point cloud interchange formats), also if the cloud is remote and its catalog allows exporting it. Edits to remote clouds are stored on the user's computer.
 
 [Tile-based commands](algoritmos/README.md) can query clouds, change classifications or delete points. Each command chooses the clouds and can also process hidden ones. The [extension manager](gestor-de-extensiones.md) lets you enable installed commands.
 
