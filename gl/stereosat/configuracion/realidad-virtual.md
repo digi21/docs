@@ -1,6 +1,6 @@
 # Realidade virtual
 <!-- id: stereosat.config.realidad-virtual -->
-<!-- origen: 140d1011073bf7a16b36b401468a48b60f0c732e -->
+<!-- origen: 60665b3851d25e215210bf7b1a94d76c97ac4ae3 -->
 
 A sección «Realidade virtual» axusta a xanela que mostra o comando [«Xanela de
 RV»](../pestana-inicio/vision-estereoscopica.md) (RV, realidade virtual) nas lentes de realidade virtual. A
@@ -13,8 +13,8 @@ xanela é plana e queda fixa na habitación.
 | «Passthrough» | Activado ou desactivado | Activado | Mostra a habitación arredor da xanela |
 
 «Passthrough» (ver o contorno real a través das lentes) funciona se as lentes e o seu contorno de execución de
-OpenXR (o estándar de Khronos para realidade virtual) o ofrecen. Se as últimas lentes usadas non o ofrecen,
-a descrición da opción indícao.
+OpenXR (o estándar de Khronos para realidade virtual) o ofrecen. Se as últimas lentes usadas non o ofrecen, a
+descrición da opción indícao. Unhas lentes Meta Quest conectadas con Link non ofrecen passthrough a StereoSat.
 
 Os cambios aplícanse tamén a unha sesión en marcha. Para volver colocar a xanela diante da túa cabeza, usa
 «Recentrar a xanela de RV».

@@ -1,6 +1,6 @@
 # Erste Schritte
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Diese Seite erklärt die grundlegenden Schritte: ein Beispielmodell öffnen, es stereoskopisch betrachten,
 sich darin bewegen und die Geländehöhe ablesen. Ein Stereopaar, auch Modell genannt, besteht aus zwei Bildern
@@ -33,7 +33,8 @@ Nach der Installation von StereoSat ist die Anordnung „Monoskopisch“ eingest
 1. Klicken Sie auf die Schaltfläche „Einstellungen“ (das Zahnrad in der Titelleiste).
 2. Wählen Sie den Abschnitt [„Stereoskopie“](configuracion/estereoscopia.md).
 3. Wählen Sie unter „Anordnung“ die zu Ihrer Ausrüstung passende Option. Mit einer rot-cyanfarbenen
-   Anaglyphenbrille wählen Sie „Anaglyphe“.
+   Anaglyphenbrille wählen Sie „Anaglyphe“. Mit einem 3D-Monitor, der den 3D-Anzeigemodus von Windows
+   unterstützt, wählen Sie [„Quad-buffer“](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat übernimmt die Änderung sofort. Eine Anaglyphe enthält beide Ansichten in unterschiedlichen Farben.
 Die Brille sorgt dafür, dass jedes Auge die für es bestimmte Ansicht sieht.

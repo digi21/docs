@@ -47,9 +47,10 @@ que de alto; si no, StereoSat muestra un aviso. El monitor se elige en
 
 Con unas gafas de realidad virtual (RV) con un entorno de ejecución de OpenXR (el estándar de Khronos para
 realidad virtual), «Ventana de RV» muestra el par en una ventana plana fija en la habitación, que se ve en
-relieve.
+relieve. Por ejemplo, puedes usar unas Meta Quest conectadas al ordenador con Link.
 
-1. Conecta las gafas de realidad virtual y abre el software de su fabricante.
+1. Conecta las gafas de realidad virtual y abre el software de su fabricante. Con unas Meta Quest, inicia Link
+   en las gafas.
 2. Pulsa «Ventana de RV».
 3. Maneja StereoSat con el ratón y el teclado en la ventana principal.
 4. Pulsa «Ventana de RV» de nuevo para finalizar la sesión de realidad virtual.

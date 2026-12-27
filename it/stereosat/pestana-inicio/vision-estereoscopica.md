@@ -1,6 +1,6 @@
 # Gruppo «Visione stereoscopica»
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 Il gruppo «Visione stereoscopica», a destra nella scheda «Home», contiene i controlli della marca centrale, degli occhiali
 stereoscopici e della finestra di realtà virtuale. La disposizione delle immagini nella finestra principale si sceglie in
@@ -47,10 +47,11 @@ dell'altezza; altrimenti StereoSat mostra un avviso. Il monitor si sceglie in
 ## Finestra VR
 
 Con un visore di realtà virtuale (VR) dotato di un ambiente di esecuzione OpenXR (lo standard di Khronos per
-la realtà virtuale), «Finestra VR» mostra la coppia in una finestra piana fissa nella stanza, visibile
-in rilievo.
+la realtà virtuale), «Finestra VR» mostra la coppia in una finestra piana fissa nella stanza, visibile in
+rilievo. Ad esempio, puoi usare un visore Meta Quest collegato al computer con Link.
 
-1. Collega il visore di realtà virtuale e apri il software del produttore.
+1. Collega il visore di realtà virtuale e apri il software del produttore. Con un visore Meta Quest, avvia
+   Link nel visore.
 2. Premi «Finestra VR».
 3. Usa StereoSat con il mouse e la tastiera nella finestra principale.
 4. Premi di nuovo «Finestra VR» per terminare la sessione di realtà virtuale.

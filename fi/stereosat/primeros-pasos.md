@@ -1,6 +1,6 @@
 # Aloittaminen
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Tällä sivulla käydään läpi perusasiat: esimerkkimallin avaaminen, katselu stereona, mallissa liikkuminen ja
 maaston korkeuden lukeminen. Stereokuvapari eli malli koostuu kahdesta samasta
@@ -33,7 +33,8 @@ Asennuksen jälkeen StereoSatin asettelu on ”Monoskooppinen”, joka näyttä�
 1. Paina painiketta ”Asetukset” (otsikkorivin hammasratas).
 2. Valitse osio [”Stereoskopia”](configuracion/estereoscopia.md).
 3. Valitse kohdasta ”Asettelu” laitteistollesi sopiva vaihtoehto. Jos käytössä on punasyaaniset anaglyfilasit,
-   valitse ”Anaglyfi”.
+   valitse ”Anaglyfi”. Jos käytössä on Windowsin 3D-näyttötilaa tukeva 3D-näyttö, valitse
+   [”Quad-buffer”](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat ottaa muutoksen heti käyttöön. Anaglyfi yhdistää molemmat näkymät samaan kuvaan eri väreillä,
 ja lasit välittävät kummallekin silmälle sen oman näkymän.

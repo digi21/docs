@@ -1,6 +1,6 @@
 # Primi passi
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Questa pagina descrive le operazioni di base: aprire un modello di esempio, visualizzarlo in stereo, spostarti al suo interno e
 leggere la quota del terreno. Una coppia stereoscopica, detta anche modello, è costituita da due immagini dello stesso
@@ -33,7 +33,8 @@ Dopo l'installazione di StereoSat, la disposizione è «Monoscopica», che mostr
 1. Premi il pulsante «Impostazioni» (l'ingranaggio nella barra del titolo).
 2. Seleziona la sezione [«Stereoscopia»](configuracion/estereoscopia.md).
 3. In «Disposizione», scegli l'opzione adatta alla tua attrezzatura. Se usi occhiali anaglifici rossi e ciano,
-   scegli «Anaglifo».
+   scegli «Anaglifo». Con un monitor 3D compatibile con la modalità schermo 3D di Windows, scegli
+   [«Quad-buffer»](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat applica subito la modifica. L'anaglifo è un'immagine che contiene le due viste in colori
 diversi, e gli occhiali fanno arrivare a ciascun occhio la vista corrispondente.

@@ -1,6 +1,6 @@
 # Primers passos
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Aquesta pàgina explica el recorregut bàsic: obrir un model d'exemple, veure'l en estèreo, moure-t'hi i
 llegir l'alçada del terreny. Un parell estereoscòpic, també anomenat model, són dues imatges del mateix
@@ -33,7 +33,8 @@ En instal·lar StereoSat, la disposició és «Monoscòpica», que mostra una so
 1. Prem el botó «Configuració» (l'engranatge de la barra de títol).
 2. Selecciona la secció [«Estereoscòpia»](configuracion/estereoscopia.md).
 3. Tria a «Disposició» l'opció que correspon al teu equip. Amb unes ulleres anàglif vermell i cian,
-   tria «Anàglif».
+   tria «Anàglif». Amb un monitor 3D compatible amb el mode de pantalla 3D del Windows, tria
+   [«Quad-buffer»](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat aplica el canvi al moment. L'anàglif és una imatge que conté les dues vistes en colors
 diferents, i les ulleres fan arribar a cada ull la seva.

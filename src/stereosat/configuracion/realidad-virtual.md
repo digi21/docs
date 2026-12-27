@@ -13,7 +13,7 @@ ventana es plana y queda fija en la habitación.
 
 «Passthrough» (ver el entorno real a través de las gafas) funciona si las gafas y su entorno de ejecución de
 OpenXR (el estándar de Khronos para realidad virtual) lo ofrecen. Si las últimas gafas usadas no lo ofrecen,
-la descripción de la opción lo indica.
+la descripción de la opción lo indica. Unas Meta Quest conectadas con Link no ofrecen passthrough a StereoSat.
 
 Los cambios se aplican también a una sesión en marcha. Para recolocar la ventana delante de tu cabeza, usa
 «Recentrar la ventana de RV».

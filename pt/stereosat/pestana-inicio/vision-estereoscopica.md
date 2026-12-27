@@ -1,6 +1,6 @@
 # Grupo «Visão estereoscópica»
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 O grupo «Visão estereoscópica», à direita do separador «Início», inclui os controlos da marca central,
 dos óculos estereoscópicos e da janela de realidade virtual. A disposição das imagens na janela principal escolhe-se em
@@ -47,10 +47,11 @@ da altura; caso contrário, o StereoSat mostra um aviso. O monitor escolhe-se em
 ## Janela de RV
 
 Com uns óculos de realidade virtual (RV) com um ambiente de execução de OpenXR (a norma da Khronos para
-realidade virtual), «Janela de RV» mostra o par numa janela plana fixa na divisão, onde se vê
-em relevo.
+realidade virtual), «Janela de RV» mostra o par numa janela plana fixa na divisão, onde se vê em relevo. Por
+exemplo, pode utilizar uns óculos Meta Quest ligados ao computador com Link.
 
-1. Ligue os óculos de realidade virtual e abra o software do fabricante.
+1. Ligue os óculos de realidade virtual e abra o software do fabricante. Com uns óculos Meta Quest, inicie o
+   Link nos óculos.
 2. Prima «Janela de RV».
 3. Utilize o StereoSat com o rato e o teclado na janela principal.
 4. Prima novamente «Janela de RV» para terminar a sessão de realidade virtual.

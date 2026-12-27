@@ -1,6 +1,6 @@
 # Stéréoscopie
 <!-- id: stereosat.config.estereoscopia -->
-<!-- origen: 8b5f4755f6a0ab695d3bfcc155cb879c1f896c49 -->
+<!-- origen: 374274d236675740a0149e797f861d79cf2936e0 -->
 
 La section « Stéréoscopie » permet de choisir comment la fenêtre principale affiche les deux images d'une
 paire (une paire comprend deux images du même terrain, une pour chaque œil).
@@ -16,10 +16,25 @@ Choisissez une option dans « Disposition ».
 | « Stéréoscope » | Celle de l'œil gauche dans la moitié gauche et celle de l'œil droit dans la moitié droite, sans compression |
 | « Division verticale » | Celle de l'œil gauche dans la partie inférieure et celle de l'œil droit dans la partie supérieure |
 | « Anaglyphe » | Les deux dans toute la zone d'affichage, chacune dans ses canaux de couleur ; à regarder avec des lunettes anaglyphes rouge et cyan |
+| « Quad-buffer » | Les deux dans toute la zone d'affichage, avec toutes leurs couleurs ; la carte graphique transmet chaque image à l'œil correspondant sur un moniteur 3D |
 
 La disposition s'applique immédiatement et sera utilisée au démarrage de StereoSat. Tant que la fenêtre
 [« Stéréo SBS »](../pestana-inicio/vision-estereoscopica.md) (lunettes côte à côte) est ouverte, la fenêtre
 principale affiche une seule image.
+
+## Quad-buffer
+
+Avec « Quad-buffer », la carte graphique envoie au moniteur 3D une image pour chaque œil, sans comprimer
+les images ni modifier leurs couleurs. Il vous faut une carte graphique, un pilote et un moniteur
+compatibles avec le mode d'affichage 3D de Windows, ainsi que les lunettes du moniteur.
+
+1. Ouvrez les Paramètres de Windows et allez dans « Système » > « Affichage ».
+2. Activez le mode d'affichage 3D (3D display mode). Si l'option est absente, la carte graphique, le pilote ou
+   le moniteur n'est pas compatible avec le mode d'affichage 3D de Windows.
+3. Dans StereoSat, choisissez « Quad-buffer » dans « Disposition ».
+
+Si vous désactivez le mode d'affichage 3D, StereoSat affiche une seule image et la section « Stéréoscopie » en
+indique la raison. Quand vous réactivez le mode d'affichage 3D, StereoSat revient à la stéréo sans redémarrer.
 
 ## Nord dans la moitié supérieure
 

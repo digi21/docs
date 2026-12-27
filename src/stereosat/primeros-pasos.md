@@ -32,7 +32,8 @@ Al instalar StereoSat, la disposición es «Monoscópica», que muestra una sola
 1. Pulsa el botón «Configuración» (el engranaje de la barra de título).
 2. Selecciona la sección [«Estereoscopía»](configuracion/estereoscopia.md).
 3. Elige en «Disposición» la opción que corresponde a tu equipo. Con unas gafas anaglifo rojo y cian,
-   elige «Anaglifo».
+   elige «Anaglifo». Con un monitor 3D compatible con el modo de pantalla 3D de Windows, elige
+   [«Quad-buffer»](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat aplica el cambio en el momento. El anaglifo es una imagen que contiene las dos vistas en colores
 distintos, y las gafas entregan a cada ojo la suya.

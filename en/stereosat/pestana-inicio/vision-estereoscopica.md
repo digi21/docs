@@ -1,6 +1,6 @@
 # “Stereo viewing” group
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 The “Stereo viewing” group, on the right of the “Home” tab, contains controls for the central mark, stereo
 glasses, and the virtual reality window. Choose the image layout in the main window under
@@ -46,10 +46,12 @@ as it is tall; otherwise, StereoSat shows a warning. Choose the monitor under
 
 ## VR window
 
-With a virtual reality (VR) headset and an OpenXR runtime (the Khronos standard for
-virtual reality), “VR window” displays the pair with depth in a flat window fixed in place in the room.
+With a virtual reality (VR) headset and an OpenXR runtime (the Khronos standard for virtual reality), “VR
+window” displays the pair with depth in a flat window fixed in place in the room. For example, you can use a
+Meta Quest headset connected to the computer with Link.
 
-1. Connect the VR headset and open its manufacturer's software.
+1. Connect the VR headset and open its manufacturer's software. With a Meta Quest headset, start Link in the
+   headset.
 2. Click “VR window”.
 3. Control StereoSat using the mouse and keyboard in the main window.
 4. Click “VR window” again to end the virtual reality session.

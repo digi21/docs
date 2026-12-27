@@ -1,6 +1,6 @@
 # Premiers pas
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Cette page présente les opérations de base : ouvrir un modèle d'exemple, le voir en stéréo, vous y déplacer et
 lire la hauteur du terrain. Une paire stéréoscopique, également appelée modèle, se compose de deux images du même
@@ -33,7 +33,8 @@ Pour ouvrir vos propres images, consultez [Ouvrir des images](abrir-imagenes.md)
 1. Cliquez sur le bouton « Paramètres » (l'engrenage de la barre de titre).
 2. Sélectionnez la section [« Stéréoscopie »](configuracion/estereoscopia.md).
 3. Dans « Disposition », choisissez l'option qui correspond à votre équipement. Avec des lunettes anaglyphes rouge et cyan,
-   choisissez « Anaglyphe ».
+   choisissez « Anaglyphe ». Avec un moniteur 3D compatible avec le mode d'affichage 3D de Windows, choisissez
+   [« Quad-buffer »](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat applique immédiatement le changement. Un anaglyphe est une image qui contient les deux vues dans des couleurs
 différentes, et les lunettes permettent à chaque œil de voir celle qui lui est destinée.

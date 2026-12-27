@@ -1,6 +1,6 @@
 # Grup «Visió estereoscòpica»
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 El grup «Visió estereoscòpica», a la dreta de la pestanya «Inici», conté els controls de la marca central,
 de les ulleres estereoscòpiques i de la finestra de realitat virtual. La disposició de les imatges a la finestra principal es tria a
@@ -48,9 +48,10 @@ que d'alçada; si no, StereoSat mostra un avís. El monitor es tria a
 
 Amb unes ulleres de realitat virtual (RV) amb un entorn d'execució d'OpenXR (l'estàndard de Khronos per a
 realitat virtual), «Finestra d'RV» mostra el parell en una finestra plana fixa a l'habitació, que es veu en
-relleu.
+relleu. Per exemple, pots fer servir unes ulleres Meta Quest connectades a l'ordinador amb Link.
 
-1. Connecta les ulleres de realitat virtual i obre el programari del fabricant.
+1. Connecta les ulleres de realitat virtual i obre el programari del fabricant. Amb unes ulleres Meta Quest,
+   inicia Link a les ulleres.
 2. Prem «Finestra d'RV».
 3. Fes servir StereoSat amb el ratolí i el teclat a la finestra principal.
 4. Torna a prémer «Finestra d'RV» per finalitzar la sessió de realitat virtual.

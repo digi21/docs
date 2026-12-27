@@ -1,6 +1,6 @@
 # Kom igång
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 Den här sidan går igenom grunderna: öppna en exempelmodell, visa den i stereo, förflytta dig i den och
 läsa av terrängens höjd. Ett stereopar, även kallat en modell, består av två bilder av samma
@@ -33,7 +33,8 @@ När StereoSat installeras är layouten ”Monoskopisk”, som visar en enda bil
 1. Klicka på knappen ”Inställningar” (kugghjulet i namnlisten).
 2. Välj avsnittet [”Stereoskopi”](configuracion/estereoscopia.md).
 3. Välj det alternativ under ”Layout” som passar din utrustning. Om du har anaglyfglasögon med rött och cyan
-   väljer du ”Anaglyf”.
+   väljer du ”Anaglyf”. Om du har en 3D-skärm som stöder Windows 3D-visningsläge väljer du
+   [”Quad-buffer”](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat tillämpar ändringen direkt. En anaglyf är en bild som innehåller båda vyerna i olika
 färger, och glasögonen ser till att varje öga ser sin vy.

@@ -1,6 +1,6 @@
 # Errealitate birtuala
 <!-- id: stereosat.config.realidad-virtual -->
-<!-- origen: 140d1011073bf7a16b36b401468a48b60f0c732e -->
+<!-- origen: 60665b3851d25e215210bf7b1a94d76c97ac4ae3 -->
 
 «Errealitate birtuala» atalak [«VR leihoa»](../pestana-inicio/vision-estereoscopica.md) komandoak errealitate
 birtualeko betaurrekoetan erakusten duen leihoa doitzen du (VR, errealitate birtuala). Leihoa laua da eta
@@ -14,7 +14,8 @@ gelan finko geratzen da.
 
 «Passthrough» aukerak (betaurrekoen bidez benetako ingurunea ikusteak) funtzionatzeko, betaurrekoek eta haien
 OpenXR exekuzio-inguruneak (Khronos-en errealitate birtualerako estandarrak) aukera hori eskaini behar dute.
-Erabilitako azken betaurrekoek eskaintzen ez badute, aukeraren deskribapenak hala adierazten du.
+Erabilitako azken betaurrekoek eskaintzen ez badute, aukeraren deskribapenak hala adierazten du. Link bidez
+konektatutako Meta Quest betaurrekoek ez diote passthrough aukerarik eskaintzen StereoSati.
 
 Aldaketak abian dagoen saioan ere aplikatzen dira. Leihoa berriro buruaren aurrean kokatzeko, erabili
 «Birzentratu VR leihoa».

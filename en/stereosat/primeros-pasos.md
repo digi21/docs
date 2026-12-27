@@ -1,6 +1,6 @@
 # Getting started
 <!-- id: stereosat.getting-started -->
-<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
+<!-- origen: db3826447bd880e3247c2f125203eb395f09aa57 -->
 
 This page walks you through the basics: opening a sample model, viewing it in stereo, navigating it, and
 reading the terrain height. A stereo pair, also called a model, consists of two images of the same
@@ -33,7 +33,8 @@ When you first install StereoSat, the layout is “Monoscopic”, which displays
 1. Click the “Settings” button (the gear in the title bar).
 2. Select the [“Stereoscopy”](configuracion/estereoscopia.md) section.
 3. Under “Layout”, choose the option for your equipment. For red and cyan anaglyph glasses,
-   choose “Anaglyph”.
+   choose “Anaglyph”. For a 3D monitor that supports the Windows 3D display mode, choose
+   [“Quad-buffer”](configuracion/estereoscopia.md#quad-buffer).
 
 StereoSat applies the change immediately. An anaglyph is an image that contains both views in different
 colors, and the glasses deliver the appropriate view to each eye.

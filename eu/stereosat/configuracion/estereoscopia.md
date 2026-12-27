@@ -1,6 +1,6 @@
 # Estereoskopia
 <!-- id: stereosat.config.estereoscopia -->
-<!-- origen: 8b5f4755f6a0ab695d3bfcc155cb879c1f896c49 -->
+<!-- origen: 374274d236675740a0149e797f861d79cf2936e0 -->
 
 «Estereoskopia» atalak leiho nagusiak bikote bateko bi irudiak nola marrazten dituen aukeratzen du
 (bikote bat lurzoru beraren bi irudi dira, bana begi bakoitzerako).
@@ -16,10 +16,26 @@ Aukeratu aukera bat «Antolamendua» eremuan.
 | «Estereoskopioa» | Ezkerreko begiarena ezkerreko erdian eta eskuinekoarena eskuineko erdian, konpresiorik gabe |
 | «Banaketa bertikala» | Ezkerreko begiarena beheko zerrendan eta eskuinekoarena goiko zerrendan |
 | «Anaglifoa» | Biak irudi-eremu osoan, bakoitza bere kolore-kanaletan; anaglifo-betaurreko gorri eta zianekin ikusten da |
+| «Quad-buffer» | Biak irudi-eremu osoan, kolore guztiekin; txartel grafikoak irudi bakoitza dagokion begiari bidaltzen dio 3D monitore batean |
 
 Antolamendua berehala aplikatzen da, eta StereoSat abiaraztean erabiltzen den antolamendua da.
 [«SBS estereoa»](../pestana-inicio/vision-estereoscopica.md) leihoa (alboz alboko betaurrekoak) irekita
 dagoen bitartean, leiho nagusiak irudi bakarra erakusten du.
+
+## Quad-buffer
+
+«Quad-buffer» erabiliz, txartel grafikoak begi bakoitzerako irudi bana bidaltzen dio 3D monitoreari,
+irudiak konprimitu edo koloreak aldatu gabe. Windowsen 3D pantaila-moduarekin bateragarriak diren
+txartel grafikoa, kontrolatzailea eta monitorea behar dituzu, baita monitorearen betaurrekoak ere.
+
+1. Ireki Windowsen Ezarpenak eta joan «Sistema» > «Pantaila» atalera.
+2. Aktibatu 3D pantaila-modua (3D display mode). Aukera agertzen ez bada, txartel grafikoa, kontrolatzailea
+   edo monitorea ez da bateragarria Windowsen 3D pantaila-moduarekin.
+3. StereoSat-en, aukeratu «Quad-buffer» «Antolamendua» eremuan.
+
+3D pantaila-modua desaktibatzen baduzu, StereoSat-ek irudi bakarra erakusten du, eta «Estereoskopia» atalak
+arrazoia adierazten du. 3D pantaila-modua berriro aktibatzen duzunean, StereoSat estereora itzultzen da,
+berrabiarazi beharrik gabe.
 
 ## Iparraldea goiko erdian
 

@@ -1,6 +1,6 @@
 # Groupe « Vision stéréo »
 <!-- id: stereosat.group.stereo-viewing -->
-<!-- origen: 4c776b18830a0f3b08e5cc8bb98e894c247cc768 -->
+<!-- origen: 9f0f746daf1211af3a1984c07d5663a2af75835f -->
 
 Le groupe « Vision stéréo », à droite de l'onglet « Accueil », regroupe les commandes du repère central, des lunettes
 stéréoscopiques et de la fenêtre de réalité virtuelle. La disposition des images dans la fenêtre principale se choisit
@@ -46,11 +46,13 @@ fois plus large que haut ; sinon, StereoSat affiche un avertissement. Le moniteu
 
 ## Fenêtre RV
 
-Avec un casque de réalité virtuelle (RV) disposant d'un environnement d'exécution OpenXR (le standard de Khronos pour la
-réalité virtuelle), « Fenêtre RV » affiche la paire dans une fenêtre plane fixe dans la pièce, où elle
-apparaît en relief.
+Avec un casque de réalité virtuelle (RV) disposant d'un environnement d'exécution OpenXR (le standard de
+Khronos pour la réalité virtuelle), « Fenêtre RV » affiche la paire dans une fenêtre plane fixe dans la pièce,
+où elle apparaît en relief. Vous pouvez par exemple utiliser un casque Meta Quest connecté à l'ordinateur avec
+Link.
 
-1. Connectez le casque de réalité virtuelle et ouvrez le logiciel de son fabricant.
+1. Connectez le casque de réalité virtuelle et ouvrez le logiciel de son fabricant. Avec un casque Meta Quest,
+   lancez Link dans le casque.
 2. Cliquez sur « Fenêtre RV ».
 3. Utilisez StereoSat avec la souris et le clavier dans la fenêtre principale.
 4. Cliquez à nouveau sur « Fenêtre RV » pour terminer la session de réalité virtuelle.
