@@ -1,6 +1,6 @@
 # Programming
 <!-- id: lot-of-points-programacion -->
-<!-- origen: 2dbf577c9baab5f90e6ac20dd6f282ebdd1f6041 -->
+<!-- origen: 8070e05c6c391458c8a35ce873a79cc657dfc85b -->
 
 Lot Of Points lets you add C, C++ and Python commands through its software development kit (SDK). Each command can query open clouds, ask the user for a point, select points, process clouds by tiles and load a GeoPackage as layers. Each command runs on its own thread, with navigation remaining available while it waits for a response.
 

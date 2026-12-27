@@ -1,6 +1,6 @@
 # Extension manager
 <!-- id: lot-of-points-gestor-de-extensiones -->
-<!-- origen: a754f07a7e37deeeb04fb2a8d24f6342d280f3ea -->
+<!-- origen: 0432099878677ebcd5a1fb776833ce98fa5d0f1d -->
 
 Extensions add commands to Lot Of Points through dynamic-link libraries (DLLs) or Python files. A command can request points, select points or [process clouds by tiles](algoritmos/README.md). The manager lets you enable or disable each extension and its commands.
 

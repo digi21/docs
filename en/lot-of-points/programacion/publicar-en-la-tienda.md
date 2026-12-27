@@ -1,6 +1,6 @@
 # Publish in the extension store
 <!-- id: lot-of-points-publicar-en-la-tienda -->
-<!-- origen: 82bffd80238d610419ad88bfc4853239abb7b539 -->
+<!-- origen: bce59cd563d14475cd7dc3ed651b012d570e7ad8 -->
 
 The lotofpoints.xyz extension store distributes Lot Of Points commands written in C, C++, Python or .NET. Users install extensions from **Settings** > **Store** (see the [extension manager](../gestor-de-extensiones.md)). Digi21 approves each developer and reviews each version before publishing, because extension code runs on the user's computer with the same permissions as Lot Of Points.
 

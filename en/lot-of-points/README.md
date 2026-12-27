@@ -1,6 +1,6 @@
 # Lot Of Points
 <!-- id: lot-of-points -->
-<!-- origen: 6a839c8b7a046b7a2313220d37c8a30a336c9556 -->
+<!-- origen: bbc9c3136fcf3fec2a6e031814ffd11d952a3681 -->
 
 ![Lot Of Points icon](../images/lot-of-points-icono.png){width=128}
 
