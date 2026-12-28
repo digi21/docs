@@ -2,7 +2,7 @@
 <!-- id: lot-of-points-publicar-en-la-tienda -->
 
 La tienda de extensiones de lotofpoints.xyz distribuye comandos de Lot Of Points escritos en C, C++, Python o .NET.
-El usuario instala las extensiones desde **Configuración** > **Tienda** (consulta el
+El usuario instala las extensiones desde el panel **Tienda** de Lot Of Points (consulta el
 [gestor de extensiones](../gestor-de-extensiones.md)). Digi21 aprueba a cada desarrollador y revisa cada versión
 antes de publicarla, porque el código de una extensión se ejecuta en el equipo del usuario con los mismos permisos
 que Lot Of Points.
@@ -27,8 +27,8 @@ Crea la extensión en el portal de desarrolladores con:
 - la descripción y las instrucciones en Markdown, un formato de texto con marcas para indicar títulos, listas y enlaces. La ficha pública muestra como texto el HTML (lenguaje de marcado
   de hipertexto) incrustado y solo muestra las imágenes que subes desde la página de la extensión;
 - el icono: una imagen cuadrada de al menos 96 × 96 píxeles y hasta 5 MiB, en PNG (Portable Network Graphics), JPEG (Joint
-  Photographic Experts Group), GIF (Graphics Interchange Format) o WebP. Se recomiendan 256 × 256 píxeles: la página **Tienda**
-  de Lot Of Points muestra el icono a 48 × 48 píxeles y la ficha de lotofpoints.xyz a 96 × 96.
+  Photographic Experts Group), GIF (Graphics Interchange Format) o WebP. Se recomiendan 256 × 256 píxeles: la lista del
+  panel **Tienda** de Lot Of Points muestra el icono a 40 × 40 píxeles y la ficha de lotofpoints.xyz a 96 × 96.
 
 Para mostrar una imagen en la descripción, las instrucciones o las novedades, súbela desde la página de la extensión y
 pega en el campo que estés editando la línea de Markdown que aparece después de subir la imagen, con la forma `![texto alternativo](dirección de la imagen)`.

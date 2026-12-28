@@ -21,4 +21,4 @@ Esta orden no admite parámetros.
 | Extensión | Digi3D.CommonCommands.dll |
 | Implementación | Nativa |
 | Variables relacionadas | No tiene variables relacionadas |
-| Órdenes relacionadas | No tiene órdenes relacionadas |
+| Órdenes relacionadas | [Z\_AUTOMATICA](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/z/z-automatica.md), que no cambia la Z mientras está bloqueada |

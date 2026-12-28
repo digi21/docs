@@ -16,7 +16,7 @@ Si al cargar en Digi3D.AI una imagen TIFF el programa detecta que esta no está 
 Si al cargar en Digi3D.AI una imagen TIFF el programa detecta que está teselada pero no tiene niveles piramidales, la imagen ya es compatible y Digi3D.AI no pregunta si convertirla. Muestra el cuadro «Imagen compatible pero sin niveles piramidales», que ofrece generar los niveles piramidales:
 
 * Si la imagen es un archivo TIFF local (`.tif` o `.tiff`) formado por un solo archivo, de 8 o 16 bits por muestra (sin JPEG de 12 bits), con teselas cuadradas de ancho par y con las muestras de cada píxel juntas, Digi3D.AI la reescribe como un COG (*Cloud Optimized GeoTIFF*, GeoTIFF optimizado para la nube) con los niveles piramidales dentro del mismo archivo, con el nombre original. Copia sin recomprimir las teselas del nivel completo y genera los niveles reducidos con la compresión del nivel completo (con calidad 75 si es JPEG). Digi3D.AI conserva el archivo original en la misma carpeta con el primer sufijo libre `__0`, `__1`… añadido al nombre completo (por ejemplo, `foto.tif__0`).
-* Si la imagen no cumple esos requisitos, o no es un archivo TIFF, Digi3D.AI genera los niveles piramidales en archivos separados (`.tif_2`, `.tif_4`…).
+* Si la imagen no cumple esos requisitos, o no es un archivo TIFF, Digi3D.AI genera los niveles piramidales en archivos separados, con el nombre completo de la imagen seguido de `_` y el nivel (`foto.tif_2`, `foto.tif_4`…).
 
 Digi3D.AI abre sin modificarla una imagen TIFF teselada que ya tiene niveles piramidales internos, aunque no sea un COG.
 
@@ -66,7 +66,7 @@ Selecciona aquí el nivel piramidal máximo a crear: 1, 2, 4, 8... hasta 8192. C
 
 ## Comprimir en JPEG
 
-Selecciona esta opción si quieres que el programa comprima la imagen generada en formato JPEG. Por defecto está desactivada. La compresión se aplica a la imagen teselada, al nivel 2 del archivo .pyr y a los archivos TIFF de cada nivel piramidal; los niveles 4 y siguientes del archivo .pyr se guardan sin comprimir.\
+Selecciona esta opción si quieres que el programa comprima la imagen generada en formato JPEG. Por defecto está desactivada. La compresión se aplica a la imagen teselada y a los niveles piramidales externos: los del archivo .pyr y los archivos TIFF de cada nivel. Con 16 bits por muestra, los niveles piramidales externos se guardan sin comprimir.\
 Con **Comprimir en JPEG** y la opción de niveles piramidales autocontenidos activadas, el programa comprime con JPEG y la calidad indicada todos los niveles reducidos de la imagen, si la imagen tiene 8 bits por muestra; con 16 bits por muestra, guarda los niveles reducidos sin comprimir. En una imagen que ya estaba teselada, el programa copia las teselas del nivel completo sin recomprimirlas.\
 No es habitual seleccionar esta opción pues Digi3D.AI genera y carga archivos BigTIFF que no tienen limitación en el tamaño.
 
@@ -102,7 +102,9 @@ Si la conversión a COG falla o la cancelas, el programa restaura el nombre inic
 Este desplegable indica cómo se crean los niveles piramidales externos. El formato elegido se usa cuando la opción de niveles autocontenidos está desactivada o cuando el programa no puede convertir una imagen teselada a COG:
 
 * **Crear un archivo .pyr** (opción por defecto): un único archivo con el nombre de la imagen y la extensión .pyr, por ejemplo `foto.pyr`.
-* **Crear un archivo TIFF por cada nivel piramidal**: un archivo por nivel, con el nombre de la imagen y la extensión `.tif_` seguida del nivel, por ejemplo `foto.tif_2`, `foto.tif_4`...
+* **Crear un archivo TIFF por cada nivel piramidal**: un archivo por nivel, con el nombre completo de la imagen, incluida su extensión, seguido de `_` y el nivel. Por ejemplo, los niveles de `foto.tif` son `foto.tif_2`, `foto.tif_4`..., y los de `foto.tiff`, `foto.tiff_2`, `foto.tiff_4`...
+
+Si el programa no puede escribir un nivel, borra el archivo incompleto y escribe un mensaje de error en la ventana de resultados.
 
 ## Hilos de ejecución
 

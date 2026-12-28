@@ -49,6 +49,24 @@ T1 0.0001
 T2 -0.0002
 ```
 
+## Aviso sobre el signo de T2
+
+Según nuestras mediciones, el signo de un término de la fórmula de distorsión que publica Pix4D, el que multiplica a `T2`, es incorrecto. Digi3D.AI aplica la fórmula tal como la publica Pix4D. La diferencia entre las posiciones de imagen calculadas con la fórmula publicada y con el signo corregido depende del valor de `T2`: en algunas cámaras es menor que un píxel y en otras alcanza decenas de píxeles en los bordes de la imagen y produce paralaje vertical.
+
+Si la diferencia máxima es de 1,5 píxeles o más, Digi3D.AI muestra un aviso con esa diferencia al abrir un modelo (`.d3d`) o un proyecto (`.d3dprj`) que usa esa cámara, y ofrece crear un archivo de cámara de Digi3D (`.cam`) con el signo corregido:
+
+* **Sí**: crea el archivo `*_digi3d.cam` en la carpeta del archivo de Pix4D y lo asigna como archivo de cámara al modelo, o a los modelos del proyecto que usan esa cámara. El archivo de Pix4D no se modifica.
+* **No**: usa la cámara de Pix4D. Digi3D.AI no vuelve a preguntar por esa cámara hasta que reinicies el programa.
+* **No volver a preguntar para esta cámara**: si respondes **No** con esta casilla activada, Digi3D.AI no vuelve a mostrar el aviso con esa cámara.
+
+> Si ya has empezado a medir, lo dibujado cerca de los bordes de las imágenes con la cámara de Pix4D se verá desplazado respecto a la imagen al usar la cámara corregida.
+
+Para volver a usar la cámara de Pix4D en un modelo, crea de nuevo el modelo con el archivo `*_pix4d_calibrated_internal_camera_parameters.cam`, o abre su `.d3d` con un editor de texto y escribe en los elementos `camera` y `cameraD` la ruta del archivo `*_pix4d_calibrated_internal_camera_parameters.cam`. Si Digi3D.AI muestra el aviso al abrir el modelo, responde **No** con la casilla **No volver a preguntar para esta cámara** activada.
+
+Un modelo que estaba abierto cuando se creó el archivo de cámara corregido sigue usando la cámara de Pix4D hasta que lo cierres y lo vuelvas a abrir.
+
+El aviso no aparece en los proyectos remotos, si el modelo toma la cámara del archivo de aerotriangulación ni si las imágenes que usan la cámara tienen tamaños distintos.
+
 ## Sistema de referencia de coordenadas
 
 La extensión lee el sistema del archivo `.prj` con el mismo nombre que el archivo de orientaciones exteriores (`proyecto_calibrated_external_camera_parameters.prj`). Si el `.prj` no existe, Digi3D.AI muestra el cuadro [¿Quieres asignar uno?](../sistema-de-referencia-del-modelo.md#sistema-de-referencia-de-coordenadas-horizontal). La extensión no pregunta por el sistema vertical.

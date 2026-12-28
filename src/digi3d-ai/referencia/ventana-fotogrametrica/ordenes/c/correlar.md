@@ -12,7 +12,7 @@ Ajusta la coordenada Z del restituidor buscando el punto homólogo del punto sob
 
 ## Observaciones
 
-Al ejecutar la orden, aparece un globo en la parte inferior derecha que muestra el factor de correlación y el paralaje de los puntos.
+Al ejecutar la orden, aparece un globo en la parte inferior derecha que muestra el factor de correlación. Con el sensor ADS40, el globo muestra también la paralaje del punto.
 
 ## Características de la orden
 

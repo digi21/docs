@@ -1,6 +1,6 @@
 # LOCK_Z
 <!-- id: bloquea-z -->
-<!-- origen: 337988e92606d360eed5df1a2d9380db2bc78e90 -->
+<!-- origen: 5515ebbe72ac14b1a57e0a7195ab3be7de735a0b -->
 
 LOCK_Z locks the photogrammetric window's _Z_ coordinate at its exact value when the command runs, so it stays unchanged as you move.
 
@@ -22,4 +22,4 @@ None.
 | Extension | Digi3D.CommonCommands.dll |
 | Implementation | Native |
 | Related variables | No related variables |
-| Related commands | No related commands |
+| Related commands | [AUTO\_Z](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/z/z-automatica.md), which does not change Z while it is locked |

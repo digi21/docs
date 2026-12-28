@@ -35,7 +35,7 @@ Después de asignar una posición o un zoom, vuelve a leer la propiedad para con
 
 | Método | Descripción |
 |---|---|
-| `go_to_origin()` | Mueve el cursor al punto de origen del modelo. |
+| `go_to_origin()` | Mueve el cursor al mismo punto que la orden [IR\_A\_PUNTO\_ORIGEN](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-origen.md). |
 | `close()` | Cierra la ventana fotogramétrica activa, igual que cuando cierras la ventana. Devuelve `False` si la ventana sigue abierta. |
 
 ```python

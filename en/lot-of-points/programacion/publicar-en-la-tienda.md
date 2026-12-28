@@ -1,8 +1,8 @@
 # Publish in the extension store
 <!-- id: lot-of-points-publicar-en-la-tienda -->
-<!-- origen: 82bffd80238d610419ad88bfc4853239abb7b539 -->
+<!-- origen: e5d9c9ccb08ea26fd6ba9f7c9c0d0d7ae1e7e4af -->
 
-The lotofpoints.xyz extension store distributes Lot Of Points commands written in C, C++, Python or .NET. Users install extensions from **Settings** > **Store** (see the [extension manager](../gestor-de-extensiones.md)). Digi21 approves each developer and reviews each version before publishing, because extension code runs on the user's computer with the same permissions as Lot Of Points.
+The lotofpoints.xyz extension store distributes Lot Of Points commands written in C, C++, Python or .NET. Users install extensions from the **Store** panel of Lot Of Points (see the [extension manager](../gestor-de-extensiones.md)). Digi21 approves each developer and reviews each version before publishing, because extension code runs on the user's computer with the same permissions as Lot Of Points.
 
 ## Register as a developer
 
@@ -18,7 +18,7 @@ Create the extension in the developer portal with:
 - The program loading the extension (currently Lot Of Points); this cannot be changed after creating the extension.
 - The name, summary and support months included in a purchase.
 - Description and instructions in Markdown, a text format with marks for headings, lists and links. The public listing displays embedded HTML (Hypertext Markup Language) as text and only shows images uploaded through the extension page.
-- An icon: a square image of at least 96 × 96 pixels and up to 5 mebibytes (MiB), in PNG (Portable Network Graphics), JPEG (Joint Photographic Experts Group), GIF (Graphics Interchange Format) or WebP. 256 × 256 pixels is recommended: Lot Of Points **Store** shows the icon at 48 × 48 and the lotofpoints.xyz listing at 96 × 96.
+- An icon: a square image of at least 96 × 96 pixels and up to 5 mebibytes (MiB), in PNG (Portable Network Graphics), JPEG (Joint Photographic Experts Group), GIF (Graphics Interchange Format) or WebP. 256 × 256 pixels is recommended: the list in the Lot Of Points **Store** panel shows the icon at 40 × 40 pixels and the lotofpoints.xyz listing at 96 × 96.
 
 To show an image in the description, instructions or release notes, upload it through the extension page and paste the Markdown line displayed after upload into the field being edited, in the form `![texto alternativo](dirección de la imagen)`. Each field's **Preview** tab shows the text as it will appear in the public listing.
 

@@ -1,6 +1,6 @@
 # Tile-based algorithms
 <!-- id: lot-of-points-algoritmos -->
-<!-- origen: 56b17b798701ed7c3b1957db08fa8b68fa838d13 -->
+<!-- origen: 41392bd798c018f29db049b4ef6c1f33821de337 -->
 
 Extension commands can process clouds by tiles using `process_tiles`. The command chooses the clouds and options; Lot Of Points prepares the tiles, calls the `process_tile` function to process each tile, and records the classification and deletion changes committed by the calculation.
 

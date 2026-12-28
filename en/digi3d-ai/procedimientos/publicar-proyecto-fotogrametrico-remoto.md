@@ -1,6 +1,6 @@
 # Publishing a photogrammetric project in Azure Blob Storage and loading it from a URL
 <!-- id: publicar-proyecto-fotogrametrico-remoto -->
-<!-- origen: 2479201c11b28c923aa4c34762fce188d012200d -->
+<!-- origen: 7724bd3c2f5f52e58dbde5a81ac94bc35ff3373a -->
 
 Digi3D.AI can load a photogrammetric project published at a URL instead of in a folder of the computer. It reads the project images over HTTP or HTTPS, in pieces, without downloading them whole. The project can be in Azure Blob Storage (Microsoft Azure object storage) or on any HTTP or HTTPS server that answers byte-range requests (the `Range` header). If the server sends the entity tag (*ETag*, an identifier of the version of a file), Digi3D.AI uses it to detect that a file has changed while it reads it.
 
@@ -119,7 +119,7 @@ The folder contains:
 * The downloaded project file, model files and `.prj` file.
 * The associated files that Digi3D.AI has downloaded.
 * The files that Digi3D.AI writes while working with the project: the `.metadata` file of each image, the orientations and the configuration that Digi3D.AI saves in a `.d3d` file when its model is closed. Digi3D.AI never writes to the server.
-* The `proyecto-remoto.json` file (manifest), which saves the project and images URLs without a query, the extension of the published images, the common folder of the images and, for each downloaded file, its ETag, size and date.
+* The `proyecto-remoto.json` file (manifest), which saves the project and images URLs without a query, the extension of the published images, the common folder of the images and, for each downloaded file, its ETag, size and date. The manifest also saves the paths of the associated files whose request the server answered with 404.
 
 The SAS is not written to any file in the local folder. Digi3D.AI messages, the Tasks pane and dialogs show the URLs without the query.
 
@@ -127,13 +127,19 @@ The SAS is not written to any file in the local folder. Digi3D.AI messages, the 
 
 When the project loads, Digi3D.AI uses the local copy first and queries the server only if necessary:
 
-* A local file that is not in the manifest was created by the user or by Digi3D.AI, not by a download. Digi3D.AI uses it without querying the server and never replaces it.
-* A local file that is in the manifest comes from a download. On each project load, Digi3D.AI revalidates the project file and the `.d3d` files recorded in the manifest with a conditional request that includes the saved ETag (the `If-None-Match` header). It revalidates each associated file once per session.
+* A local file that is not in the manifest was created by the user or by Digi3D.AI, or was downloaded but not recorded by Digi3D.AI. Digi3D.AI compares the local file with the file on the server:
+  * If the local file and the file on the server have the same contents, Digi3D.AI records the file in the manifest and, on later loads, treats it as a downloaded file.
+  * If the local file and the file on the server have different contents, Digi3D.AI keeps the local file, records it in the manifest and treats it as a modified local copy.
+  * If the server does not have the file or Digi3D.AI cannot query the server, Digi3D.AI uses the local file.
+* A local file that is in the manifest was downloaded from the server or was compared with the file on the server on an earlier load. On each project load, Digi3D.AI revalidates the project file and the `.d3d` files recorded in the manifest with a conditional request that includes the saved ETag (the `If-None-Match` header). Digi3D.AI revalidates each associated file once per session.
   * If the server answers that the file has not changed, Digi3D.AI keeps the local copy.
   * If the server has another version and the local copy has not been modified (its size and date match the manifest), Digi3D.AI replaces the local copy with the server's and adds to the Tasks pane the warning “*file* has changed on the server, so Digi3D.AI has updated the local copy.”
   * If the server has another version and the local copy has been modified, Digi3D.AI keeps the local copy and adds to the Tasks pane the warning “*file* has changed on the server, but the local copy has also been modified, so Digi3D.AI keeps using the local copy. To use the version on the server, discard the local copy of the project.” The manifest saves the current ETag of the server, so the warning is not repeated in later loads until the file on the server changes again.
   * A `.d3d` file whose only difference from the downloaded version is the configuration that Digi3D.AI writes when a model is closed (the `configuration` element and the `orientationDirectory` attribute) counts as unmodified. Digi3D.AI updates it with the server version and keeps its local configuration.
-* If Digi3D.AI cannot query the server (for example, because of a network failure) and a local copy of the file exists, it uses that copy and adds to the Tasks pane the warning “Digi3D.AI uses the local copy of *file* because it could not check the version on the server:” followed by the reason. If there is no local copy, the load fails with the error message.
+* If Digi3D.AI cannot query the server (for example, because of a network failure) and a local copy of the file exists, it uses that copy and adds to the Tasks pane the warning “Digi3D.AI uses the local copy of *file* because it could not check the version on the server:” followed by the reason. If there is no local copy, the load fails with the error message, except in these cases:
+  * If the download of the absolute orientation `.abs.xml` fails for a reason other than the rejection of the authorization and the local copy of the project contains the model's `.abs2` file, Digi3D.AI loads the `.abs2` file and shows the error in the Results pane.
+  * If the download of a file that can contain the interior orientation of an analog camera (`.in.xml`, `.orientation.xml` or `.in`) fails and the local copy of the project contains another of those files with the interior orientation, Digi3D.AI uses the local file.
+* If the request for the project file fails because of a network error or the server answers with code 429 or a 5xx code, and a local copy of that file exists, Digi3D.AI uses the local copies of the associated files without querying the server. Digi3D.AI also skips requesting associated files that have no local copy and whose last request received a 404 response, and continues loading the project without those associated files. The images need a connection to their server: when an image is opened, Digi3D.AI requests its first 64 KiB even if they are in the [remote image cache](#remote-image-cache), and if the request fails it does not load the model.
 * If the server answers 404 for the project file, the load fails even if a local copy exists. If the server rejects the authorization, the load also fails even if a local copy exists; see [Authorization expiry and rejection](#authorization-expiry-and-rejection).
 
 To replace the modified files with the server versions, [discard the local copy](#discarding-the-local-copy).

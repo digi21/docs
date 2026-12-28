@@ -1,6 +1,6 @@
 # RPC Satellite
 <!-- id: rpc -->
-<!-- origen: 3213bdc9443a49aee8af1b39572aec0742eb40ae -->
+<!-- origen: 50e3aa97198794564c8abf5be66b5697fa0bf307 -->
 
 The RPC Satellite sensor supports satellite images using the RPC (*Rational Polynomial Coefficients*) model.
 
@@ -9,6 +9,10 @@ RPC coefficients can be read from different formats and providers. See [extensio
 For the stereoscopic sensor, **Photogrammetric window/RPC Block Adjustment** corrects both image RPCs from control points. See [RPC Block Adjustment](ajuste-en-bloque-de-rpcs.md).
 
 When it opens a pair, the stereoscopic sensor projects the two images to the coordinate reference system of the model and rotates them so that the parallax is horizontal. See [Orientation of stereo pairs on the screen](orientacion-de-los-pares-en-pantalla.md).
+
+With the stereoscopic sensor, the [AUTO\_Z](../../ordenes/z/z-automatica.md) command and the **Automatic Z** button on the sensor toolbar enable the calculation of the cursor Z by image matching of the two images, without a loaded digital terrain model.
+
+The first time you open a model with the stereoscopic sensor, Digi3D.AI uses image matching to search for a [terrain point](../../ordenes/i/ir-a-punto-origen.md) close to the model origin and, if the search finds one, moves the cursor to the point found.
 
 ## Projects with multiple pairs
 

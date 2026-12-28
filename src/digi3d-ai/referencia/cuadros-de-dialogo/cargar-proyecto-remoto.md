@@ -37,9 +37,10 @@ El cuadro de diálogo se abre de tres formas:
 Al pulsar **Aceptar**, Digi3D.AI comprueba los campos en este orden. En la primera comprobación que falla, muestra un mensaje de advertencia, deja abierto el cuadro de diálogo y coloca el cursor en **URL del proyecto**:
 
 1. «La URL del proyecto debe empezar por http:// o https://.»
-2. «El archivo del proyecto debe tener la extensión .d3dprj, .prj, .smtxml o .xml.»
-3. «La URL de las imágenes debe empezar por http:// o https://.» Solo se comprueba si **URL de las imágenes** no está vacío.
-4. «La firma de acceso compartido (SAS) contiene sr=b, que limita el acceso a un único objeto (blob) de Azure Blob Storage. Sustituye la consulta con sr=b de la URL del proyecto o de las imágenes por una SAS del contenedor o directorio que contiene el proyecto y las imágenes, con permiso de lectura (sp=r).»
+2. «La URL del proyecto o la URL de las imágenes contiene %3F (el signo ? codificado) y, después, un signo =. La consulta de autorización (SAS) debe empezar por el signo ? sin codificar. Sustituye %3F por ? en la URL que contiene %3F.» El mensaje aparece, por ejemplo, con la URL `https://servidor/fotos%3Fsv=...`.
+3. «El archivo del proyecto debe tener la extensión .d3dprj, .prj, .smtxml o .xml.»
+4. «La URL de las imágenes debe empezar por http:// o https://.» Solo se comprueba si **URL de las imágenes** no está vacío.
+5. «La firma de acceso compartido (SAS) contiene sr=b, que limita el acceso a un único objeto (blob) de Azure Blob Storage. Sustituye la consulta con sr=b de la URL del proyecto o de las imágenes por una SAS del contenedor o directorio que contiene el proyecto y las imágenes, con permiso de lectura (sp=r).»
 
 ## Qué ocurre al aceptar
 

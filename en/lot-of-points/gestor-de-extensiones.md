@@ -1,6 +1,6 @@
 # Extension manager
 <!-- id: lot-of-points-gestor-de-extensiones -->
-<!-- origen: a754f07a7e37deeeb04fb2a8d24f6342d280f3ea -->
+<!-- origen: 3502821fc679a09553a9a558d9268e6dd7997b11 -->
 
 Extensions add commands to Lot Of Points through dynamic-link libraries (DLLs) or Python files. A command can request points, select points or [process clouds by tiles](algoritmos/README.md). The manager lets you enable or disable each extension and its commands.
 
@@ -34,14 +34,16 @@ The program loads enabled files on a background thread and adds their commands a
 
 ## Extension store
 
-The lotofpoints.xyz store publishes extensions from Digi21 and other developers. Digi21 reviews each version before publishing it. To use the store, the computer must be registered with a lotofpoints.xyz account (**Settings** > **Licenses** > **Activate this computer**).
+The lotofpoints.xyz store publishes extensions from Digi21 and other developers. Digi21 reviews each version before publishing it. You do not need to register the computer to browse the catalog or to install a free extension. To install a paid extension or request a demo, the computer must be registered with a lotofpoints.xyz account (**Settings** > **Licenses** > **Activate this computer**). If the computer is not registered, Lot Of Points offers to activate it when you click **Install** on a paid extension or **Request a demo**.
 
-1. Click **Settings**, the gear on the title bar.
-2. Select **Store** in the side menu. The page downloads the catalog from lotofpoints.xyz.
-3. Click **Install** on an extension and confirm installation.
+1. Click the **Store** tab on the right edge of the main window to show the **Store** panel. You cannot close the panel; if you move it, the program keeps its position. The panel lists the extensions under **Installed** and **Available**.
+2. Select an extension. The selected extension's details appear inside the panel, with the **Details**, **Instructions** and **What's new** tabs.
+3. Click **Install** in the extension's row or in its details and confirm the installation. The button is called **Install version X** when the extension is already installed or version X is not the latest one in the catalog.
 4. Close and reopen Lot Of Points. The program loads installed extensions at startup.
 
-A paid extension needs a license for its module activated on the computer. Until the store supports payments, **Request a demo** creates a trial license for the computer if the extension offers one. Each account and each computer can have one trial of each module. The computer's licenses appear in **Settings** > **Licenses** and in **My Lot Of Points licenses**, on lotofpoints.xyz.
+The **Search extensions** box filters both lists by the name, summary, developer and identifier of each extension. Hidden extensions do not appear in the catalog: click **Find with an access code** and type the code or paste the link that the developer sent you. The **Refresh the catalog** button downloads the catalog again.
+
+A paid extension needs a license for its module activated on the computer. Until the store supports payments, the **Request a demo** button in the extension details creates a trial license for the computer if the extension offers one. Each account and each computer can have one trial of each module. The computer's licenses appear in **Settings** > **Licenses** and on the **My licenses** page of lotofpoints.xyz.
 
 Lot Of Points stores each installed version in `%LocalAppData%\lop\extensions\<extensión>\<versión>`. At each startup, Lot Of Points checks the lotofpoints.xyz signature of each version's manifest and the cryptographic hash of every file, and does not load a version with modified, added or deleted files. For each extension, the program loads the newest verified version that supports the installed Lot Of Points version and that Digi21 has not withdrawn from the store.
 

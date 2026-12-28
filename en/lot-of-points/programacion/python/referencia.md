@@ -1,6 +1,6 @@
 # lop module reference
 <!-- id: lot-of-points-python-referencia -->
-<!-- origen: 08e97a7bae346524b1ae6fc97060ff08993ccd54 -->
+<!-- origen: 26ede24027496e2eda3c6d2a471ea0312e62f748 -->
 
 The `lop` module provides the Python application programming interface (API) for the viewer and software development kit (SDK) commands. A script imports it with:
 

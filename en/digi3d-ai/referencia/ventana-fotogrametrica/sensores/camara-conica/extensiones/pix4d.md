@@ -1,6 +1,6 @@
 # Pix4D
 <!-- id: pix4d -->
-<!-- origen: c559086ad829bddd7d5a152ff17a93ebc92a4da9 -->
+<!-- origen: 1fa4ddef737d473a8ccb32f0db07da3e7d2c1937 -->
 
 The **Pix4D** extension reads exterior orientations and camera calibration from two Pix4D text files:
 
@@ -49,6 +49,24 @@ K3 -0.008
 T1 0.0001
 T2 -0.0002
 ```
+
+## T2 sign notice
+
+According to our measurements, the sign of one term of the distortion formula published by Pix4D, the one that multiplies `T2`, is wrong. Digi3D.AI applies the formula as published by Pix4D. The difference between the image positions calculated with the published formula and with the corrected sign depends on the value of `T2`: with some cameras it is less than one pixel, and with others it reaches tens of pixels at the edges of the image and causes vertical parallax.
+
+If the maximum difference is 1.5 pixels or more, Digi3D.AI shows a notice with that difference when you open a model (`.d3d`) or a project (`.d3dprj`) that uses that camera, and offers to create a Digi3D camera file (`.cam`) with the corrected sign:
+
+* **Yes**: creates `*_digi3d.cam` in the folder of the Pix4D file and assigns it as the camera file of the model, or of the project models that use that camera. The Pix4D file is not modified.
+* **No**: uses the Pix4D camera. Digi3D.AI does not ask about that camera again until you restart the program.
+* **Don't ask again for this camera**: if you answer **No** with this check box selected, Digi3D.AI no longer shows the notice for that camera.
+
+> If you have already started measuring, what was drawn near the edges of the images with the Pix4D camera will appear displaced relative to the image when you use the corrected camera.
+
+To use the Pix4D camera again in a model, create the model again with the `*_pix4d_calibrated_internal_camera_parameters.cam` file, or open its `.d3d` file in a text editor and write the path of the `*_pix4d_calibrated_internal_camera_parameters.cam` file in the `camera` and `cameraD` elements. If Digi3D.AI shows the notice when you open the model, answer **No** with the **Don't ask again for this camera** check box selected.
+
+A model that was open when the corrected camera file was created keeps using the Pix4D camera until you close it and open it again.
+
+The notice does not appear in remote projects, when the model takes its camera from the aerial triangulation file, or when the images that use the camera have different sizes.
 
 ## Coordinate reference system
 

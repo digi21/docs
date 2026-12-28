@@ -1,6 +1,6 @@
 # CORRELATE
 <!-- id: correlar -->
-<!-- origen: b2d37f27713136cfffe3cf04cf97d0825f1fdc41 -->
+<!-- origen: 0175c59a6edbd9280c3b97faf3b9fc1d3d10b55b -->
 
 Adjusts the plotter's Z coordinate by finding the corresponding point for the point at the cursor center in the left image.
 
@@ -13,7 +13,7 @@ Adjusts the plotter's Z coordinate by finding the corresponding point for the po
 
 ## Notes
 
-Running the command displays a balloon in the lower-right corner with the correlation factor and the points' parallax.
+Running the command displays a balloon in the lower-right corner with the correlation factor. With the ADS40 sensor, the balloon also displays the parallax of the point.
 
 ## Command characteristics
 

@@ -44,3 +44,9 @@ La orientación absoluta se lee del archivo de aerotriangulación si la extensi�
 ## Sistema de referencia de coordenadas
 
 Si el archivo de aerotriangulación no indica el sistema de referencia de coordenadas, o lo indica sin componente vertical, al cargar el modelo aparece un cuadro que pregunta por él. Consulta [Modelo sin sistema de referencia de coordenadas](sistema-de-referencia-del-modelo.md).
+
+## Z automática
+
+Con el sensor estereoscópico, la orden [Z\_AUTOMATICA](../../ordenes/z/z-automatica.md) y el botón **Z automática** de la barra de herramientas del sensor activan el cálculo de la Z del cursor por correlación de las dos imágenes, sin un modelo digital del terreno cargado.
+
+Al abrir por primera vez un modelo con el sensor estereoscópico, Digi3D.AI busca por correlación un [punto del terreno](../../ordenes/i/ir-a-punto-origen.md) próximo al punto de origen del modelo y, si lo encuentra, mueve el cursor al punto encontrado.

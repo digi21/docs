@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: de2b7fe99333310dc85f29deae6142170165139d -->
+<!-- origen: eea898faed8751f7e7fdb44156d484310117b7f2 -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -77,7 +77,7 @@ CREATE_DSM=modelo 10 "c:\mds\par.tif" 600 900 7 1
 CREATE_DSM=rectangulo 450000 4500000 451000 4501000 0.5 "c:\mds\zona.tif" 600 900 7 1
 ```
 
-Forms 2 and 3 do not write the point cloud and do not change the value of the **Create a LAS file with the colour of the left image** check box that the program saves for the next run of CREATE_DSM.
+Forms 2 and 3 do not write the point cloud and do not change the value of the **Create a LAS file with the color of the left image** check box that the program saves for the next run of CREATE_DSM.
 
 ### Valid values
 
@@ -114,8 +114,8 @@ Form 1 and form 4 display this dialog box.
 * **Minimum height (m)** and **Maximum height (m)**: terrain height range of the area, in meters. The matching searches for heights within this range: the calculation divides the grid into tiles (parts that are calculated separately), can narrow and extend the range of each tile, but the height range of each tile remains within the range you specify. Below these boxes, a text indicates where the proposed values come from.
 * **Number of threads**: number of threads that calculate the DSM in parallel.
 * **GeoTIFF file**: path of the file to create. The **...** button opens a dialog box to choose the path of a TIFF file. If the file already exists, the **OK** button asks "The file *path* already exists. Do you want to replace it?": with **Yes**, the command replaces the GeoTIFF when the calculation completes successfully; with **No**, the CREATE_DSM dialog box stays open.
-* **Create a LAS file with the colour of the left image** (check box in the **Point cloud** row): if the check box is selected, the command also writes the LAS point cloud (see [LAS point cloud file](#las-point-cloud-file)). If the LAS file already exists, the **OK** button asks "The file *LAS path* already exists. Do you want to replace it?"; if the GeoTIFF also exists, it asks about the GeoTIFF first. With **Yes**, the command replaces the LAS file when the calculation completes successfully; with **No**, the CREATE_DSM dialog box stays open.
-* **LAS file**: read-only box with the path of the LAS file that is created: the path in **GeoTIFF file** without leading and trailing spaces, with its extension replaced by `.las`, or with `.las` appended if it has no extension. If the path in **GeoTIFF file** already ends in `.las`, another `.las` is appended. The box is updated when **GeoTIFF file** changes, is empty if **GeoTIFF file** is empty and, together with its label, is disabled while the **Create a LAS file with the colour of the left image** check box is cleared.
+* **Create a LAS file with the color of the left image** (check box in the **Point cloud** row): if the check box is selected, the command also writes the LAS point cloud (see [LAS point cloud file](#las-point-cloud-file)). If the LAS file already exists, the **OK** button asks "The file *LAS path* already exists. Do you want to replace it?"; if the GeoTIFF also exists, it asks about the GeoTIFF first. With **Yes**, the command replaces the LAS file when the calculation completes successfully; with **No**, the CREATE_DSM dialog box stays open.
+* **LAS file**: read-only box with the path of the LAS file that is created: the path in **GeoTIFF file** without leading and trailing spaces, with its extension replaced by `.las`, or with `.las` appended if it has no extension. If the path in **GeoTIFF file** already ends in `.las`, another `.las` is appended. The box is updated when **GeoTIFF file** changes, is empty if **GeoTIFF file** is empty and, together with its label, is disabled while the **Create a LAS file with the color of the left image** check box is cleared.
 * **OK**: checks the values and starts the calculation. **Cancel**: closes the dialog box without calculating.
 
 ### Proposed values
@@ -127,14 +127,14 @@ Form 1 and form 4 display this dialog box.
 * **Heights** (visible when you clear the **Calculate heights automatically** check box), in order of priority: the last ones saved for the loaded model; the height range of the DTMs loaded as reference files in the rectangle of the proposed area, extended by 50 m below and above; the range proposed by the sensor. If there is none, the boxes are empty and the text asks you to enter the heights.
 * **GeoTIFF file**: the last file path saved for the loaded model. If there is none, the path made of the working directory of the model, the model name, `_mds_`, the proposed cell size, and `m.tif`; for example, `par01_mds_10m.tif` for the model `par01` and a cell size of 10 m. If the file name in the saved path, without its extension, ends in `_mds_<number>m`, the number is replaced with the proposed cell size.
 * **Number of threads**: the last one saved, if it is between 1 and the number of threads of the computer; otherwise, the number of threads of the computer minus 1, and at least 1.
-* **Create a LAS file with the colour of the left image**: the last value saved; if there is none, cleared.
+* **Create a LAS file with the color of the left image**: the last value saved; if there is none, cleared.
 
 The range proposed by the sensor is as follows:
 
 * With a perspective camera, the range of the Z coordinates of the points of the absolute orientation that use the Z coordinate, extended by 50 m below and above. Without such points, the sensor proposes no range.
 * With a stereo satellite, the height range shared by the two RPCs, converted to terrain Z coordinate with the absolute orientation.
 
-After validating the parameters and calculating the heights, if required, and before calculating the area and the grid, the command saves for the next run of CREATE_DSM the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the GeoTIFF file path, and, with the **Rectangle** area, the rectangle. The heights it saves are the ones you entered or the calculated ones. The command saves these values with the five forms, except for two: the value that determines whether the point cloud is written and the value of the **Calculate heights automatically** check box. With forms 1 and 4 it saves the value of the **Create a LAS file with the colour of the left image** check box and the value of the **Calculate heights automatically** check box. With form 5 it saves the value of the `colored_point_cloud` parameter. With forms 2 and 3, which do not have the point cloud value, it keeps the saved value; with forms 2, 3, and 5, which do not have the value of the **Calculate heights automatically** check box, it keeps the saved value. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
+After validating the parameters and calculating the heights, if required, and before calculating the area and the grid, the command saves for the next run of CREATE_DSM the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the GeoTIFF file path, and, with the **Rectangle** area, the rectangle. The command saves the heights you entered or the heights that the command calculated. The command saves these values with the five forms, except for two: the value that determines whether the point cloud is written and the value of the **Calculate heights automatically** check box. With forms 1 and 4 it saves the value of the **Create a LAS file with the color of the left image** check box and the value of the **Calculate heights automatically** check box. With form 5 it saves the value of the `colored_point_cloud` parameter. With forms 2 and 3, which do not have the point cloud value, it keeps the saved value; with forms 2, 3, and 5, which do not have the value of the **Calculate heights automatically** check box, it keeps the saved value. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
 
 ## Automatic height calculation
 
@@ -155,7 +155,7 @@ The calculation has three stages and runs in a progress dialog box that you can 
 
 The calculated range replaces the heights in the rest of the command: the command calculates the footprints, the area, and the DSM with it, saves it for the next run as if you had entered it, and writes it in the command parameters when you use form 1 (which replaces them with those of form 3 or 5).
 
-The calculation takes a few seconds: with a large-format aerial pair and 8 threads, about 3 s to read the overview levels of the images and about 7 s to search for the terrain points. If the height calculation has read the overview levels, the DSM calculation does not read them again. If you cancel the height calculation, the command displays "The DSM calculation has been cancelled." and ends without calculating the DSM.
+The calculation takes a few seconds: with a large-format aerial pair and 8 threads, about 3 s to read the overview levels of the images and about 7 s to search for the terrain points. If the height calculation has read the overview levels, the DSM calculation does not read them again. If you cancel the height calculation, the command displays "The DSM calculation has been canceled." and ends without calculating the DSM.
 
 If the search finds fewer than 100 points:
 
@@ -182,7 +182,7 @@ The command displays one progress dialog box during the height calculation and a
 
 * **Stage text**: current stage. The stages of the height calculation are **Reading the overview levels of the images** and **Calculating the height range of the area**. The stages of the DSM calculation are **Reading the overview levels of the images** (which ends immediately if the height calculation has already read them), **Detecting the fill of the images** (see [Fill of the images](#fill-of-the-images)), **Calculating the terrain points**, **Calculating the DSM tiles**, and **Writing the DSM GeoTIFF**.
 * **Stage bar** and **Total progress**: progress of the current stage and of the whole calculation.
-* **Cancel** or **Esc**: requests cancellation, disables the button, and changes the dialog box title to "Cancelling the DSM calculation...". The dialog box closes when the calculation stops. **Enter** does not close the dialog box.
+* **Cancel** or **Esc**: requests cancellation, disables the button, and changes the dialog box title to "Canceling the DSM calculation...". The dialog box closes when the calculation stops. **Enter** does not close the dialog box.
 
 The command writes the result to `<file>.tmp`, next to the specified GeoTIFF file. When the calculation completes successfully, the command renames `<file>.tmp` to the specified GeoTIFF path, replacing the destination GeoTIFF if it already exists. If you cancel or the calculation fails, the GeoTIFF file does not change and `<file>.tmp` is deleted.
 
@@ -229,7 +229,7 @@ The command does not calculate the height of the terrain that a building hides i
 
 ### LAS point cloud file
 
-The command writes the point cloud if the **Create a LAS file with the colour of the left image** check box is selected or if the `colored_point_cloud` parameter of form 5 is `1`. In photogrammetry mode, Magic Surface in MDTopX and in Lot Of Points uses the point cloud and its color to separate buildings from vegetation.
+The command writes the point cloud if the **Create a LAS file with the color of the left image** check box is selected or if the `colored_point_cloud` parameter of form 5 is `1`. In photogrammetry mode, Magic Surface in MDTopX and in Lot Of Points uses the point cloud and its color to separate buildings from vegetation.
 
 * Path: the GeoTIFF path with the `.las` extension; for example, `c:\mds\par.las` for `c:\mds\par.tif`. If the GeoTIFF path already ends in `.las`, the command appends `.las`.
 * Format: LAS 1.2 with point records of format 2 (coordinates, class, and red, green, and blue (RGB) color with 16 bits per channel). Digi3D.AI, MDTopX, and Lot Of Points read this format.
@@ -258,7 +258,7 @@ When the calculation completes successfully, the message bar shows "DSM calculat
 * Number of cells that the filters have left without a height because they are isolated or in small raised groups (see [Isolated cells and small raised groups](#isolated-cells-and-small-raised-groups)). These cells had a calculated height before the filters were applied.
 * With the point cloud: path of the point cloud, number of points, number of points without color (written with color 0) because their projection does not exist or falls outside the left image, and time spent calculating the colors and writing the points, in seconds, included in the calculation time.
 
-If you cancel the calculation, the command displays "The DSM calculation has been cancelled." in the message bar and in a message box.
+If you cancel the calculation, the command displays "The DSM calculation has been canceled." in the message bar and in a message box.
 
 ## Errors
 
@@ -283,7 +283,7 @@ The command displays each error in the message bar and in a message box, except 
 | The rectangle does not overlap the area shared by the two images. | Correct the limits of the rectangle so that it overlaps the area shared by the two images. |
 | The DSM grid is not valid: the area has no surface, or it is wider or taller than 2,147,483,647 cells. | If the area is very large, increase the cell size or reduce the area. |
 | Cannot open the image *name*: it does not exist, its format is not supported or it is damaged. | Check that the image exists and has a supported format. |
-| The image *name* is a TIFF organised in strips, which the DSM calculation cannot read. Convert it to a tiled TIFF. | Convert the image to a tiled TIFF. |
+| The image *name* is a TIFF organized in strips, which the DSM calculation cannot read. Convert it to a tiled TIFF. | Convert the image to a tiled TIFF. |
 | Cannot read the remote image *name*. | Check the address of the image and the connection to the server; the error detail appears on the next line. |
 | Reading the data of the image *name* failed. | Read the error detail on the next line, if there is one, and check that the image is not damaged. |
 | The DSM GeoTIFF could not be written: *reason* | Check that the folder exists, that you can write to it, and that there is free space. |
@@ -292,21 +292,21 @@ The command displays each error in the message bar and in a message box, except 
 | The DSM calculation stopped because reading an image failed: *reason* | Check that the images are accessible and not damaged. |
 | The LAS point cloud could not be written: *path*: *reason* | Check that the folder exists, that you can write to it, and that there is free space. Before calculating the heights, the command displays this error if another program (for example, Digi3D.AI) prevents the existing LAS file from being opened for writing: close the file in that program and run the command again. |
 | The point cloud has more than 4,294,967,295 points, the maximum of a LAS 1.2 file. Increase the cell size or reduce the area. | Increase the cell size or reduce the area. Before calculating the heights, the command displays this error if the number of grid cells exceeds 4,294,967,295. |
-| The DSM calculation stopped because reading the left image to colour the point cloud failed: *reason* | Check that the left image is accessible and not damaged. The reason is one of the messages about an image in this table. |
-| The digital surface model cannot be calculated while an orientation of the model is in progress. Finish or cancel the orientation and run the command again. | Finish or cancel the orientation. |
-| The digital surface model cannot be calculated while the Modify model parameters panel is open. Accept or cancel the changes and run the command again. | Accept or cancel the changes in the pane. |
-| The digital surface model cannot be calculated while the RPC Block Adjustment panel is open. Accept or cancel the adjustment and run the command again. | Accept or cancel the adjustment in the pane. |
-| The digital surface model cannot be calculated because the model does not have both cameras, the relative orientation, the absolute orientation and both images loaded. | Open a model that has both cameras, both orientations and both images loaded. |
-| The digital surface model cannot be calculated because the RPC of at least one of the two images or the absolute orientation is not loaded. | Load the missing RPC or absolute orientation. |
-| The digital surface model cannot be calculated because the interior orientation of an analog camera of the model has not been calculated. Measure the fiducial marks of both images. | Measure the fiducial marks. |
-| The digital surface model cannot be calculated because the relative orientation of the model has not been calculated. | Calculate the relative orientation. |
-| The digital surface model cannot be calculated because the absolute orientation of the model has not been calculated, so the model is not in ground coordinates. | Calculate the absolute orientation. |
-| The digital surface model cannot be calculated because the Z coordinate of the model origin in a camera is not finite or is zero. Check the orientations of the model. | Check the orientations. |
-| The digital surface model cannot be calculated because the ground coordinates of the projection center of a camera are not valid. Check the orientations of the model. | Check the orientations. |
-| The digital surface model cannot be calculated because the ground coordinate reference system of the model is not a projected system in meters with an EPSG code. | With a stereo satellite, assign to the absolute orientation a CRS that is projected, in meters, and has an EPSG code or, if its CRS is local or it has no CRS, assign it to the drawing. |
-| The digital surface model cannot be calculated because the ground coordinate reference system of the model is not a projected system in meters with an EPSG code. The system is the one of the absolute orientation or, if the absolute orientation does not define one, the one of the drawing or the project. | With a perspective camera, assign to the absolute orientation a CRS that is projected, in meters, and has an EPSG code or, if its CRS is local or it has no CRS, assign it to the drawing. |
-| An unexpected error occurred while creating the stereo-pair geometry to calculate the digital surface model. | Report the error to Digi21 support. |
-| An unexpected error occurred while creating the stereo-pair geometry to calculate the digital surface model: *reason* | Report the reason to Digi21 support. |
+| The DSM calculation stopped because reading the left image to color the point cloud failed: *reason* | Check that the left image is accessible and not damaged. The reason is one of the messages about an image in this table. |
+| Dense image matching cannot be performed because an orientation of the model is in progress. Finish or cancel the orientation. | Finish or cancel the orientation and run the command again. |
+| Dense image matching cannot be performed because the Modify model parameters panel is open. Accept or cancel the changes. | Accept or cancel the changes in the pane and run the command again. |
+| Dense image matching cannot be performed because the RPC Block Adjustment panel is open. Accept or cancel the adjustment. | Accept or cancel the adjustment in the pane and run the command again. |
+| Dense image matching cannot be performed because the model does not have both cameras, the relative orientation, the absolute orientation and both images loaded. | Open a model that has both cameras, both orientations and both images loaded. |
+| Dense image matching cannot be performed because the RPC of at least one of the two images or the absolute orientation is not loaded. | Load the missing RPC or absolute orientation. |
+| Dense image matching cannot be performed because the interior orientation of an analog camera of the model has not been calculated. Measure the fiducial marks of both images. | Measure the fiducial marks. |
+| Dense image matching cannot be performed because the relative orientation of the model has not been calculated. | Calculate the relative orientation. |
+| Dense image matching cannot be performed because the absolute orientation of the model has not been calculated, so the model is not in ground coordinates. | Calculate the absolute orientation. |
+| Dense image matching cannot be performed because the Z coordinate of the model origin in a camera is not finite or is zero. Check the orientations of the model. | Check the orientations. |
+| Dense image matching cannot be performed because the ground coordinates of the projection center of a camera are not valid. Check the orientations of the model. | Check the orientations. |
+| Dense image matching cannot be performed because the ground coordinate reference system of the model is not a projected system in meters with an EPSG code. | With a stereo satellite, assign to the absolute orientation a CRS that is projected, in meters, and has an EPSG code or, if the absolute orientation uses a local CRS or has no CRS, assign a projected CRS in meters with an EPSG code to the drawing. |
+| Dense image matching cannot be performed because the ground coordinate reference system of the model is not a projected system in meters with an EPSG code. The system is the one of the absolute orientation or, if the absolute orientation does not define one, the one of the drawing or the project. | With a perspective camera, assign to the absolute orientation a CRS that is projected, in meters, and has an EPSG code or, if the absolute orientation uses a local CRS or has no CRS, assign a projected CRS in meters with an EPSG code to the drawing. |
+| Dense image matching cannot be performed because an unexpected error occurred while creating the stereo-pair geometry. | Report the error to Digi21 support. |
+| Dense image matching cannot be performed because an unexpected error occurred while creating the stereo-pair geometry: *reason* | Report the reason to Digi21 support. |
 
 Exceptions to the rule that the command displays each error in the message bar and in a message box:
 

@@ -1,6 +1,6 @@
 # License and copyright
 <!-- id: licencia-y-copyright -->
-<!-- origen: ab955b9f4c012822b62b4003c32bb5909ed85428 -->
+<!-- origen: b0f88c9bd0123f70bbf68a0e5213ae8649a50e0b -->
 
 Vexcel, UltraCam, ActiveX, Internet Explorer, Microsoft, Visual Basic, Visual Basic .NET, Visual C# .NET, Visual C++ .NET, Visual Studio, Visual Studio, Windows, Windows 95, Windows 98, Windows 2000, Windows Millennium Edition, Windows .NET server family, Windows NT, Windows XP, Windows Vista and Windows 7 are registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
 
@@ -50,7 +50,7 @@ The full license text and notices for each library are in `THIRD-PARTY-NOTICES.t
 | [Expat](https://github.com/libexpat/libexpat) | 2.7.4 | `MIT` (MIT license) | Thai Open Source Software Center Ltd, Clark Cooper and the Expat maintainers | Reading XML in Python. |
 | [GLEW](https://github.com/nigels-com/glew) | 2.3.1 | `BSD-3-Clause AND MIT` (3-clause BSD and MIT) | Milan Ikits, Marcelo E. Magallon, Lev Povalahev, Brian Paul and The Khronos Group | Initializing OpenGL extensions. |
 | [GLM](https://github.com/g-truc/glm) | 1.0.3 | Happy Bunny License or `MIT` (MIT license), at the licensee's choice | G-Truc Creation | Matrix calculations in the OpenGL engine. |
-| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 | `MIT` (MIT license) | Microsoft Corporation | C++ helper types in all modules. |
+| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 and 4.2.2 | `MIT` (MIT license) | Microsoft Corporation | C++ helper types in all modules. |
 | [IFC++](https://github.com/ifcquery/ifcplusplus) | 4.1.1 | `MIT` (MIT license) | Fabian Gerold | IFC export. |
 | [JsonCpp](https://github.com/open-source-parsers/jsoncpp) | 1.9.6 | `MIT` (MIT license) | Baptiste Lepilleur and The JsonCpp Authors | Dependency of the OpenXR loader. |
 | [kuba--/zip](https://github.com/kuba--/zip) | 0.3.7 | `MIT` (MIT license) | Kuba Podgórski | Reading ZIP files within assimp. |
@@ -69,7 +69,7 @@ The full license text and notices for each library are in `THIRD-PARTY-NOTICES.t
 | [OpenSSL](https://www.openssl.org/) | 3.6.1 | `Apache-2.0` (Apache License 2.0) | The OpenSSL Project Authors | Encrypted connections for libpq and Python. |
 | [OpenXR SDK (OpenXR loader)](https://github.com/KhronosGroup/OpenXR-SDK) | 1.1.65 | `Apache-2.0` (Apache License 2.0) | The Khronos Group Inc. | Connection of the photogrammetric window with virtual reality headsets. |
 | [poly2tri](https://github.com/jhasse/poly2tri) | 2023-12-27 | `BSD-3-Clause` (3-clause BSD) | Poly2Tri Contributors | Polygon triangulation within assimp. |
-| [pugixml](https://github.com/zeux/pugixml) | 1.15 | `MIT` (MIT license) | Arseny Kapoulkine | Reading XML within assimp. |
+| [pugixml](https://github.com/zeux/pugixml) | 1.16 | `MIT` (MIT license) | Arseny Kapoulkine | Reading XML within assimp and reading the XML metadata of satellite images. |
 | [pybind11](https://github.com/pybind/pybind11) | 3.0.1 | `BSD-3-Clause` (3-clause BSD) | Wenzel Jakob | `digi21` Python modules. |
 | [Python](https://www.python.org/) | 3.12.13 | `Python-2.0` (Python License 2.0) | Python Software Foundation | Embedded Python interpreter and its standard library. |
 | [RapidJSON](https://rapidjson.org/) | 2025-02-26 | `MIT` (MIT license) | THL A29 Limited (Tencent) and Milo Yip | Reading JSON within assimp. |

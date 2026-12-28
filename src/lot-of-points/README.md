@@ -13,8 +13,9 @@ de los puntos, acercarte a una zona de interés o guardar una vista para volver 
 y presenta las herramientas de navegación, medida y edición.
 
 Para corregir una nube, selecciona una región o los puntos seleccionados por un comando y aplica Borrar, Clasificar o Aislar.
-Lot Of Points guarda las ediciones aparte del original, permite deshacerlas y puede exportar el original
-editado de una nube local a un nuevo archivo LAS (formato de intercambio de nubes de puntos).
+Lot Of Points guarda las ediciones aparte del original y permite deshacerlas. [**Exportar nube**](introduccion.md#exportar-nube)
+escribe la nube con sus ediciones en un archivo LAS, LAZ o E57 (formatos de intercambio de nubes de puntos), también si la
+nube es remota y su catálogo permite exportarla.
 Las nubes remotas conservan sus ediciones en el equipo del usuario.
 
 Los [comandos por teselas](algoritmos/README.md) pueden consultar nubes, cambiar clasificaciones o borrar puntos.
