@@ -24,7 +24,7 @@ La mediana, las cunetas, los taludes, el otro asfalto y el resto del suelo toman
 largo de la carretera: así no salen a rayas.
 
 Una cuneta con un trozo sin reconocer en medio, de 60 m o menos, sigue por él si la hondonada también sigue; un apartadero, un
-acceso o un paso a ras, no. El borde del pavimento, con tierra o con el hormigón de la cuneta, no es una marca vial.
+acceso o un paso a ras, no. Donde llega hasta ella el asfalto de un ramal, acaba en él. El borde del pavimento, con tierra o con el hormigón de la cuneta, no es una marca vial.
 
 Lo de detrás de la barrera del borde es suelo, cuneta o talud, salvo que sea una calzada o un ramal: con una línea pintada de
 20 m o más, unido a la plataforma en una nariz, de 6 m o más de ancho, que sale a ella por un hueco de la barrera o que sigue
@@ -67,7 +67,7 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
   * la cabeza y el pie de los taludes;
   * el eje de cada barrera y de cada muro, con su prisma (abajo, en su pie, y arriba, en su cima);
   * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana.md): el prisma de su fuste (con la orientación de su cabeza), el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
-  * cada bolardo y cada hito de arista: un prisma del suelo a su cima y un punto en su pie;
+  * cada bolardo y cada hito, de arista o de vértice: un prisma del suelo a su cima y un punto en su pie;
   * cada flecha y cada ceda el paso: el contorno de su figura de la Norma 8.2-IC, puesto donde está (ver
     [abajo](#las-flechas-y-el-ceda-el-paso));
   * cada cebreado: su zona y sus bandas, regularizadas (ver [abajo](#los-cebreados));
@@ -82,6 +82,8 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
     uno de 1,5 m puede no salir. Lo que cuelga del tablero sin llegar al suelo (una viga de borde, el dintel de una pila de
     martillo) es del tablero. Lo que la clasificación deje en la clase del techo, como la copa de un árbol junto al tablero,
     sale como parte del paso.
+* **La base de datos de los objetos del vectorial**, con una fila por objeto, enlazada a sus líneas. Ver
+  [abajo](#los-objetos-del-vectorial).
 * **El trazado del eje** (opcional, con el vectorial), en un documento de viales nuevo, sin guardar, llamado *Trazado de …*:
   la planta (rectas, clotoides y curvas circulares) y el alzado (rasantes y acuerdos) del eje del vectorial, ajustados como con
   [Ajustar geometría de eje](../ffcc/ajustar-geometria-de-eje.md), con su informe si se pide; y, medidas con los límites de la
@@ -121,8 +123,8 @@ El código de cada elemento y el de por defecto, en [Códigos vector de la clasi
 Se buscan entre lo que, con todo lo demás ya clasificado, quedaría sin clasificar, a 30 m o menos de la línea. Cada uno es un objeto suelto con el pie en el suelo, sobre la cima de una barrera baja, como las placas de PK que van detrás de la bionda, o tapado hasta 1 m por vegetación baja, un talud o una cuneta. Tiene un fuste fino abajo y una cabeza arriba:
 
 * **Farola**: de 6 m o más, con un brazo de 0,6 m o más en la cabeza; sin brazo, de 9 m o más.
-* **Señal**: de 1,4 m o más, con un poste de 0,3 m o menos y una placa de 0,25 m o más de largo y 0,2 m o menos de grueso. También una placa colgada junto a otro poste ya reconocido, aunque no llegue al suelo, o con su propio poste debajo, separado de ella; y una placa en lo alto de un New Jersey. Con el pie tapado, solo con una placa fina (0,12 m o menos de grueso): una mata mide más.
-* **Cartel sobre postes**: de 2 m o más, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en dos postes o más (hasta cuatro, de 0,5 m o menos). Basta con que el pie de uno de sus postes esté en el suelo o tapado: uno ancho puede tener un poste detrás de un muro y otro más allá. Sobre un solo poste, aunque el panel sea grande, es una señal. Los apoyos de una banderola, que tocan su chapa, son también cartel.
+* **Señal**: de 1,4 m o más, con un poste de 0,3 m o menos y una placa de 0,25 m o más de largo y 0,2 m o menos de grueso. También una placa colgada junto a otro poste ya reconocido, aunque no llegue al suelo, o con su propio poste debajo, separado de ella, aunque de él solo se vean trozos entre la hierba (si la placa mide 0,9 m de alto o más); y una placa en lo alto de un New Jersey. Con el pie tapado, solo con una placa fina (0,12 m o menos de grueso): una mata mide más.
+* **Cartel sobre postes**: de 2 a 9 m, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en dos postes o más (hasta cuatro, de 0,5 m o menos). Basta con que el pie de uno de sus postes esté en el suelo o tapado: uno ancho puede tener un poste detrás de un muro y otro más allá. Sobre un solo poste, aunque el panel sea grande, es una señal. De 6 m o más, solo si el panel es alto y lleno: los brazos de una farola doble o los largueros de un pórtico, no. Los apoyos de una banderola, que tocan su chapa, son también cartel.
 
 Las señales y los carteles tienen que estar junto a la carretera: con el suelo a 1,5 m o menos por encima o por debajo del del asfalto más cercano. Los que tienen el pie tapado, la placa en una barrera o el poste aparte, y los apoyos de las banderolas, además a 4 m o menos del asfalto. Así no salen las placas que se ven en lo alto de un talud o lejos de la carretera.
 
@@ -174,6 +176,10 @@ Todavía salen mal unos pocos casos:
 * un poste de señal sin placa de 1,2 a 1,5 m, el tutor de un árbol, una caña recta, un poste de nieve o los postes de una valla puestos a más de 5 m salen como hito;
 * un hito de 1,15 m o menos visto en oblicuo puede salir como bolardo;
 * un hito con hierba sin clasificar alrededor no sale.
+
+## Los hitos de vértice
+
+El hito de vértice es el semicilindro verde que avisa de una bifurcación, en el morro de un ramal. Sale con la clase de los hitos si está sobre el asfalto, mide de 0,7 a 1,6 m de alto y de 0,75 a 2,2 m de largo en planta, y sus paredes son lisas y curvas. Una caja o una mata no lo son. Un contenedor de esquinas redondas o un iglú de vidrio sobre el asfalto sale también como hito.
 
 ## Las flechas y el ceda el paso
 
@@ -331,6 +337,27 @@ códigos) y *Códigos no existentes*, con lo que dibuja cada uno. Con doble clic
 
 Lo mismo en el panel de un documento de dibujo; allí, **Supr** borra del dibujo el código seleccionado (se puede deshacer). La lista
 de códigos distingue mayúsculas: un trazado hecho antes del 05/12/2026 tiene el eje con *EjeTra*.
+
+## Los objetos del vectorial
+
+El vectorial de Clasificación de carreteras y el de Vectorial de carreteras llevan una base de datos con una fila por objeto: cada límite de calzada o de otro asfalto, eje, línea de carril, fondo de cuneta, cabeza o pie de talud, barrera, muro, farola, señal, cartel, bolardo, hito, flecha, ceda el paso, cebreado, mancha de marca vial y paso superior o túnel. Cada línea del dibujo enlaza con la fila de su objeto, y las líneas de un mismo objeto (los prismas de los postes y de la placa de un cartel; la zona y las bandas de un cebreado), con la misma.
+
+Las columnas, vacías donde no hay dato, son las de [los objetos del vectorial de FFCC](../ffcc/clasificacion-ffcc.md#los-objetos-del-vectorial) (la de la vía, siempre vacía). Los objetos de la [base de datos del inventario](#la-base-de-datos-del-inventario) llevan aquí sus mismos valores. En **DETALLE**, lo propio de cada uno:
+
+| Objeto | Detalle |
+| --- | --- |
+| Línea discontinua | El trazo y el vano. |
+| Barrera, muro | El ancho. |
+| Señal | El largo de su placa y la altura de su borde de abajo. |
+| Cartel | Los apoyos que llegan al suelo y, de su placa, el largo, el alto y la altura de su borde de abajo. |
+| Paso superior o túnel | Los apoyos y el canto del tablero. |
+| Flecha | Hacia dónde va. |
+| Cebreado | El número de bandas. |
+
+* **La tabla entera**: cinta **Editar**, grupo **Bases de datos**, **Base de datos**.
+* **El objeto de una línea**: con la línea seleccionada, **Información** (cinta **Editar**, grupo **Elementos**) y el botón **[Ver atr](../../otras-herramientas/editar-elementos/informacion-de-atributos.md)**, que da su ficha, con todas las columnas.
+
+Al guardar el vectorial en .bin, DXF, DWG o DGN, la base de datos va al lado, en un .dbf con el mismo nombre, y se lee al abrirlo.
 
 ## La base de datos del inventario
 
