@@ -90,6 +90,7 @@ La fachada (**edificación**) es el plano que forma la mayor parte del muro. Lo 
 
 * Si los pisos altos vuelan sobre la planta baja a lo ancho del edificio, la fachada de esos pisos es el plano del vuelo, y la de la planta baja, su propio muro.
 * Un mirador o una cornisa junto a un árbol se distingue de la copa por el color. En una nube sin color, o con los árboles sin hojas, puede salir como vegetación.
+* En un soportal, los pilares, el techo y el fondo siguen como edificación, y lo que hay debajo no pasa a la clase de ruido. Un soportal es un paso cubierto con dos o más pilares seguidos y tres o más huecos abiertos hasta el suelo. Un local con tres huecos seguidos hasta el suelo, en cuyos cristales no se haya medido nada, se trata igual: su interior no pasa a ruido. Con un solo pilar, o ninguno, es una entrada retranqueada: sus puertas y su armazón son **Elemento de fachada**.
 * Siguen como edificación lo que asoma por encima de una fachada (un ático, la medianera del edificio de al lado), la pared lateral de un edificio que se ve desde fuera y las paredes de las que no se ha podido medir la fachada, por ejemplo en el borde de la nube.
 
 ## Vegetación suelta
