@@ -129,7 +129,7 @@ Solo cuenta lo que está a 3,5 m o más sobre el suelo y no tiene edificación p
 
 Con MMS, se detectan las barreras a lo largo de la vía y junto a la calzada: quitamiedos (biondas), barreras de hormigón (New Jersey), también las de obra en bloques sueltos alineados, y pretiles de puente. Se clasifican como **Barrera**. Las vallas de malla y las barandillas a lo largo de la vía, de hasta 3 m de alto, se clasifican como **Valla**.
 
-También se buscan las vallas y las barandillas de barrotes o de malla medidas a trozos, las que cruzan un arbusto o tienen un seto detrás y las de obra. Tienen que medir 5 m o más de largo y de 0,75 a 2,4 m de alto, con la cima a la misma altura, y dejar ver a través. Un murete, una tapia o un seto recortado, que no dejan ver a través, no son vallas. Las de menos de 5 m y las muy curvas pueden quedar sin clasificar. Una tapia lejana, medida con muy pocos puntos, puede salir como valla.
+También se buscan las vallas y las barandillas de barrotes o de malla medidas a trozos, las que cruzan un arbusto o tienen un seto detrás y las de obra. Tienen que medir 5 m o más de largo y de 0,75 a 2,4 m de alto, con la cima a la misma altura, y dejar ver a través. El bordillo o el zócalo en que está la valla, de hasta 0,3 m de alto, va con ella. Un murete, una tapia o un seto recortado, que no dejan ver a través, no son vallas. Las de menos de 5 m y las muy curvas pueden quedar sin clasificar. Una tapia lejana, medida con muy pocos puntos, puede salir como valla.
 
 Al otro lado de una barrera (el contrario a la trayectoria o, sin ella, al de más calzada) no hay calzada:
 
