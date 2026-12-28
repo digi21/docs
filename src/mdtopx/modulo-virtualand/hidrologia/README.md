@@ -13,6 +13,8 @@ Las herramientas del panel **Hidrología** de la [ficha VirtuaLand](../../fichas
 
 Las cinco trabajan sobre las cotas de los nodos del DEM, que no hace falta que esté suavizado, y no se pueden usar con un DEM variable. Los nodos sin dato y el borde del DEM hacen de desagüe: el agua que llega a ellos sale del modelo.
 
+Cada cuadro recuerda los valores que se usaron la última vez. El botón **Valores por defecto** repone los iniciales de ese cuadro, sin tocar los ficheros elegidos.
+
 ## Cómo corre el agua
 
 Salvo en el encharcamiento y en la simulación 2D, el agua corre sobre el DEM con las depresiones rellenas hasta su cota de rebose (algoritmo Priority-Flood): así cada nodo drena hasta el borde. Cada nodo desagua en el vecino, de sus ocho, hacia el que el terreno baja más (D8). La **acumulación** de un nodo es la superficie, en metros cuadrados, que drena por él.

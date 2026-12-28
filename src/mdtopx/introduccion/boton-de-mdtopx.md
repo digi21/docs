@@ -42,5 +42,6 @@ Al hacer clic en el botón de MDTopX ![botón de MDTopX](../../images/boton-mdto
 * **Configurar impresora**: Configura el dispositivo de salida de impresión.
 * **Lista de archivos recientes**: Muestra los últimos documentos utilizados. Es una manera rápida de abrir documentos ya generados. Por defecto muestra 10 archivos; la cantidad se puede cambiar entre 1 y 16 en las [**Opciones**](../otras-herramientas/opciones.md). Si se elige un archivo que ya no existe en el disco, el programa lo quita de la lista. Si se elige un archivo que ya está abierto, el programa avisa y el archivo se queda en la lista.
 * **Cerrar**: Cierra el documento actual. Si el documento ha sido modificado y no ha sido salvado antes, el programa preguntará por ello.
+* **Cerrar todos los documentos**: Cierra todos los documentos abiertos sin salir del programa. Antes de cerrar el primero, pregunta si se guarda cada uno de los que tienen cambios. Si se pulsa **Cancelar** en cualquiera de ellos, no se cierra ninguno. La misma opción está en el menú del botón [**Ventanas**](../fichas-de-herramientas/ficha-de-herramientas-inicio/ventana.md).
 
 Además de las opciones del menú, se muestran un botón para modificar las [**Opciones**](../otras-herramientas/opciones.md) generales de la aplicación.

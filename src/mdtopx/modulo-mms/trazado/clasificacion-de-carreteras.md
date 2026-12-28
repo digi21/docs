@@ -7,7 +7,7 @@ Clasifica la nube de una carretera tomada con un sistema de cartografía móvil 
 
 Detecta los elementos siguientes:
 
-* la calzada, los arcenes, las marcas viales (lineales y superficiales), el otro asfalto (accesos, apartaderos), la mediana, las cunetas, los taludes y el resto del suelo;
+* la calzada, los arcenes (de la línea de borde continua a la barrera o al borde de la plataforma), las marcas viales (lineales y superficiales), el otro asfalto (accesos, apartaderos; también con una marca vial o un parcheo más oscuro dentro), la mediana (entre las dos calzadas), las cunetas, los taludes y el resto del suelo;
 * los vehículos sobre la calzada (también uno visto solo por un costado y uno que va a la velocidad del sensor, que sale estirado); el asfalto que se ve por debajo de ellos, calzada;
 * los pasos superiores y los túneles;
 * los pórticos y banderolas de señalización, con los pilares que los sostienen;
@@ -19,6 +19,14 @@ Detecta los elementos siguientes:
 * los cables aéreos (las líneas eléctricas y telefónicas que cruzan la carretera o van a lo largo), solo con la clase de sus
   puntos: no van al vectorial ni a la base de datos;
 * la vegetación baja y el ruido bajo el suelo.
+
+La mediana, las cunetas, los taludes, el otro asfalto y el resto del suelo toman en cada sitio lo más abundante en 5 m a lo
+largo de la carretera: así no salen a rayas.
+
+Lo de detrás de la barrera del borde es suelo, cuneta o talud, salvo que sea una calzada o un ramal: con una línea pintada de
+20 m o más, unido a la plataforma en una nariz, de 6 m o más de ancho, que sale a ella por un hueco de la barrera o que sigue
+en su plano, liso, 6 m o más (la calzada de enfrente, tras la mediana). La berma al pie de un desmonte, de 1,5 m o menos, es
+talud.
 
 Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos.
 
@@ -54,7 +62,7 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
   * el fondo de las cunetas;
   * la cabeza y el pie de los taludes;
   * el eje de cada barrera y de cada muro, con su prisma (abajo, en su pie, y arriba, en su cima);
-  * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana.md): el prisma de su fuste, el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
+  * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana.md): el prisma de su fuste (con la orientación de su cabeza), el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
   * cada bolardo y cada hito de arista: un prisma del suelo a su cima y un punto en su pie;
   * cada flecha y cada ceda el paso: el contorno de su figura de la Norma 8.2-IC, puesto donde está (ver
     [abajo](#las-flechas-y-el-ceda-el-paso));

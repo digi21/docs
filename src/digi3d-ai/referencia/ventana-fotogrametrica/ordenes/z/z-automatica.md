@@ -37,6 +37,26 @@ El cálculo se realiza en la ventana fotogramétrica activa.
 
 Si una espera al pulsar el pedal dura los 300 ms sin que termine el cálculo de ninguna zona, Digi3D.AI omite la espera en las pulsaciones posteriores del pedal de datos; la espera vuelve a aplicarse cuando termina el cálculo de alguna zona.
 
+## Modelos cónicos sin puntos de apoyo con Z
+
+Con el sensor **Cónico (estereoscópico)**, Digi3D.AI busca las alturas en un intervalo que calcula con los puntos de apoyo con Z de la orientación absoluta. Si el modelo no tiene esos puntos, por ejemplo un modelo de Pix4D, Digi3D.AI calcula el intervalo con las propias imágenes:
+
+1. Empieza a calcular alturas en un intervalo inicial, en el que se solapan las dos imágenes.
+2. A la vez, busca puntos homólogos en toda la zona común de las dos imágenes y calcula con ellos un intervalo de alturas más estrecho.
+3. Cuando termina la búsqueda, empieza a calcular alturas en el intervalo nuevo.
+
+Digi3D.AI utiliza las alturas del intervalo inicial hasta que, con el cursor quieto, se cumple alguna de estas condiciones:
+
+* No hay altura del intervalo inicial para la posición del cursor.
+* La altura del intervalo nuevo tiene una resolución igual o mayor que la del intervalo inicial.
+* El cálculo con el intervalo nuevo ha terminado con una altura para esa posición.
+
+Cuando se cumple alguna de estas condiciones, Digi3D.AI utiliza las alturas del intervalo nuevo.
+
+La búsqueda se inicia al activar la Z automática. Mientras Digi3D.AI busca el intervalo de alturas y no hay altura para la posición del cursor, la barra de estado muestra `(calculando el intervalo de alturas)`. Si la búsqueda no encuentra puntos suficientes, Digi3D.AI sigue utilizando el intervalo inicial.
+
+Digi3D.AI conserva el resultado de la búsqueda del intervalo de alturas mientras la ventana fotogramétrica está abierta. Repite la búsqueda si cambian las imágenes, las cámaras o las orientaciones del modelo, y al volver a activar la Z automática si un error interrumpió la búsqueda anterior y han pasado 30 segundos.
+
 ## La barra de estado
 
 Cuando la barra de estado muestra las coordenadas del terreno (orden [VER\_COORDENADAS](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/v/ver-coordenadas.md)), Digi3D.AI añade estos textos detrás de las coordenadas:
@@ -44,6 +64,7 @@ Cuando la barra de estado muestra las coordenadas del terreno (orden [VER\_COORD
 | Texto | Significado |
 | :--- | :--- |
 | `(correlación)` | La altura de la posición del cursor está calculada por correlación. |
+| `(calculando el intervalo de alturas)` | No hay altura para la posición del cursor y Digi3D.AI está buscando el intervalo de alturas de un [modelo cónico sin puntos de apoyo con Z](#modelos-cónicos-sin-puntos-de-apoyo-con-z). El cursor conserva la Z. |
 | `(sin altura)` | No hay altura para la posición del cursor: el cálculo está pendiente o ha terminado sin un resultado. El cursor conserva la Z. |
 | `[último punto: Z provisional]` | El último punto registrado con el pedal de datos tiene una altura que no es de resolución completa. |
 | `[último punto: sin altura]` | El último punto registrado con el pedal de datos no tiene una altura calculada. |
@@ -62,7 +83,7 @@ Los dos textos sobre el último punto se muestran mientras el cursor sigue en la
 * **Orientación**. El sensor Cónico (estereoscópico) necesita las dos cámaras, la orientación interna de las cámaras analógicas, la orientación relativa, la orientación absoluta y las dos imágenes. El sensor Satélite RPC (estereoscópico) necesita los coeficientes RPC de las dos imágenes y la orientación absoluta.
 * **Solape**. Las dos imágenes tienen que ser distintas y solaparse.
 * **Sistema de referencia de coordenadas (SRC)**. El SRC de la orientación absoluta tiene que ser proyectado o local en horizontal y usar el metro en horizontal y, si define la vertical, también en vertical. No necesita código EPSG (European Petroleum Survey Group). El sensor Cónico admite un modelo sin SRC y supone que sus coordenadas están en metros. El sensor Satélite RPC necesita un SRC definido y, si el SRC es local, una orientación absoluta calculada o leída de un archivo.
-* **Imágenes**. Las imágenes necesitan niveles piramidales. La Z automática no se puede activar si el intervalo de alturas del modelo supera el que permiten los niveles piramidales de la imagen izquierda. Una imagen remota tiene que ser un TIFF teselado o un GeoTIFF optimizado para acceso remoto (COG, *Cloud Optimized GeoTIFF*).
+* **Imágenes**. Las imágenes necesitan niveles piramidales. La Z automática no se puede activar si el intervalo de alturas del modelo supera el que permiten los niveles piramidales de la imagen izquierda. En un modelo cónico sin puntos de apoyo con Z, Digi3D.AI espera al resultado de la búsqueda del intervalo antes de mostrar el aviso de que el intervalo de alturas supera el que permiten los niveles piramidales de la imagen izquierda. Una imagen remota tiene que ser un TIFF teselado o un GeoTIFF optimizado para acceso remoto (COG, *Cloud Optimized GeoTIFF*).
 
 ## Límites
 

@@ -11,6 +11,8 @@ Al abrir un par, el sensor estereoscópico proyecta las dos imágenes al sistema
 
 Con el sensor estereoscópico, la orden [Z\_AUTOMATICA](../../ordenes/z/z-automatica.md) y el botón **Z automática** de la barra de herramientas del sensor activan el cálculo de la Z del cursor por correlación de las dos imágenes, sin un modelo digital del terreno cargado.
 
+Al abrir por primera vez un modelo con el sensor estereoscópico, Digi3D.AI busca por correlación un [punto del terreno](../../ordenes/i/ir-a-punto-origen.md) próximo al punto de origen del modelo y, si lo encuentra, mueve el cursor al punto encontrado.
+
 ## Proyectos con varios pares
 
 Un archivo de proyecto fotogramétrico (`.d3dprj`) puede reunir varios pares del sensor **Satélite RPC (estereoscópico)**, por ejemplo cuando las imágenes de un solo par no cubren toda la zona de trabajo. El panel [Proyecto fotogramétrico](../../../paneles/proyecto-fotogrametrico.md) carga cada par al seleccionarlo y puede cambiar de par automáticamente según la posición del cursor.

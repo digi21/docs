@@ -40,7 +40,7 @@ El volumen se conserva: la lluvia es igual a las pérdidas, más lo que sale del
   * **DEM: calado máximo**, **DEM: velocidad máxima**, **DEM: tiempo de llegada** y **DEM: calado final**: los valores de cada celda como DEM nuevos, para calcular con ellos o exportarlos. Vistos como un DEM no se leen bien: para mirar el resultado, use los mapas.
 * **Informe**
   * **Puntos de control (fichero, opcional)**: un fichero de puntos (Shape, DXF, DGN, BIN, GeoPackage, KML, TXT o CSV). En cada punto se guarda el calado unas 120 veces durante la simulación, y el informe dibuja cómo sube y baja el agua. Si se deja vacío, no hay puntos de control.
-  * **Informe HTML**: la página que lo explica todo: qué ha pasado, en frases; los tres mapas con su leyenda; el hidrograma de cada punto de control; la lluvia, el balance del agua, las zonas mayores y los parámetros. Se propone junto al DEM; el botón **...** permite elegir otro fichero. Si el fichero existe, se sustituye. Al terminar, el informe se abre en el navegador.
+  * **Informe HTML**: la página que lo explica todo: qué ha pasado, en frases; los tres mapas con su leyenda; el hidrograma de cada punto de control; la lluvia, el balance del agua, las zonas mayores y los parámetros. Se propone junto al DEM; el botón **...** permite elegir otro fichero. Si se escribe solo un nombre, sin carpeta, va a la carpeta del DEM. Si el fichero existe, se sustituye. Al terminar, el informe se abre en el navegador.
 
 Al pulsar **Aceptar** se comprueban el hietograma, que exista el fichero de puntos de control (si se ha escrito) y la carpeta del informe; si algo falla, el cuadro sigue abierto con el campo marcado. Durante el cálculo, la barra de progreso avanza con el tiempo simulado, y se puede cancelar.
 

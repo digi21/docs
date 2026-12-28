@@ -8,39 +8,45 @@ Desde el cuadro de diálogo de la [clasificación urbana](../clasificacion-urban
 ## Clases LiDAR
 
 | Tipo de punto | Clase por defecto |
-|---|---|
-| Calzada | 35 |
-| Acera | 40 |
-| Bordillo | 38 |
+| --- | --- |
+| Calzada | 11 |
+| Acera | 64 |
+| Bordillo | 65 |
 | Fachada (edificación) | 6 |
 | Otro suelo | 2 |
 | Objeto sin tipo | 1 |
 | Sin clasificar | 1 |
 | Copa de árbol | 5 |
-| Farola | 101 |
-| Vehículo | 103 |
-| Barrera (quitamiedos, New Jersey, pretil de puente) | 104 |
-| Señal | 106 |
-| Bolardo | 108 |
-| Mobiliario | 109 |
-| Elemento de fachada | 110 |
-| Alcorque | 46 |
-| Bajo el pavimento (pozo) | 47 |
-| Rejilla de pozo | 48 |
-| Cable aéreo | 121 |
-| Tronco | 150 |
-| Poste y otros | 100 |
-| Calzada inferida | 42 |
-| Acera inferida | 43 |
-| Bordillo inferido | 44 |
-| Suelo inferido | 45 |
-| Marca vial lineal | 36 |
-| Marca vial superficial | 37 |
-| Tapa de registro y sumidero | 41 |
-| Cable inferido | 49 |
-| Valla | 111 |
+| Farola | 81 |
+| Vehículo | 82 |
+| Barrera (quitamiedos, New Jersey, pretil de puente) | 83 |
+| Señal | 85 |
+| Bolardo | 87 |
+| Mobiliario | 88 |
+| Elemento de fachada | 89 |
+| Alcorque | 76 |
+| Bajo el pavimento (pozo) | 75 |
+| Rejilla de pozo | 74 |
+| Cable aéreo | 92 |
+| Tronco | 93 |
+| Poste y otros | 80 |
+| Calzada inferida | 11 |
+| Acera inferida | 64 |
+| Bordillo inferido | 65 |
+| Suelo inferido | 2 |
+| Marca vial lineal | 67 |
+| Marca vial superficial | 68 |
+| Tapa de registro y sumidero | 73 |
+| Cable inferido | 92 |
+| Valla | 90 |
+| Otro asfalto | 66 |
+| Peatón | 97 |
 
-Las clases «inferidas» del suelo son las de los puntos sintéticos del suelo que tapan los coches aparcados (solo con MMS). La de cable inferido, la de los puntos sintéticos que rellenan los huecos de un cable aéreo.
+La clase «Poste y otros» reúne los postes sin placa y los objetos sin tipo conocido que se apoyan en el suelo y tienen el tamaño del mobiliario urbano, de 0,4 a 3 m de alto y hasta 3 m de largo: una fuente, un bloque de hormigón, una jardinera, una señal de obra. Los objetos más grandes o más pequeños quedan sin clasificar.
+
+La clase «Peatón» es la de las personas de pie y separadas de otros objetos, que se reconocen por el tamaño y por la forma de la cabeza. Las que van agachadas o muy juntas pueden quedar en «Poste y otros». Con la precisión de estas nubes, algún objeto del tamaño y la forma de una persona puede acabar en «Peatón».
+
+Las clases «inferidas» del suelo son las de los puntos sintéticos del suelo que tapan los coches aparcados (solo con MMS). La de cable inferido, la de los puntos sintéticos que rellenan los huecos de un cable aéreo. Son las mismas clases que las de los puntos medidos: los puntos sintéticos se distinguen por su marca de sintético.
 
 ## Códigos vector
 

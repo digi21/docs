@@ -1,6 +1,6 @@
 # View
 <!-- id: vista -->
-<!-- origen: 35fee33f2d18c2c1d4b838bc239c483a21888960 -->
+<!-- origen: 76ae586cefbb08d5a43d14707ecd25a7c17c4e33 -->
 
 [Home tab](/mdtopx/fichas-de-herramientas/ficha-de-herramientas-inicio/)
 
@@ -16,8 +16,8 @@ This group contains commands controlling the view's appearance:
 * **Point thickness**: sets the thickness of digital model entities, whether points or cells. It also affects laser file point display.
 * **Limits**: displays a cube representing the document boundaries.
 * **Reference**: displays reference documents loaded with [Load reference](../../operaciones-con-archivos/abrir-archivos-de-referencia.md).
-* **Filled surfaces**: displays closed entities with a transparent fill matching the entity color.
-* **Opacity**: controls the opacity of closed vector entity fills.
+* **Filled surfaces**: fills the closed entities whose code has [Fill if closed](/mdtopx/otras-herramientas/lista-de-codigos/codigo-nuevo.md) checked, with the fill color of the code, and the surfaces of the planes.
+* **Opacity**: controls the opacity of those fills, from 1 (almost transparent) to 10 (opaque).
 
 Additional commands are not displayed, but can be added to the [Quick Access Toolbar](../../cinta-de-herramientas/barra-de-herramientas-de-acceso-rapido.md) or invoked with [keyboard shortcuts](../../introduccion/teclas-rapidas.md):
 

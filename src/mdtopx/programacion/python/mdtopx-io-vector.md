@@ -11,7 +11,7 @@ sus atributos de base de datos en `digi_attributes`. Todos siguen la
 | `bin` | DIGI binario (`.bin`) | ✔ | ✔ | `decimals` (2), `origin` ((0, 0, 0)); `write`: `wkt` |
 | `bind` | DIGI de doble precisión (`.bind`) | ✔ | ✔ | `write`: `wkt` |
 | `asc` | ASCII DIGI (`.asc`) | ✔ | ✔ | `write`: `decimals` (3) |
-| `dgn` | MicroStation DGN V8 (`.dgn`) | ✔ | ✔ | — |
+| `dgn` | MicroStation DGN (`.dgn`; lee V7 y V8 y escribe V8) | ✔ | ✔ | — |
 | `dwg` | AutoCAD DWG (`.dwg`) | ✔ | ✔ | — |
 | `dxf` | AutoCAD DXF (`.dxf`) | ✔ | ✔ | — |
 | `shp` | ESRI Shapefile (`.shp`) | ✔ | ✔ | Ver más abajo |
@@ -30,10 +30,15 @@ Detalles por formato:
   referencia va dentro del archivo.
 - **BIN y BIND**: `wkt` fija el sistema de referencia que se escribe. Si no se indica, se usa
   `scene.srs` y, si está vacío, un sistema local.
-- **DGN, DWG y DXF**: el nivel o la capa de cada elemento pasa a ser su `layer_code`. Los arcos y
-  elipses se convierten en polilíneas y las celdas o bloques se descomponen. DWG y DXF usan el mismo
-  plugin: la extensión decide el formato. Las entidades POINT de DWG y DXF y las líneas de DGN cuyo inicio
-  y fin coinciden se leen a `scene.points`, con el nivel o la capa en `layer_code`.
+- **DWG y DXF**: la capa de cada elemento pasa a ser su `layer_code`. Los arcos y elipses se convierten en
+  polilíneas y los bloques se descomponen. Usan el mismo plugin: la extensión decide el formato. Las
+  entidades POINT se leen a `scene.points`, con la capa en `layer_code`.
+- **DGN**: el `layer_code` de cada elemento sale de la tabla
+  [DGNBIN.tab](../../otras-herramientas/lista-de-codigos/dgnbin-tab.md) de la carpeta del archivo, por su
+  nivel, estilo, color y peso. Si no hay tabla o falta la combinación, es un código generado (`20-001`); un
+  nivel con nombre propio y una sola simbología conserva su nombre. Desde Python la tabla no se crea ni se
+  modifica. Los arcos, elipses y curvas se convierten en polilíneas, cada cadena compleja en una sola
+  polilínea y las celdas se descomponen. Las líneas cuyo inicio y fin coinciden se leen a `scene.points`.
 - **Shapefile y GeoPackage**: los puntos se leen como polilíneas de un solo vértice, los polígonos
   como polilíneas cerradas y los multipuntos como nubes. No se leen las columnas de atributos.
 - **KML**: las coordenadas geográficas se pasan a UTM en el huso `utm_zone` del hemisferio indicado.

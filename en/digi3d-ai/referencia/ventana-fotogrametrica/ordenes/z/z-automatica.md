@@ -1,6 +1,6 @@
 # AUTO\_Z
 <!-- id: z-automatica -->
-<!-- origen: a8332f722e3d9dda2147b247ac6cbce9c15486bb -->
+<!-- origen: d7c1916a90342098f4d4b9e096b703c35ed617c4 -->
 
 Enables or disables automatic Z for the sensor of the photogrammetric window.
 
@@ -38,6 +38,26 @@ The calculation runs in the active photogrammetric window.
 
 If a wait after pressing the pedal lasts the full 300 ms and the calculation of no area finishes, Digi3D.AI skips the wait for subsequent data pedal presses; the wait applies again once the calculation of an area finishes.
 
+## Conical models without ground control points with Z
+
+With the **Conical (Stereoscopic)** sensor, Digi3D.AI searches for heights within a range that it calculates from the ground control points with Z of the absolute orientation. If the model does not have those points, for example a Pix4D model, Digi3D.AI calculates the range from the images themselves:
+
+1. It starts calculating heights within an initial range, in which the two images overlap.
+2. At the same time, it searches for corresponding points in the whole common area of the two images and uses them to calculate a narrower height range.
+3. When the search finishes, it starts calculating heights within the new range.
+
+Digi3D.AI uses the heights from the initial range until, with the cursor still, one of these conditions is met:
+
+* There is no height from the initial range for the cursor position.
+* The height from the new range has the same or a higher resolution than the height from the initial range.
+* The calculation with the new range has finished with a height for that position.
+
+When one of these conditions is met, Digi3D.AI uses the heights from the new range.
+
+The search starts when you enable automatic Z. While Digi3D.AI is searching for the height range and there is no height for the cursor position, the status bar displays `(calculating the height range)`. If the search does not find enough points, Digi3D.AI continues to use the initial range.
+
+Digi3D.AI keeps the result of the height range search while the photogrammetric window is open. It repeats the search if the images, the cameras, or the orientations of the model change, and when you enable automatic Z again if an error interrupted the previous search and 30 seconds have passed.
+
 ## The status bar
 
 When the status bar displays ground coordinates (the [SEE\_COORDINATES](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/v/ver-coordenadas.md) command), Digi3D.AI adds these texts after the coordinates:
@@ -45,6 +65,7 @@ When the status bar displays ground coordinates (the [SEE\_COORDINATES](/digi3d-
 | Text | Meaning |
 | :--- | :--- |
 | `(image matching)` | The height at the cursor position was calculated by image matching. |
+| `(calculating the height range)` | There is no height for the cursor position and Digi3D.AI is searching for the height range of a [conical model without ground control points with Z](#conical-models-without-ground-control-points-with-z). The cursor keeps its Z. |
 | `(no height)` | There is no height for the cursor position: the calculation is pending or finished without a result. The cursor keeps its Z. |
 | `[last point: provisional Z]` | The last point recorded with the data pedal has a height that is not at full resolution. |
 | `[last point: no height]` | The last point recorded with the data pedal has no calculated height. |
@@ -63,7 +84,7 @@ The two texts about the last point are displayed while the cursor remains at the
 * **Orientation**. The Conical (Stereoscopic) sensor needs both cameras, the interior orientation of analog cameras, the relative orientation, the absolute orientation, and both images. The RPC Satellite (stereoscopic) sensor needs the RPC coefficients of both images and the absolute orientation.
 * **Overlap**. The two images must be different and must overlap.
 * **Coordinate reference system (CRS)**. The CRS of the absolute orientation must be horizontally projected or local, and it must use meters horizontally and, if it defines a vertical system, vertically. It does not need an EPSG (European Petroleum Survey Group) code. The Conical sensor accepts a model without a CRS and assumes that its coordinates are in meters. The RPC Satellite sensor needs a defined CRS and, if the CRS is local, an absolute orientation that has been calculated or read from a file.
-* **Images**. The images need pyramid levels. Automatic Z cannot be enabled if the height range of the model exceeds the range that the pyramid levels of the left image allow. A remote image must be a tiled TIFF or a Cloud Optimized GeoTIFF (COG).
+* **Images**. The images need pyramid levels. Automatic Z cannot be enabled if the height range of the model exceeds the range that the pyramid levels of the left image allow. In a conical model without ground control points with Z, Digi3D.AI waits for the result of the height range search before displaying the warning that the height range exceeds the range allowed by the pyramid levels of the left image. A remote image must be a tiled TIFF or a Cloud Optimized GeoTIFF (COG).
 
 ## Limitations
 

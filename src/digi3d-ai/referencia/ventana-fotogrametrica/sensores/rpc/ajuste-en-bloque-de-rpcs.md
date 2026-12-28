@@ -119,7 +119,7 @@ Un residuo que Digi3D.AI no puede calcular aparece como valor no numérico en la
 
 **Aceptar** guarda el ajuste si está calculado:
 
-* Los RPC corregidos de cada imagen, en `<directorio de trabajo>\<nombre de la imagen>.digi3d_rpcba`. El sensor Satélite RPC carga este archivo al abrir el modelo.
+* Los RPC corregidos de cada imagen, en `<directorio de trabajo>\<nombre de la imagen>.digi3d_rpcba`. El sensor Satélite RPC carga este archivo al abrir el modelo. Si los RPC de las imágenes están en archivos `_RPC.txt`, ISD o `.blk`, repite los ajustes guardados con versiones anteriores a la 2027.0.0.447: esas versiones convertían a números enteros los desplazamientos y las escalas de línea, muestra y altura de los RPC.
 * Las medidas, en `<directorio de trabajo>\<nombre del modelo>.rpcba`. El nombre del modelo es el nombre del archivo `.d3d` sin la extensión. La línea de cada punto de paso lleva un sexto campo `tie`. Al volver a abrir el panel, Digi3D.AI carga esas líneas como puntos de paso; un punto marcado `tie` cuyo nombre está en el archivo de puntos se carga como punto de apoyo con esas medidas.
 * El informe del ajuste, en `<directorio de trabajo>\<nombre del modelo>.rpcba.txt`. Consulta [Informe del ajuste](#informe-del-ajuste). El panel Resultados muestra la ruta del informe.
 
@@ -139,12 +139,12 @@ El archivo `<nombre del modelo>.rpcba.txt` es un archivo de texto en UTF-8, en e
    * **Ef** y **Ec**: fila y columna calculadas con el ajuste menos fila y columna medidas, en píxeles. Son los valores de las columnas **Ef(i)** y **Ec(i)**, o **Ef(d)** y **Ec(d)**, de la lista del panel.
    * **DX** y **DY**: coordenadas X e Y del punto donde el rayo correspondiente a la fila y la columna medidas en esa imagen interseca la superficie de altura constante situada a la cota del punto, menos las coordenadas X e Y del archivo de puntos.
 
-   Debajo de la tabla, el informe muestra los coeficientes de corrección de los RPC de la imagen (`IOCOEF_LINE` e `IOCOEF_SAMPLE`).
+   Debajo de la tabla, el informe muestra los coeficientes de corrección de los RPC de la imagen (`IOCOEF_LINE` e `IOCOEF_SAMPLE`), con 10 decimales.
 3. Una tabla del modelo estereoscópico, sin puntos de paso, con **DX**, **DY** y **DZ**: coordenadas ajustadas del punto menos coordenadas del archivo de puntos. Son los valores de las columnas **Ex**, **Ey** y **Ez** de la lista del panel.
 
 Debajo de cada tabla, el informe muestra el error medio cuadrático, la media y el máximo valor absoluto de cada columna de residuos. Si Digi3D.AI no puede calcular un valor de **DX** o **DY** de una imagen, deja la celda vacía y no la tiene en cuenta en las estadísticas de esa columna. X, Y, Z, DX, DY y DZ están en unidades del sistema de referencia de coordenadas del terreno.
 
-Este es el informe de un modelo de dos imágenes Pléiades Neo ajustado con 14 puntos de apoyo, en WGS 84 / UTM zone 19N:
+Este es el informe de un modelo de dos imágenes Pléiades Neo ajustado con 14 puntos de apoyo, en WGS 84 / UTM zone 19N. El informe se generó con una versión de Digi3D.AI anterior a la 2027.0.0.447, que escribía los coeficientes de corrección con 6 decimales:
 
 ```text
 Digi3D.AI - Informe del ajuste en bloque de coeficientes polinómicos racionales (RPC)

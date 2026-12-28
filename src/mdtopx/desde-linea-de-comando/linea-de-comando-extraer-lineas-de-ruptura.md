@@ -38,12 +38,13 @@ Claves del método hidrológico:
 
 Claves de los dos métodos:
 
+* **DistMaximaUnion**: distancia máxima de unión, en metros. Las líneas con un hueco entre ellas de hasta esta distancia se unen en una sola (ver [Extraer líneas de ruptura](/mdtopx/modulo-virtualand/extraer-lineas-de-ruptura.md)). Con 0 no se une nada; con un valor negativo, MDTopX usa diez veces el paso de la rejilla. Valor predeterminado: -1.
 * **CodigoVaguadas**: código en el que MDTopX registra las líneas de vaguada. Valor predeterminado: A0.
 * **CodigoDivisorias**: código en el que MDTopX registra las líneas divisorias. Valor predeterminado: R0.
 * **CodigoCumbres**: código en el que MDTopX registra los puntos de cumbre. Valor predeterminado: R0.
 * **CodigoFondos**: código en el que MDTopX registra los puntos de fondo. Valor predeterminado: A0.
 * **CodigoCollados**: código en el que MDTopX registra los puntos de collado. Valor predeterminado: V0.
-* **IncluirPuntos**: 0 (sin puntos de interés ni textos) o 1 (incluye las cumbres, los fondos y los collados como puntos y, si AlturaCota no es 0, un texto con su cota junto a cada uno). Valor predeterminado: 1.
+* **IncluirPuntos**: 0 (sin puntos de interés ni textos) o 1 (incluye las cumbres, los fondos y los collados como puntos y, si AlturaCota no es 0, un texto con su cota junto a cada uno). Con 0, el método hidrológico no los busca: en un modelo grande tarda mucho menos y las líneas son las mismas. Valor predeterminado: 1.
 * **AlturaCota**: altura en metros del texto con la cota. Con el valor 0, MDTopX no añade textos aunque IncluirPuntos valga 1. Valor predeterminado: 1.
 * **DxCota**: desplazamiento horizontal en metros del texto respecto al punto. Valor predeterminado: 0,5.
 * **DyCota**: desplazamiento vertical en metros del texto respecto al punto. Valor predeterminado: 0,5.
@@ -77,6 +78,7 @@ Metodo = 1
 AreaMinimaValle = 0
 PersistenciaMinima = 1
 CodigoPorOrden = 1
+DistMaximaUnion = 20
 CodigoVaguadas = A0
 CodigoDivisorias = R0
 IncluirPuntos = 1

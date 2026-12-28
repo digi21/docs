@@ -32,8 +32,9 @@ Este cuadro de diálogo, que abre el botón **Códigos vector...** de los cuadro
 | Caja de registro de vía | CREGIS |
 | Armario de vía | ARMARI |
 | Farola | FAROLA |
+| Contorno de techado | TECHAD |
 
-Por defecto, los del catálogo de códigos de MDTopX. El borde de andén (BANDEN) y la coronación de muro (MURO) llevan también el pie de su cara. Qué es cada elemento: ver [Clasificación FFCC](clasificacion-ffcc.md).
+Por defecto, los del catálogo de códigos de MDTopX. El borde de andén (BANDEN) y la coronación de muro (MURO) llevan también el pie de su cara. El contorno de techado (TECHAD) es una línea cerrada: se rellena si el código tiene marcado [Rellenar si está cerrada](../../otras-herramientas/lista-de-codigos/codigo-nuevo.md). Qué es cada elemento: ver [Clasificación FFCC](clasificacion-ffcc.md).
 
 * **Valores por defecto**: Pone en la tabla los códigos por defecto. No se aplican hasta que pulse **Aceptar**.
 * **Aceptar**: Vuelve al cuadro de Clasificación FFCC con los códigos de la tabla.

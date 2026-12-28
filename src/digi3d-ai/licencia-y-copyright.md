@@ -49,7 +49,7 @@ El texto completo de la licencia y de los avisos de cada biblioteca está en el 
 | [Expat](https://github.com/libexpat/libexpat) | 2.7.4 | `MIT` (licencia MIT) | Thai Open Source Software Center Ltd, Clark Cooper y los mantenedores de Expat | Lectura de XML en Python. |
 | [GLEW](https://github.com/nigels-com/glew) | 2.3.1 | `BSD-3-Clause AND MIT` (BSD de 3 cláusulas y MIT) | Milan Ikits, Marcelo E. Magallon, Lev Povalahev, Brian Paul y The Khronos Group | Inicialización de las extensiones de OpenGL. |
 | [GLM](https://github.com/g-truc/glm) | 1.0.3 | Happy Bunny License o `MIT` (licencia MIT), a elección del licenciatario | G-Truc Creation | Cálculo matricial en el motor OpenGL. |
-| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 | `MIT` (licencia MIT) | Microsoft Corporation | Tipos auxiliares de C++ en todos los módulos. |
+| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 y 4.2.2 | `MIT` (licencia MIT) | Microsoft Corporation | Tipos auxiliares de C++ en todos los módulos. |
 | [IFC++](https://github.com/ifcquery/ifcplusplus) | 4.1.1 | `MIT` (licencia MIT) | Fabian Gerold | Exportación a formato IFC. |
 | [JsonCpp](https://github.com/open-source-parsers/jsoncpp) | 1.9.6 | `MIT` (licencia MIT) | Baptiste Lepilleur y los autores de JsonCpp | Dependencia del cargador de OpenXR. |
 | [kuba--/zip](https://github.com/kuba--/zip) | 0.3.7 | `MIT` (licencia MIT) | Kuba Podgórski | Lectura de archivos ZIP dentro de assimp. |
@@ -68,7 +68,7 @@ El texto completo de la licencia y de los avisos de cada biblioteca está en el 
 | [OpenSSL](https://www.openssl.org/) | 3.6.1 | `Apache-2.0` (Apache License 2.0) | The OpenSSL Project Authors | Conexiones cifradas de libpq y de Python. |
 | [OpenXR SDK (cargador de OpenXR)](https://github.com/KhronosGroup/OpenXR-SDK) | 1.1.65 | `Apache-2.0` (Apache License 2.0) | The Khronos Group Inc. | Conexión de la ventana fotogramétrica con los visores de realidad virtual. |
 | [poly2tri](https://github.com/jhasse/poly2tri) | 2023-12-27 | `BSD-3-Clause` (BSD de 3 cláusulas) | Poly2Tri Contributors | Triangulación de polígonos dentro de assimp. |
-| [pugixml](https://github.com/zeux/pugixml) | 1.15 | `MIT` (licencia MIT) | Arseny Kapoulkine | Lectura de XML dentro de assimp. |
+| [pugixml](https://github.com/zeux/pugixml) | 1.16 | `MIT` (licencia MIT) | Arseny Kapoulkine | Lectura de XML dentro de assimp y de los metadatos de las imágenes de satélite. |
 | [pybind11](https://github.com/pybind/pybind11) | 3.0.1 | `BSD-3-Clause` (BSD de 3 cláusulas) | Wenzel Jakob | Módulos de Python `digi21`. |
 | [Python](https://www.python.org/) | 3.12.13 | `Python-2.0` (Python License 2.0) | Python Software Foundation | Intérprete de Python embebido y su biblioteca estándar. |
 | [RapidJSON](https://rapidjson.org/) | 2025-02-26 | `MIT` (licencia MIT) | THL A29 Limited (Tencent) y Milo Yip | Lectura de JSON dentro de assimp. |

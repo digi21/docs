@@ -11,7 +11,7 @@ Esta herramienta calcula las líneas de ruptura de un modelo digital del terreno
 
 * **Clásico**: busca, en cada celda de la superficie suavizada, los puntos donde la pendiente por filas o por columnas cambia de signo, y los une en líneas. Da muchas líneas, también las de detalle, sin jerarquía y dependiendo de la orientación de la rejilla.
 * **Hidrológico (jerarquía y atributos)**: calcula cómo drena el agua por el DEM y obtiene:
-  * las **vaguadas** como una red de cauces con su jerarquía, ajustadas al fondo de la superficie suavizada (no dependen de la orientación de la rejilla);
+  * las **vaguadas** como una red de cauces con su jerarquía, ajustadas al fondo de la superficie suavizada (no dependen de la orientación de la rejilla). Cada cauce es una sola línea, desde su cabecera hasta donde sale del modelo o desemboca en otro;
   * las **divisorias** como los límites entre cuencas, solo donde hay una cresta;
   * las **cumbres, fondos y collados** importantes, filtrados por su persistencia.
 
@@ -31,7 +31,10 @@ Esta herramienta calcula las líneas de ruptura de un modelo digital del terreno
 
 ## Para los dos métodos
 
-* **Incluir puntos importantes**: incluye las cumbres, los fondos y los collados como puntos y, junto a cada uno, un texto con su cota. Se indica la altura del texto (con 0, sin textos) y su posición respecto al punto (dX y dY), en metros. Desmarcada, el resultado no lleva puntos ni textos.
+* **Distancia máxima de unión**: en metros. Las líneas con un hueco entre ellas de hasta esta distancia se unen en una sola. Al abrir el cuadro propone diez veces el paso de la rejilla; con 0 no se une nada.
+  * Con el método hidrológico se unen los trozos de las divisorias, que se cortan donde la cresta se pierde. Primero, los de la misma divisoria, siguiendo su trazado; después, los de divisorias distintas, por los extremos que son el más cercano el uno del otro. No se une nada que cruce una vaguada, ni dos líneas que se doblarían sobre sí mismas.
+  * Con el método clásico se unen las líneas del mismo código por sus extremos más cercanos, como en [Juntar entidades cercanas](/mdtopx/otras-herramientas/editar-elementos/juntar-entidades-cercanas.md).
+* **Incluir puntos importantes**: incluye las cumbres, los fondos y los collados como puntos y, junto a cada uno, un texto con su cota. Se indica la altura del texto (con 0, sin textos) y su posición respecto al punto (dX y dY), en metros. Desmarcada, el resultado no lleva puntos ni textos. Además, con el método hidrológico MDTopX no los busca, y en un modelo grande tarda mucho menos; las líneas son las mismas.
 * **Códigos**: códigos en los que se registran las vaguadas, las divisorias, las cumbres, los fondos y los collados.
 
 ## Resultado
@@ -51,7 +54,7 @@ Los campos son:
 | TIPO | VAGUADA, DIVISORIA, CIMA, HOYA o COLLADO. |
 | ID | Número de la línea o del punto. |
 | ABAJO | Vaguadas: ID de la vaguada en la que desemboca; −1 si sale del modelo. |
-| ORDEN | Vaguadas: orden de Strahler. Divisorias: el orden de la vaguada en la que se juntan las dos cuencas que separa. |
+| ORDEN | Vaguadas: orden de Strahler. Divisorias: el orden de la vaguada en la que se juntan las dos cuencas que separa; en una divisoria unida, el mayor de los de sus trozos. |
 | SHREVE | Vaguadas: número de cabeceras que tiene aguas arriba. |
 | HORTON | Vaguadas: orden de Horton (el cauce principal conserva el orden mayor hasta su cabecera). |
 | HACK | Vaguadas: orden de Hack (1 en el cauce principal, 2 en sus afluentes…). |
@@ -60,8 +63,8 @@ Los campos son:
 | LONGITUD | Longitud en planta, en metros. |
 | DESNIVEL | Diferencia de cota entre el primer y el último punto, en metros. |
 | PEND_MED | Pendiente media: DESNIVEL / LONGITUD. |
-| CAMBIO_PEN | Cambio de pendiente medio a un lado y otro de la línea: cuanto mayor, más marcada es la ruptura. |
-| AJUSTADA | Parte de los vértices (de 0 a 1) que caen en un fondo o en una cresta de la superficie. |
+| CAMBIO_PEN | Cambio de pendiente medio a un lado y otro de la línea: cuanto mayor, más marcada es la ruptura. Los huecos cerrados no cuentan. |
+| AJUSTADA | Parte de los vértices (de 0 a 1) que caen en un fondo o en una cresta de la superficie. Baja en las líneas con huecos cerrados. |
 | PESO | Importancia de la línea, de 0 a 1, a partir del cambio de pendiente y del orden. Sirve para filtrar o simbolizar. |
 | COTA | Puntos: cota, en metros. |
 | PERSIST | Puntos: persistencia, en metros. Vacío en la cumbre más alta (en la de cada zona con datos, si hay varias). |
@@ -77,7 +80,8 @@ En una vista de triangulación, la misma orden abre el cuadro **Buscar líneas d
 * **Hidrológico (jerarquía y atributos)**: el mismo método que en un DEM, sobre los triángulos, con los mismos campos (son los mismos datos: lo que se cambie aquí se ve en el cuadro del DEM, y al revés). No hace falta suavizar nada:
   * las vaguadas y las divisorias van por las aristas de la triangulación, y las cumbres, los fondos y los collados son vértices;
   * el dibujo lleva la misma tabla de atributos; en AJUSTADA, un vértice cuenta si el terreno sube a los dos lados de la línea (vaguadas) o baja a los dos lados (divisorias);
-  * con **Área mínima de valle** a 0, MDTopX usa el 0,2 % de la superficie de la triangulación.
+  * con **Área mínima de valle** a 0, MDTopX usa el 0,2 % de la superficie de la triangulación;
+  * con **Distancia máxima de unión**, dos divisorias distintas se unen solo si hay un camino por aristas de hasta esa distancia. El cuadro propone diez veces el lado medio de los triángulos.
 
 Para los dos métodos:
 

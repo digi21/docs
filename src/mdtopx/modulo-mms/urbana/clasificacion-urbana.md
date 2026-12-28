@@ -22,7 +22,7 @@ Las líneas de rotura y el inventario se crean en un documento nuevo llamado *Cl
 
 * **MMS de vehículo (por la calzada)**: un sistema móvil sobre un coche, que circula por la calzada.
 * **Escáner SLAM a mano (también aceras)**: una mochila o un escáner de mano, con un recorrido más irregular que puede ir también por las aceras.
-* **Trayectoria (opcional, solo MMS)**: el archivo con la trayectoria del vehículo. Puede ser un archivo de viales (se usa su trazado) o cualquier archivo que lea MDTopX. Se usa la línea más larga del archivo; si el archivo no tiene líneas (por ejemplo, las posiciones de las fotografías panorámicas), se usan sus puntos en el orden del archivo. Dos posiciones o vértices a más de 15 m se toman como un hueco de la trayectoria (el vehículo no grabó ahí), salvo en una línea cuando el tramo sigue en línea recta con el anterior y el siguiente (un eje de la calle dibujado con rectas largas). La trayectoria sirve para buscar las filas de coches aparcados y el lado de la vía de cada barrera y, en un proyecto, decide qué archivo se queda con cada tramo.
+* **Trayectoria (opcional, solo MMS)**: el archivo con la trayectoria del vehículo. Puede ser un archivo de viales (se usa su trazado) o cualquier archivo que lea MDTopX. Se usa la línea más larga del archivo; si el archivo no tiene líneas (por ejemplo, las posiciones de las fotografías panorámicas), se usan sus puntos en el orden del archivo. Dos posiciones o vértices a más de 15 m se toman como un hueco de la trayectoria (el vehículo no grabó ahí), salvo en una línea cuando el tramo sigue en línea recta con el anterior y el siguiente (un eje de la calle dibujado con rectas largas). La trayectoria sirve para buscar las filas de coches aparcados y el lado de la vía de cada barrera y, en un proyecto, decide qué archivo se queda con cada tramo. Si la trayectoria pasa lejos de casi toda la calzada de la nube, MDTopX avisa al acabar, porque seguramente es la de otra calle.
 * **Densidad (0: la estimada)**: los puntos por metro cuadrado en el suelo junto al sensor. Con 0, se estima a partir de la nube. Junto con el sensor, fija el tamaño del vóxel.
 * **Intensidad comparable entre pasadas**: márquelo si la intensidad de los puntos es comparable entre haces y pasadas. No lo marque con sensores que no la calibran (por ejemplo, Velodyne).
 * **Margen de contexto (proyecto SLAM)**: en un proyecto SLAM, cada archivo se procesa con los puntos de los demás que quedan a esta distancia de su límite. Solo se usa en proyectos con escáner SLAM.
@@ -52,6 +52,7 @@ Todos en metros.
 * **Conservar la clase de los puntos ya clasificados**: los puntos que ya tienen clase (distinta de 0, nunca clasificado, y de 1, sin clasificar) la conservan. Solo se clasifican los demás. Los puntos que quedan fuera de lo procesado también conservan su clase.
 * **Añadir los puntos sintéticos del suelo que tapan los coches (MMS)**: se añaden a la nube puntos del suelo en las sombras de los coches aparcados, con su clase (calzada, acera, bordillo o suelo «inferidos»). Solo con MMS y con la clasificación de los puntos. No tienen color, pero sí tiempo GPS: el del coche u objeto que tapa ese suelo (el punto medido que no es suelo más cercano, a 5 m como mucho), para poder seleccionarlos por tiempo GPS junto con él. Se reconocen porque tienen número de retorno 0 (no son un eco del láser) y una de las clases inferidas. Si vuelve a clasificar la nube, los sintéticos de la vez anterior no se procesan ni se reclasifican; con esta casilla marcada, se sustituyen por los nuevos; sin ella, se conservan. Para poder reconocerlos, los puntos medidos de la nube tienen que tener número de retorno y las cuatro clases inferidas tienen que ser distintas de las demás clases de la tabla y de la 0. Si no se cumple, no se añaden puntos sintéticos.
 
+* **Clasificar como ruido los puntos detrás de las fachadas, a través de las ventanas**: los puntos que el láser midió dentro de los edificios a través de las ventanas, los escaparates, las rejas y las puertas cerradas o entornadas pasan a la clase de ruido (la 7 por defecto, que se puede cambiar en **Clases LiDAR…**). También el suelo y las paredes de dentro. El interior de un portal abierto y de los pasos por los que se puede entrar desde la calle se queda como estaba, igual que las terrazas y los balcones, la pared lateral de una esquina y lo que se ve por encima de una fachada (un tejado, un ático o la medianera del edificio de al lado). Sin esta casilla, los puntos de detrás de las fachadas que saldrían como edificación se clasifican como **Elemento de fachada**. Solo se usa con la clasificación de los puntos. Desactivada por defecto.
 * **Ortofotos de fachada**: una ortofoto por fachada detectada. Desactivada por defecto.
 * **Ortofoto del suelo**: una ortofoto en planta del suelo. Desactivada por defecto.
 * **Color RGB** / **Intensidad**: el dato con que se pintan las ortofotos (las dos usan el mismo). Con intensidad, se pintan con la paleta de «Generar raster», y salen aunque la nube no tenga color.
@@ -68,6 +69,10 @@ Abren las tablas con la clase LiDAR de cada tipo de punto y el código vector de
 
 Abra la nube de puntos y pulse **Clasificación urbana**. La nube se clasifica en memoria. Si se clasifican los puntos, se puede deshacer (salvo en nubes muy grandes, de las que MDTopX no guarda copia).
 
+## Generar otra vez las entidades y las ortofotos
+
+Si corrige a mano la clase de algunos puntos de una nube ya clasificada, use el botón **Vectorial urbano**. Con esa clasificación, sin volver a clasificar los puntos, genera otra vez las líneas de rotura, el inventario urbano y, si se marcan, las ortofotos de fachada y la del suelo. Las fachadas salen solo de los puntos de las clases de edificación y de elementos de fachada: si quita esas clases a una parte de una fachada, esa parte deja de salir. Las ortofotos se escriben con los mismos nombres y sustituyen a las anteriores. Si ahora salen menos fachadas, las ortofotos que sobran no se borran.
+
 ## Un proyecto
 
 Con un proyecto abierto, pulse **Clasificación urbana** y elija los archivos que se van a procesar. Los archivos se procesan uno a uno, para no cargar el proyecto entero en memoria.
@@ -78,6 +83,32 @@ Con un proyecto abierto, pulse **Clasificación urbana** y elija los archivos qu
 * **Salida**: la clase de cada punto se guarda en cada archivo (con licencia MMS). Las líneas de rotura y el inventario de todos se unen en un solo documento nuevo: las líneas que cruzan la frontera entre dos archivos se empalman y los contornos repetidos salen una vez.
 * Con MMS, el proyecto se ordena por tiempo GPS antes de procesarlo, como en el Asfalto.
 * Si algún archivo no se puede procesar, al final aparece la lista.
+
+## Qué es fachada y qué es elemento de fachada
+
+La fachada (**edificación**) es el plano que forma la mayor parte del muro. Lo que queda por delante o por detrás de él (balcones, miradores, cornisas, toldos, ventanas y puertas retranqueadas, y lo que se ve a través de ellas) se clasifica como **Elemento de fachada**.
+
+* Si los pisos altos vuelan sobre la planta baja a lo ancho del edificio, la fachada de esos pisos es el plano del vuelo, y la de la planta baja, su propio muro.
+* Un mirador o una cornisa junto a un árbol se distingue de la copa por el color. En una nube sin color, o con los árboles sin hojas, puede salir como vegetación.
+* Siguen como edificación lo que asoma por encima de una fachada (un ático, la medianera del edificio de al lado), la pared lateral de un edificio que se ve desde fuera y las paredes de las que no se ha podido medir la fachada, por ejemplo en el borde de la nube.
+
+## Vegetación suelta
+
+Solo se clasifican como **Vegetación** los puntos que forman un árbol, un seto o una mata. Los que no, cambian de clase:
+
+* Los que están repartidos por un muro, o en alto y pegados a él, pasan a la clase de ese muro: edificación o elemento de fachada.
+* Los pegados a un vehículo pasan a **Vehículo**.
+* Las superficies lisas no son plantas, aunque sean verdes: una persiana pintada, la chapa de un coche o una bionda. Pasan a la clase del vehículo o del muro que tocan; si no tocan ninguno, quedan sin clasificar. Un seto recortado con menos de 5 cm de rugosidad, medido solo por una cara, también puede quedar sin clasificar.
+* Los demás puntos sueltos, en alto o junto al suelo, quedan sin clasificar.
+
+## Antenas y barandillas de las azoteas
+
+Las antenas y las barandillas que asoman por encima de los edificios no forman una superficie. Se clasifican como **Elemento de fachada** (la 89 por defecto, que se puede cambiar en **Clases LiDAR…**), no como edificación:
+
+* Una barandilla: los pasamanos de 13 cm de alto o menos y sus postes.
+* Una antena: el mástil y lo que lleva sujeto (parabólicas y varillas), si mide 3 m o menos.
+
+Solo cuenta lo que está a 3,5 m o más sobre el suelo y no tiene edificación por encima. Las chimeneas, los petos, los aleros, la barandilla de un balcón metido en la fachada y la carpintería de las ventanas se quedan en edificación. Con vóxeles de más de 8 cm no se buscan, porque una barandilla no se distingue.
 
 ## Barreras y vallas
 

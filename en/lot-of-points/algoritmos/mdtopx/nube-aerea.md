@@ -1,6 +1,6 @@
 # Aerial cloud
 <!-- id: lot-of-points-nube-aerea -->
-<!-- origen: 9fbc32e74e6cd8a64bc84dc521b16ee9a9cbbb77 -->
+<!-- origen: 8af9044ff3504d878eb2d8ca756f53203749dfce -->
 
 **Aerial cloud**, in **MDTopX** on **Point classification**, classifies LiDAR flight points into ground, vegetation and buildings using MDTopX's Magic Surface. The command applies the `/MAGIC` sequence to each tile and returns the resulting classes to Lot Of Points through `process_tiles`.
 

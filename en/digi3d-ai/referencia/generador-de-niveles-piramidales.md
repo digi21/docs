@@ -1,6 +1,6 @@
 # Pyramid Level Generator
 <!-- id: generador-de-niveles-piramidales -->
-<!-- origen: 9727ac7f7cb838733eb06e7f9e90aea6b1c5d305 -->
+<!-- origen: c9629a4983aa0cacc8761f8947107fabbe900cf5 -->
 
 ![Pyramid Level Generator](../../images/generadordenivelespiramidales.png)
 
@@ -17,7 +17,7 @@ Loading an untiled TIFF opens [Image not prepared for Digi3D.AI found](cuadros-d
 A tiled TIFF without pyramid levels is already compatible, so Digi3D.AI does not ask whether to convert it. It displays the “Compatible image without pyramid levels” dialog, which offers to generate the pyramid levels:
 
 * If the image is a local TIFF file (`.tif` or `.tiff`) made up of a single file, with 8 or 16 bits per sample (no 12-bit JPEG), square tiles of even width and the samples of each pixel stored together, Digi3D.AI rewrites it as a COG (*Cloud Optimized GeoTIFF*) with the pyramid levels inside the same file, under the original name. It copies the tiles of the full level without recompressing them and generates the reduced levels with the compression of the full level (with quality 75 if it is JPEG). Digi3D.AI keeps the original file in the same folder with the first free suffix `__0`, `__1`… appended to its full name (for example, `foto.tif__0`).
-* If the image does not meet those requirements, or is not a TIFF file, Digi3D.AI generates the pyramid levels in separate files (`.tif_2`, `.tif_4`…).
+* If the image does not meet those requirements, or is not a TIFF file, Digi3D.AI generates the pyramid levels in separate files, named after the full image name followed by `_` and the level (`foto.tif_2`, `foto.tif_4`…).
 
 Digi3D.AI opens without modifying it a tiled TIFF image that already has internal pyramid levels, even if it is not a COG.
 
@@ -67,7 +67,7 @@ Select 1, 2, 4, 8… through 8192. Each level halves the previous image dimensio
 
 ## Compress in JPEG
 
-Enable JPEG compression for generated images. Off by default. Applies to tiled images, .pyr level 2 and individual pyramid TIFFs. .pyr levels 4 and above remain uncompressed.\
+Enable JPEG compression for generated images. Off by default. Applies to tiled images and to the external pyramid levels: those of the .pyr file and the TIFF file of each level. With 16 bits per sample, the external pyramid levels are saved uncompressed.\
 With **Compress in JPEG** and self-contained pyramid levels enabled, the program compresses all the reduced image levels with JPEG and the selected quality if the image has 8 bits per sample; with 16 bits per sample, it saves the reduced levels uncompressed. For an image that was already tiled, the program copies the tiles of the full level without recompressing them.\
 Usually unnecessary: Digi3D.AI generates and loads BigTIFF without a file size limit.
 
@@ -103,7 +103,9 @@ If the conversion to COG fails or you cancel it, the program restores the initia
 Select the external level format. The selected format is used when self-contained levels are disabled or when the program cannot convert a tiled image to COG:
 
 * **Create a .pyr file** (default): one file named after the image with .pyr, such as `foto.pyr`.
-* **Create a TIFF file for each pyramid level**: one per level, with `.tif_` followed by the level, such as `foto.tif_2`, `foto.tif_4`…
+* **Create a TIFF file for each pyramid level**: one per level, named after the full image name, including its extension, followed by `_` and the level. For example, the levels of `foto.tif` are `foto.tif_2`, `foto.tif_4`…, and those of `foto.tiff` are `foto.tiff_2`, `foto.tiff_4`…
+
+If the program cannot write a level, it deletes the incomplete file and writes an error message to Results.
 
 ## Threads
 

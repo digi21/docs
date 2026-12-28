@@ -26,6 +26,9 @@ Devuelven un `HydrologicalBreaklines` con las vaguadas (la red de cauces, con su
 | `point_persistence` | Persistencia mínima (m) de las cumbres, fondos y collados; 1 por omisión. |
 | `half_width` | Semiancho (m) del perfil del ajuste a la bicúbica; 0: el paso de la rejilla. No se usa en una triangulación. |
 | `min_crest_vertices` | Vértices mínimos de un trozo de divisoria con cresta; 3 por omisión. |
+| `max_gap` | Hueco (m) que se cierra entre trozos de divisoria; 0 (por omisión): no se une nada. Primero, dentro de la misma divisoria, siguiendo su trazado; después, entre divisorias distintas, por los extremos que son el más cercano el uno del otro. No se une nada que cruce una vaguada. |
+| `merge_streams` | `True`: una vaguada por cauce principal, desde su cabecera hasta donde sale del modelo o desemboca en otro; `False` (por omisión): una por tramo. |
+| `find_points` | `False`: no se buscan las cumbres, los fondos ni los collados, y `points` sale vacío. En un modelo grande tarda mucho menos, y las líneas son las mismas. `True` por omisión. |
 
 `HydrologicalBreaklines` tiene `lines` (primero las vaguadas, en el orden de los tramos, y luego las divisorias) y `points`.
 

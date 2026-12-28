@@ -36,7 +36,8 @@ clearance_distance(profile, x, y)
 ```python
 iberian_clearance_limit(profile="GHE16", radius=0, cant=0, cant_deficiency=0, vertical_radius=0,
                         speed=200, slab_track=False, poor_condition=False, wheelset_width=1.698,
-                        inner_side="left", straight_as_curve=False, name="")
+                        inner_side="left", straight_as_curve=False, name="",
+                        lower="none", nominal=False)
 ```
 
 El gálibo límite de implantación de obstáculos de las partes altas (h ≥ 0,4 m) del perfil ibérico `"GHE16"`, `"GEA16"`, `"GEB16"` o `"GEC16"` (apartados 3.3 y 3.10 de la Instrucción). Es la envolvente de sus cuatro contornos: circulando a la velocidad máxima con la insuficiencia de peralte, y parado con el peralte, a cada lado. En GEA16 y GEB16, `s0`, `k` y las oscilaciones cambian con la altura por encima de 3,32 m (cuadro 2.9).
@@ -51,6 +52,8 @@ El gálibo límite de implantación de obstáculos de las partes altas (h ≥ 0,
 | `wheelset_width` | Ancho entre caras activas (m) para los salientes. |
 | `inner_side` | Dónde queda el interior de la curva: `"left"`, `"right"` o `"both"` (simétrico, como los contornos LIM de TuView). |
 | `straight_as_curve` | En recta, las fórmulas de la curva a cada lado, como hace TuView. La Instrucción usa en recta la oscilación del exterior a los dos lados. |
+| `lower` | Las partes bajas (h ≤ 0,4 m; apartado 2.7.4): `"GEI2"`, `"GEI3"` (el de los contornos LIM de TuView) o `"none"` (el contorno acaba en 0,4 m). |
+| `nominal` | `True`: el gálibo nominal (apartado 3.10.3) en vez del límite, con los desplazamientos aleatorios sumados y márgenes de 0,20 m a los lados y 0,15 m arriba, desde 0,4 m de altura. |
 
 Devuelve un `ClearanceProfile`. Lanza `ValueError` si no hay gálibo (radio de menos de 150 m o acuerdo de menos de 500 m) o si un dato no es finito.
 
@@ -97,7 +100,7 @@ railway_clearance(x, y, z, classification, profiles, output_dir, intensity=None,
                   network="none", speed=0, construction=False, reach=1.0, row_step=0.25, near=0.10,
                   platform_precision=0.005, chainage_start=0, table_step=5.0, series=None,
                   critical_sections=10, dimension_profile=-1, company="", object="", date="",
-                  map=True, map_center_height=2.0, progress=None)
+                  map=True, map_center_height=2.0, progress=None, check=None)
 ```
 
 Mide los gálibos de una nube clasificada con las clases del catálogo, como la deja [Clasificación FFCC](../../modulo-mms/ffcc/clasificacion-ffcc.md):
@@ -119,6 +122,7 @@ Otros argumentos:
 
 * `network`: `"none"`, `"iberian"` (1668 mm) o `"standard"` (1435 mm). Es la red para los andenes: sus cotas bq y hq se comparan con las de la Instrucción.
 * `dimension_profile`: el contorno de las cotas de los DXF y de los colores del mapa (−1: el último).
+* `check`: un [`ClearanceCheck`](#clearancecheck), para mirar cada sección con el gálibo que le da la Instrucción. No vale con `network="standard"`.
 * `progress(fracción)`: tiene que devolver `True` para seguir; con `False` o `None` se cancela.
 * `classification`: si no es `uint8`, se convierte como lo hace numpy (263 pasa a ser 7).
 * El resto de los argumentos son los del cuadro de la herramienta.
@@ -133,6 +137,7 @@ Devuelve un `RailwayClearance`, o `None` si se cancela desde `progress`.
 | `stretch_points` | Por tramo, los puntos que lo invaden. Cada punto cuenta solo en un tramo: el del contorno más estricto que lo tiene dentro. |
 | `report`, `maps` | Ruta del informe y, por vía, la de la página de su mapa (`None` si no se escribió). |
 | `map_sheets`, `series_dxf`, `critical_dxf`, `not_written` | Hojas del mapa, DXF escritos y archivos que no se pudieron escribir. |
+| `check_rows`, `gauge_stretches`, `stretch_checks` | Con `check`, su resultado (ver [`ClearanceCheck`](#clearancecheck)); sin él, `None` y dos listas vacías. |
 
 Las claves de `rows`:
 
@@ -151,3 +156,37 @@ Las claves de `rows`:
 | `profile`, `near` | Índice del contorno que se invade (o del último, si solo está cerca) y si está cerca en vez de invadirlo. |
 | `s_start`, `s_end`, `rows` | Dónde empieza y acaba el tramo, y sus filas. |
 | `s_worst`, `worst`, `worst_x`, `worst_y`, `worst_class`, `zone` | El peor punto: dónde, a qué distancia con signo, en qué posición de la sección, de qué clase y en qué zona del contorno. |
+
+### `ClearanceCheck`
+
+```python
+ClearanceCheck(upper="GHE16", lower="GEI3", nominal=False, speeds=[], slab_track=False,
+               poor_condition=True, max_cant_deficiency=0.175, precision=0.005)
+```
+
+La [revisión de cada sección](../../modulo-mms/ffcc/galibos-ffcc.md#la-revisión-de-cada-sección) con el gálibo que le da la Instrucción, con su radio, su peralte y su acuerdo vertical medidos y la insuficiencia de peralte de la velocidad máxima. Solo en ancho ibérico. Se pasa en el argumento `check` de `railway_clearance`.
+
+| Argumento | Contenido |
+| --- | --- |
+| `upper`, `lower` | Las partes altas (`"GHE16"`, `"GEA16"`, `"GEB16"` o `"GEC16"`) y las bajas (`"GEI3"`, `"GEI2"` o `"none"`: por debajo de 0,4 m no se calcula). |
+| `nominal` | El gálibo nominal en vez del límite. |
+| `speeds` | Los cambios de la velocidad máxima: lista de `(pk, km/h)`, cada una hasta la siguiente. Antes de la primera vale el `speed` de `railway_clearance`; con 0, ninguna (lo más desfavorable). Sin ninguna velocidad, lo más desfavorable: el gálibo que cubre los de todas las velocidades hasta 220 km/h (`cant_deficiency` da la insuficiencia mayor). |
+| `slab_track`, `poor_condition` | Como en `iberian_clearance_limit`. |
+| `max_cant_deficiency` | La insuficiencia de peralte, como mucho (m). |
+| `precision` | A esto o menos (m) del gálibo calculado, por dentro o por fuera, el estado es `"doubtful"`. |
+
+Los estados son `"clear"` (cumple), `"doubtful"` (dudoso), `"encroaching"` (no cumple) y `"not_computed"` (sin calcular). Un tramo de `stretch_checks` que invade el contorno en la zona del pantógrafo, que no se calcula, queda como `"not_computed"` aunque cumpla en las demás: entonces `computed_state` es `"clear"`, y `uncomputed_rows` dice cuántas filas hay que revisar en cada zona sin calcular (`"pantograph"` y, con `lower="none"`, `"low"`).
+
+* `check_rows`: un diccionario de arrays con un valor por fila de `rows`: `radius`, `vertical_radius`, `cant` (positivo si es el de la curva), `cant_deficiency`, `speed` y `deficiency_capped` (la velocidad daba más insuficiencia que la máxima); y por lado, la distancia con signo al gálibo calculado (`left` y `right`) y su estado (`left_state` y `right_state`).
+* `gauge_stretches`: lista de `GaugeStretch`, los tramos de filas seguidas que no cumplen el gálibo calculado o son dudosas: `track`, `side`, `state`, `s_start`, `s_end` y `rows`.
+* `stretch_checks`: un `StretchCheck` por cada tramo de `stretches`: `state` (el peor de sus filas) y `rows` (cuántas hay en cada estado).
+
+`GaugeStretch` y `StretchCheck` llevan también el peor punto frente al gálibo calculado (`s_worst`, `worst`, `worst_x`, `worst_y`, `worst_class` y `zone`) y la sección donde está (`radius`, `vertical_radius`, `cant`, `cant_deficiency` y `speed`).
+
+```python
+revision = mdtopx.ClearanceCheck(upper="GHE16", lower="GEI3", speeds=[(19625, 140), (21000, 100)])
+r = mdtopx.railway_clearance(x, y, z, classification, [optimo, pesimo], "salidas",
+                             network="iberian", chainage_start=19500, check=revision)
+for t in r.gauge_stretches:
+    print(t.track, t.side, t.state, t.s_start, t.s_end, round(t.worst, 3), t.radius, t.cant, t.cant_deficiency)
+```

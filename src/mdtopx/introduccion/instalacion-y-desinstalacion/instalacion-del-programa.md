@@ -26,3 +26,14 @@ En esta sección se describe cómo instalar MDTopX en el disco duro e iniciar la
   * Ejemplos
 
 ![cuadro de diálogo instalación personalizada](../../../images/image-41.png)
+
+## Tipos de archivo
+
+El instalador vincula a MDTopX estos tipos de archivo, de modo que se abren con el programa al hacer doble clic sobre ellos:
+
+| Se vinculan | Extensiones |
+| --- | --- |
+| Siempre | MDT, DEM, VIA, T3D, MDTX, MXPC, BIN, BIND, LAS, LAZ, E57, PTX, DXF, DGN |
+| Solo si ningún otro programa los tiene vinculados | GPKG, SHP, DWG, IFC, KML, PTS, PCD, XYZ, STL, GRD, GRDASC, ECW, JP2 |
+
+En los dos casos, MDTopX aparece en el menú **Abrir con** del Explorador de Windows y en las aplicaciones predeterminadas de la configuración de Windows. Si para un tipo de archivo ya había elegido otro programa en Windows, se mantiene el suyo.

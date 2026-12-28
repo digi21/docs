@@ -33,8 +33,9 @@ This dialog, opened by the **Vector codes...** button of the [Railway classifica
 | Track cable pit | CREGIS |
 | Trackside cabinet | ARMARI |
 | Street light | FAROLA |
+| Canopy outline | TECHAD |
 
-By default, those of the MDTopX code catalogue. The platform edge (BANDEN) and the wall top (MURO) also carry the foot of their face. What each element is: see [Railway classification](clasificacion-ffcc.md).
+By default, those of the MDTopX code catalogue. The platform edge (BANDEN) and the wall top (MURO) also carry the foot of their face. The canopy outline (TECHAD) is a closed line: it is filled if the code has [Fill if closed](../../otras-herramientas/lista-de-codigos/codigo-nuevo.md) checked. What each element is: see [Railway classification](clasificacion-ffcc.md).
 
 * **Default values**: puts the default codes in the table. They are not applied until you click **OK**.
 * **OK**: returns to the Railway classification dialog with the codes of the table.

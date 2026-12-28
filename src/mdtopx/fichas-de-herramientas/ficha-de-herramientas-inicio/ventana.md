@@ -15,5 +15,6 @@ En este epígrafe están agrupados los comandos relativos a la organización de 
   * _Nueva ventana_: Abre una nueva ventana para el documento actual. El programa puede gestionar un mismo documento con varias ventanas que contengan diferentes vistas
   * _Mosaico_: Organiza las ventanas abiertas en forma de mosaico, de tal manera que se mostrarían todas las ventanas con el tamaño máximo posible
   * _Cascada_: Organiza las ventanas abiertas para que se puedan ver los títulos de cada una de ellas
+  * _Cerrar todos los documentos_: Cierra todos los documentos abiertos. Antes de cerrar el primero, pregunta si se guarda cada uno de los que tienen cambios; si se pulsa **Cancelar** en alguno, no se cierra ninguno
   * _Lista de ventanas abiertas_: El programa muestra un listado con las ventanas abiertas pudiendo seleccionar la deseada para activarla. Este listado también se muestra si se pulsa el icono  que aparece en la esquina superior derecha de la vista de las ventanas
   * _Ventanas_: Muestra un cuadro de diálogo donde se puede seleccionar una ventana y activarla, guardar el documento o cerrarla. La ventaja de este cuadro de diálogo es que permite realizar múltiple selección de ventanas para cerrarlas o para guardar sus documentos
