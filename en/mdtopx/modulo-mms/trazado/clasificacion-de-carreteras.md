@@ -1,6 +1,6 @@
 # Road classification
 <!-- id: clasificacion-de-carreteras -->
-<!-- origen: d34cad280efc051ef26276226bff078606b78e66 -->
+<!-- origen: 8803429e2b435844766dce29596706327c0a71d1 -->
 
 [Alignment](./)
 
@@ -8,7 +8,7 @@ Classifies the point cloud of a road captured with a mobile mapping system (MMS)
 
 It detects the following elements:
 
-* the carriageway, the hard shoulders, the road markings (linear and area markings), the other asphalt (accesses, lay-bys), the median, the ditches, the slopes and the rest of the ground;
+* the carriageway, the hard shoulders (from the solid edge line to the safety barrier or to the edge of the platform), the road markings (linear and area markings), the other asphalt (accesses, lay-bys; also with a road marking or a darker patch inside it), the median (between the two carriageways), the ditches, the slopes and the rest of the ground;
 * the vehicles on the carriageway (also one seen only from one side and one travelling at the speed of the sensor, which comes out stretched); the pavement seen below them, carriageway;
 * the overpasses and the tunnels;
 * the sign gantries and cantilever signs, with the pillars that hold them;
@@ -21,7 +21,19 @@ It detects the following elements:
   they go neither to the vector data nor to the database;
 * the low vegetation and the noise below the ground.
 
-If requested, it fills the gaps that the vehicles leave in the carriageway with synthetic points.
+At each place, the median, the ditches, the slopes, the other asphalt and the rest of the ground take the most abundant class
+within 5 m along the road: this way they do not come out in stripes.
+
+A ditch with a stretch in the middle that is not recognized, 60 m long or less, goes on through it if the hollow also goes on; a
+lay-by, an access or a crossing at road level is not taken as ditch. Where the asphalt of a slip road reaches the ditch, the ditch ends at it. The edge of the pavement, with soil or with the concrete of the ditch, is not a road marking.
+
+What lies behind the safety barrier of the edge is ground, ditch or slope, unless it is a carriageway or a slip road: with a
+painted line of 20 m or more, joined to the platform at a nose, 6 m wide or more, reaching the platform through a gap in the
+barrier, or continuing in its plane, smooth, for 6 m or more (the opposite carriageway, behind the median). The berm at the foot
+of a cutting, 1.5 m wide or less, is slope.
+
+If requested, it fills the gaps that the vehicles leave in the carriageway with synthetic points. A gap that borders the terrain,
+such as the triangle between two carriageways, is filled with ground (or median), with the height interpolated between its two sides.
 
 It only changes what has to do with the road: outside the corridor, each point keeps its class. Inside it, what is not
 recognized becomes unclassified. Where there is no ground below (the shadow of a New Jersey barrier or of a wall, the top of a
@@ -46,7 +58,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 ## What it generates
 
 * **The class of each point**, with the classes of the table below.
-* **Synthetic points** (optional) in the gaps of the carriageway behind the vehicles, on the surface of the carriageway. They have the class of the inferred carriageway and the synthetic point flag, so that they are recognised and replaced in another pass.
+* **Synthetic points** (optional) in the gaps of the carriageway behind the vehicles, on the surface of the carriageway. They have the class of the inferred carriageway (that of the ground, in the gaps that border the terrain) and the synthetic point flag, so that they are recognised and replaced in another pass.
 * **Objects of "Edit objects"**: one per vehicle. In a project, they are saved in the .OBJ next to each file.
 * **The vector data** (optional), in a new document:
   * the limits of the carriageway and of the other asphalt;
@@ -56,8 +68,8 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
   * the bottom of the ditches;
   * the top and the toe of the slopes;
   * the axis of each safety barrier and of each wall, with its prism (at its foot at the bottom, and at its top);
-  * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
-  * each bollard and each delineator post: a prism from the ground to its top and a point at its foot;
+  * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana.md): the prism of its pole (with the orientation of its head), the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
+  * each bollard, each delineator post and each gore marker: a prism from the ground to its top and a point at its foot;
   * each arrow and each give way triangle: the outline of its figure of the 8.2-IC Standard, placed where it is (see
     [below](#the-arrows-and-the-give-way-triangles));
   * each hatched area: its zone and its bands, regularized (see [below](#the-hatched-areas));
@@ -72,6 +84,8 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
     narrow footbridge), and one of 1.5 m may not come out. Whatever hangs from the deck without reaching the ground (an edge
     beam, the crosshead of a hammerhead pier) belongs to the deck. Whatever the classification leaves in the overpass class,
     such as the crown of a tree next to the deck, comes out as part of the overpass.
+* **The database of the objects of the vector data**, with one row per object, linked to its lines. See
+  [below](#the-objects-of-the-vector-data).
 * **The alignment of the axis** (optional, with the vector data), in a new road document, not saved, called *Path of …*:
   the plan (straights, clothoids and circular curves) and the vertical alignment (grades and vertical curves)
   of the axis of the vector data, fitted as with **Fit axis geometry**, with its report if requested; and, measured with the
@@ -83,7 +97,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
 ## The dialog box
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | Trajectory (or axis of the road) | The file with the trajectory of the vehicle or with the axis of the road. |
 | Keep what is already classified | The points that already have a class (neither 0 nor 1) are not touched. |
 | Synthetic points in the gaps of the carriageway (behind the vehicles) | Adds the synthetic points. Those of a previous pass are replaced. |
@@ -111,8 +125,8 @@ The code of each element and its default, in [Road classification vector codes](
 They are searched among what, with everything else already classified, would be left unclassified, at 30 m or less from the line. Each one is a separate object with its foot on the ground, on the top of a low safety barrier, like the chainage plates behind the W-beam, or hidden up to 1 m by low vegetation, a slope or a ditch. It has a thin pole at the bottom and a head at the top:
 
 * **Street light**: 6 m high or more, with an arm of 0.6 m or more in its head; without an arm, 9 m high or more.
-* **Sign**: 1.4 m high or more, with a pole of 0.3 m or less and a plate 0.25 m long or more and 0.2 m thick or less. Also a plate hanging next to another pole already recognised, even if it does not reach the ground, or with its own pole below it, apart from it; and a plate on top of a New Jersey barrier. With the foot hidden, only with a thin plate (0.12 m thick or less): a bush measures more.
-* **Sign on posts**: 2 m high or more, with a panel 1.8 m long or more and 0.3 m thick or less, on two posts or more (up to four, 0.5 m wide or less). It is enough that the foot of one of its posts is on the ground or hidden: a wide one may have one post behind a wall and another further away. On a single post, even with a large panel, it is a sign. The supports of a cantilever sign, which touch its panel, are also a sign on posts.
+* **Sign**: 1.4 m high or more, with a pole of 0.3 m or less and a plate 0.25 m long or more and 0.2 m thick or less. Also a plate hanging next to another pole already recognised, even if it does not reach the ground, or with its own pole below it, apart from it, even if only pieces of the pole can be seen among the grass (if the plate is 0.9 m high or more); and a plate on top of a New Jersey barrier. With the foot hidden, only with a thin plate (0.12 m thick or less): a bush measures more.
+* **Sign on posts**: 2 to 9 m high, with a panel 1.8 m long or more and 0.3 m thick or less, on two posts or more (up to four, 0.5 m wide or less). It is enough that the foot of one of its posts is on the ground or hidden: a wide one may have one post behind a wall and another further away. On a single post, even with a large panel, it is a sign. At 6 m high or more, only if the panel is tall and full: the arms of a double street light or the beams of a gantry do not count. The supports of a cantilever sign, which touch its panel, are also a sign on posts.
 
 The signs and the signs on posts must be next to the road: with the ground 1.5 m or less above or below that of the nearest asphalt. Those with the foot hidden, with the plate on a barrier or with the pole apart, and the supports of cantilever signs, also 4 m or less from the asphalt. This way, plates seen on top of a slope or far from the road are not detected.
 
@@ -164,6 +178,10 @@ A few cases still come out wrong:
 * a sign pole without its plate, 1.2 to 1.5 m high, a tree stake, a straight cane, a snow pole or fence posts more than 5 m apart come out as delineator posts;
 * a delineator post 1.15 m high or lower, seen at an angle, may come out as bollard;
 * a delineator post with unclassified grass around it does not come out.
+
+## The gore markers
+
+The gore marker is the green half-cylinder that warns of a fork, on the nose of a slip road. It comes out with the class of the delineator posts if it is on the asphalt, is 0.7 to 1.6 m high and 0.75 to 2.2 m long in plan, and its sides are smooth and curved. A box or a bush is not. A container with rounded corners or a bottle bank on the asphalt also comes out with that class.
 
 ## The arrows and the give way triangles
 
@@ -330,12 +348,33 @@ codes*, with what each one draws. Double-clicking a code:
 The same in the panel of a drawing document; there, **Del** deletes the selected code from the drawing (it can be undone). The code
 list is case sensitive: an alignment made before 05/12/2026 has the axis with *EjeTra*.
 
+## The objects of the vector data
+
+The vector data of Road classification and of Road vector carry a database with one row per object: each limit of the carriageway or of other asphalt, axis, lane line, ditch bottom, top or toe of a slope, safety barrier, wall, street light, sign, sign on posts, bollard, delineator post, arrow, give way triangle, hatched area, area marking patch and overpass or tunnel. Each line of the drawing is linked to the row of its object, and the lines of the same object (the prisms of the posts and of the plate of a sign on posts; the zone and the bands of a hatched area) to the same row.
+
+The columns, empty where there is no data, are those of [the objects of the railway vector data](../ffcc/clasificacion-ffcc.md#the-objects-of-the-vector-data) (that of the track, always empty). The objects of the [inventory database](#the-inventory-database) have the same values here. In **DETALLE**, what is specific to each one:
+
+| Object | Detail |
+| --- | --- |
+| Dashed line | The dash and the gap. |
+| Safety barrier, wall | The width. |
+| Sign | The length of its plate and the height of its bottom edge. |
+| Sign on posts | The supports that reach the ground and, for its plate, the length, the height and the height of its bottom edge. |
+| Overpass or tunnel | The supports and the depth of the deck. |
+| Arrow | Where it points. |
+| Hatched area | The number of bands. |
+
+* **The whole table**: **Edit** ribbon, **Databases** group, **Database**.
+* **The object of a line**: with the line selected, open its [information](../../otras-herramientas/editar-elementos/informacion-de-linea.md) and press the **[View links](../../otras-herramientas/editar-elementos/informacion-de-atributos.md)** button, which gives its record, with all its columns.
+
+When the vector data are saved as .bin, DXF, DWG or DGN, the database goes next to it, in a .dbf file with the same name, and is read when it is opened.
+
 ## The inventory database
 
 A text file with the format of the [MMS database](base-de-datos-mms.md) of vector data: a header and one row per object, with the following columns. With extension .html or .htm, a web page with a table of the same columns and the same values, to open with the browser or with a spreadsheet.
 
 | Column | Meaning |
-|---|---|
+| --- | --- |
 | CODIGO | The code of the object in the vector data (FAROLA, PUENTE, BARRER, CARTEL, SENAL, MURO...). |
 | PK_INI, PK_FIN | What it covers along the line, in "km + m": its start and its end. |
 | LADO | The side of the line: **Izq** (left), **Der** (right) or **Ambos** (both; a gantry that crosses it). Less than 0.5 m from the line, **Centro**. The side of a street light or a sign is that of its foot. |
