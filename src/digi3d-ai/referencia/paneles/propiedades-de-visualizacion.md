@@ -24,8 +24,9 @@ Si el contenido del panel no cabe en su altura, el panel muestra una barra de de
 * **Mostrar vectores**: dibuja las entidades de los archivos de dibujo sobre las imágenes.
 * **Mostrar puntos medidos**: dibuja los puntos medidos en las orientaciones.
 * **Mostrar solo puntos comunes**: dibuja solo los puntos medidos en las dos imágenes del modelo. Se habilita al activar **Mostrar puntos medidos**.
+* **Mostrar puntos calculados**: dibuja las marcas de los puntos calculados mientras hay abierto un panel de orientación, como [Ajuste en bloque de RPCs](../ventana-fotogrametrica/sensores/rpc/ajuste-en-bloque-de-rpcs.md), [ORI\_ABSOLUTA](../ventana-fotogrametrica/ordenes/o/ori-absoluta.md) u [ORI\_NUBE](../ventana-fotogrametrica/ordenes/o/ori-nube.md). Desactiva la casilla si las marcas tapan la zona de la imagen en la que tienes que colocar el índice. Digi3D.AI mantiene el mismo estado de activación en **Mostrar puntos calculados** del panel **Propiedades de visualización** y en **Mostrar los puntos calculados** de los paneles de orientación.
 
-Digi3D.AI guarda el brillo, el contraste, la gamma, el negativo, el escalado de color y la interpolación bilineal en el registro del usuario, y los aplica al abrir la siguiente ventana fotogramétrica.
+Digi3D.AI guarda el brillo, el contraste, la gamma, el negativo, el escalado de color y la interpolación bilineal en el registro del usuario, y los aplica al abrir la siguiente ventana fotogramétrica. Digi3D.AI también guarda en el registro del usuario el estado de **Mostrar puntos calculados**.
 
 ## Bandas
 

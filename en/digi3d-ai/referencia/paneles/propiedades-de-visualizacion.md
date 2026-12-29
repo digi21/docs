@@ -1,6 +1,6 @@
 # Display properties
 <!-- id: propiedades-de-visualizacion -->
-<!-- origen: c5aac934a0baaf1187264725df2b6e7d1f65fabf -->
+<!-- origen: 0e1235dd5eb2975827c0a4118cd7e0ae400be0c9 -->
 
 ![Display properties pane](../../../images/panel-propiedades-de-visualizacion.png)
 
@@ -25,8 +25,9 @@ If the pane contents do not fit its height, the pane shows a vertical scroll bar
 * **Show vectors**: draws drawing file entities over images.
 * **Show measured points**: draws points measured in orientations.
 * **Show only common measured points**: draws only points measured in both model images. Enabled with **Show measured points**.
+* **Show calculated points**: draws the marks of the calculated points while an orientation pane is open, such as [RPC Block Adjustment](../ventana-fotogrametrica/sensores/rpc/ajuste-en-bloque-de-rpcs.md), [ABSOLUTE\_ORI](../ventana-fotogrametrica/ordenes/o/ori-absoluta.md) or [CLOUD\_ORI](https://www.digi21.net/Ayuda/p/ori-nube). Clear the check box if the marks cover the area of the image where you have to place the floating mark. Digi3D.AI keeps the **Show calculated points** check boxes of the **Display properties** pane and of the orientation panes checked or cleared together.
 
-Digi3D.AI saves brightness, contrast, gamma, negative, color scale and bilinear interpolation in the user registry and applies them to the next photogrammetric window opened.
+Digi3D.AI saves brightness, contrast, gamma, negative, color scale and bilinear interpolation in the user registry and applies them to the next photogrammetric window opened. Digi3D.AI also saves the state of **Show calculated points** in the user registry.
 
 ## Bands
 
