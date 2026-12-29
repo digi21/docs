@@ -94,7 +94,7 @@ Digi3D.AI aplica el orden corregido en cada ventana fotogramétrica abierta que 
 
 ## DEM
 
-Esta sección dibuja sobre las imágenes los puntos de un modelo digital de elevaciones (DEM). Solo aparece si en el registro del usuario hay un alias de alguna de estas órdenes de DEM: guardar DEM, proyectar DEM, proyectar línea sobre DEM o mover Z sobre DEM. Sus controles están deshabilitados si la ventana de dibujo no tiene cargado un DEM en formato TIFF.
+Esta sección dibuja sobre las imágenes los puntos de un modelo digital de elevaciones (DEM). Con llave de protección, solo aparece si en el registro del usuario hay un alias de alguna de estas órdenes de DEM: guardar DEM, proyectar DEM, proyectar línea sobre DEM, mover Z sobre DEM, deshacer cambios del DEM o detectar errores del DEM. Con licencias de software, solo aparece si el equipo tiene la licencia del editor de DEM. Sus controles están deshabilitados si la ventana de dibujo no tiene cargado un DEM en formato TIFF.
 
 * **Mostrar puntos de DEM**: dibuja los puntos del DEM en la ventana fotogramétrica.
 * **Distancia entre puntos**: distancia entre los puntos dibujados. El desplegable ofrece de 1 a 40 veces el tamaño de celda del DEM. Al cargar el DEM se selecciona 40 veces el tamaño de celda.
@@ -102,8 +102,13 @@ Esta sección dibuja sobre las imágenes los puntos de un modelo digital de elev
 * **Color del DEM**: color de los puntos.
 * **Tamaño de los puntos**: tamaño de los puntos, de 1 a 10.
 * **Mostrar triángulos**: dibuja el DEM con triángulos.
+* **Mostrar errores del DEM**: dibuja un cuadrado en los nodos del DEM cuya cota difiere más que la tolerancia de la altura de la superficie calculada por correlación. El lado del cuadrado mide 3 píxeles más que el de los puntos del DEM. Los errores se dibujan aunque **Mostrar puntos de DEM** esté desactivada. En las zonas con muchos errores juntos, Digi3D.AI dibuja solo el de mayor diferencia de cada grupo de nodos; al acercar el zoom, cada grupo contiene menos nodos y se dibujan más errores.
+* **Color de los errores**: color de los cuadrados que marcan los errores.
+* **Tolerancia (m)**: diferencia máxima permitida, en metros, entre la cota de un nodo del DEM y la altura de la superficie calculada por correlación. El nodo se marca como error si la diferencia supera la tolerancia. El valor nuevo se aplica al pulsar Intro o al salir del cuadro de texto, sin volver a calcular la superficie.
 
-Digi3D.AI guarda en el registro del usuario el color, el tamaño de los puntos, **Escalar distancia en función del zoom** y **Mostrar triángulos**.
+**Mostrar errores del DEM**, **Color de los errores** y **Tolerancia (m)** están deshabilitados hasta que se detectan los errores del DEM cargado en la ventana de dibujo activa. Después de cargar otro DEM hay que detectar los errores del DEM nuevo.
+
+Digi3D.AI guarda en el registro del usuario el color y el tamaño de los puntos, **Escalar distancia en función del zoom**, **Mostrar triángulos**, **Mostrar errores del DEM**, el color de los errores y la tolerancia.
 
 ## Mostrar el panel
 
