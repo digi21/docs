@@ -19,12 +19,14 @@ La orden no tiene opción de menú ni botón. Puedes asignar la orden a una tecl
 
 ## Avisos
 
-En estos casos, la orden no mueve el cursor, muestra el globo **Ir a la coordenada grabada** y emite el sonido de error:
+En estos casos, la orden muestra el globo **Ir a la coordenada grabada**:
 
-| Caso | Aviso |
-| :--- | :--- |
-| No hay ninguna coordenada grabada | **No hay ninguna coordenada grabada. Ejecuta GRABAR\_COORDENADA antes de ejecutar IR\_A\_COORDENADA\_GRABADA.** |
-| El sistema de coordenadas del modelo cargado es distinto del sistema de coordenadas en el que se grabó la coordenada | **La coordenada grabada y el modelo cargado tienen sistemas de coordenadas distintos.** |
+| Caso | Aviso | Efecto |
+| :--- | :--- | :--- |
+| No hay ninguna coordenada grabada | **No hay ninguna coordenada grabada. Ejecuta GRABAR\_COORDENADA antes de ejecutar IR\_A\_COORDENADA\_GRABADA.** | La orden no mueve el cursor y emite el sonido de error |
+| La descripción del sistema de coordenadas del modelo cargado no coincide con la del modelo en el que se grabó la coordenada | **La descripción del sistema de coordenadas del modelo cargado no coincide con la del modelo en el que se grabó la coordenada. Comprueba que el cursor está en el punto grabado.** | La orden mueve el cursor y emite un pitido |
+
+Dos modelos con el mismo sistema de coordenadas pueden tener descripciones distintas: por ejemplo, un par de imágenes cónicas cuya orientación absoluta indica el sistema de coordenadas y una sola imagen cónica del mismo proyecto. Si los dos modelos usan el mismo sistema de coordenadas, el cursor queda en las coordenadas X e Y grabadas. Si los dos modelos están en sistemas de coordenadas distintos, por ejemplo en dos husos de la proyección universal transversal de Mercator (UTM), el cursor queda en otro punto del terreno, porque la orden no transforma la coordenada.
 
 Si la ventana fotogramétrica no tiene un modelo cargado, Digi3D.AI emite el sonido de error sin mostrar ningún globo.
 

@@ -1,6 +1,6 @@
 # GO\_TO\_SAVED\_COORDINATE
 <!-- id: ir-a-coordenada-grabada -->
-<!-- origen: 4cf7ebe0893bc801eb2f92332e853f549e2f951a -->
+<!-- origen: 9923a959356e3335d3863dea3d1adb23f8ef47a1 -->
 
 GO_TO_SAVED_COORDINATE moves the cursor of the photogrammetric window to the terrain coordinate saved with the [SAVE\_COORDINATE](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/g/grabar-coordenada.md) command.
 
@@ -20,12 +20,14 @@ The command has no menu option or button. You can assign the command to a key wi
 
 ## Warnings
 
-In these cases, the command does not move the cursor, shows the **Go to saved coordinate** balloon and plays the error sound:
+In these cases, the command shows the **Go to saved coordinate** balloon:
 
-| Case | Warning |
-| :--- | :--- |
-| There is no saved coordinate | **There is no saved coordinate. Run SAVE\_COORDINATE before running GO\_TO\_SAVED\_COORDINATE.** |
-| The coordinate system of the loaded model is different from the coordinate system in which the coordinate was saved | **The saved coordinate and the loaded model use different coordinate systems.** |
+| Case | Warning | Effect |
+| :--- | :--- | :--- |
+| There is no saved coordinate | **There is no saved coordinate. Run SAVE\_COORDINATE before running GO\_TO\_SAVED\_COORDINATE.** | The command does not move the cursor and plays the error sound |
+| The coordinate system description of the loaded model does not match that of the model in which the coordinate was saved | **The coordinate system description of the loaded model does not match that of the model in which the coordinate was saved. Check that the cursor is at the saved point.** | The command moves the cursor and beeps |
+
+Two models with the same coordinate system can have different descriptions: for example, a pair of conical images whose absolute orientation specifies the coordinate system and a single conical image of the same project. If both models use the same coordinate system, the cursor is at the saved X and Y coordinates. If the two models are in different coordinate systems, for example in two Universal Transverse Mercator (UTM) zones, the cursor is at another terrain point, because the command does not transform the coordinate.
 
 If the photogrammetric window has no model loaded, the command plays the error sound without showing any balloon.
 
