@@ -1,10 +1,10 @@
 # RPC Block Adjustment
 <!-- id: ajuste-en-bloque-de-rpcs -->
-<!-- origen: f5769f0ca0c93312da59bbe039cef40441757935 -->
+<!-- origen: fcf9626466fa23a0f9dda103613b11cb7e547a8a -->
 
 ![RPC Block Adjustment pane](../../../../../images/ajuste-en-bloque-de-rpcs.png)
 
-**RPC Block Adjustment** calculates a correction to both model images' RPC coefficients from stereoscopically measured control points (RPCBA, *RPC Block Adjustment*). Compensates image coordinate shifts and affine deformations. Without ground control points, the pane removes the pair's parallax with [tie points](#tie-points).
+**RPC Block Adjustment** calculates a correction to both model images' rational polynomial coefficients (RPC) from stereoscopically measured control points (RPCBA, *RPC Block Adjustment*). The correction compensates image coordinate shifts and affine deformations. Without ground control points, the pane removes the pair's parallax with [tie points](#tie-points). With the [Use the DTM elevation for tie points](#use-the-dtm-elevation-for-tie-points) check box selected, the pane can also fit the elevations of the pair to a digital terrain model (DTM).
 
 Select **Photogrammetric window/RPC Block Adjustment**. Requires:
 
@@ -35,12 +35,12 @@ One row per point file entry:
 | **Point** | Point name. |
 | **El(l)**, **Es(l)** | Left-image row and column residuals in pixels: adjusted computed position minus measured position. |
 | **El(r)**, **Es(r)** | Right-image row and column residuals in pixels. |
-| **Ex**, **Ey**, **Ez** | Adjusted position minus point file coordinates, in sensor CRS units. |
+| **Ex**, **Ey**, **Ez** | Adjusted position minus point file coordinates, in sensor CRS units. For a [tie point with DTM elevation](#use-the-dtm-elevation-for-tie-points), **Ex** and **Ey** remain empty and **Ez** is the adjusted elevation minus the DTM elevation. |
 | **Description** | Point file description. |
 
 Residual columns remain empty until measurement and adjustment calculation. In each of the **Ex**, **Ey** and **Ez** columns, Digi3D.AI shows in red the cells whose absolute value, rounded to the six decimals the cell shows, is the largest in the column (all tied cells), unless that value is 0.
 
-**Extended view** adds **X**, **Y**, **Z** (point file coordinates) and measured **Line (left)**, **Sample (left)**, **Line (right)** and **Sample (right)**. The setting persists between sessions.
+**Extended view** adds **X**, **Y**, **Z** (point file coordinates) and measured **Line (left)**, **Sample (left)**, **Line (right)** and **Sample (right)**. For a tie point with DTM elevation, **Z** is the DTM elevation, and **X** and **Y** remain empty. The setting persists between sessions.
 
 ## Measuring a point
 
@@ -59,20 +59,57 @@ A tie point is a point measured in both images that has no coordinates in the po
 
 The status bar identifies the image to digitize: **Digitize tie point *name* in the left image.** and **Digitize tie point *name* in the right image.** **Esc** and **Skip** cancel the measurement, and the point is not added to the list. Pressing **Remove parallax** or **Add tie point** during the measurement also cancels it.
 
-In the point list, a tie point shows **El(l)**, **Es(l)**, **El(r)**, **Es(r)** and the description **Tie point**; the **X**, **Y**, **Z**, **Ex**, **Ey** and **Ez** columns remain empty. Tie point residuals enter the **El** and **Es** statistics, not the **Ex**, **Ey** and **Ez** statistics. Clicking a tie point selects it and, with a calculated adjustment, moves the cursor to its adjusted coordinates; the tie point is not measured again with the recording button. **Unmeasure** and **Remove point** remove the tie point from the list. **Worst 2D?** can also select tie points; **Worst 3D?** does not select tie points, because they have no coordinates in the point file.
+In the point list, a tie point without DTM elevation shows **El(l)**, **Es(l)**, **El(r)**, **Es(r)** and the description **Tie point**; the **X**, **Y**, **Z**, **Ex**, **Ey** and **Ez** columns remain empty. A tie point with DTM elevation also shows **Ez** (and **Z** with **Extended view**) and the description **Tie point with DTM elevation**. The **El** and **Es** residuals of each tie point enter the statistics. The **Ez** residual of a tie point enters the statistics only if the point has a DTM elevation. Clicking a tie point selects it and, with a calculated adjustment, moves the cursor to its adjusted coordinates; the tie point is not measured again with the recording button. **Unmeasure** and **Remove point** remove the tie point from the list. **Worst 2D?** can also select tie points. **Worst 3D?** selects a tie point only if the point has a DTM elevation, and compares the absolute value of its **Ez**.
 
 The parameters the adjustment estimates depend on the measured points:
 
-| Measured points | Estimated parameters |
-| --- | --- |
-| Tie points only, 1 or 2 measured in both images | Right-image shift (A0 and B0). The left image is not corrected. [Number of points to calculate](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md) does not apply. |
-| Tie points only, 3 or more measured in both images | Affine correction of both images. [Number of points to calculate](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md) does not apply. |
-| 1 ground control point and at least one tie point | Shift of both images. |
-| 2 or more ground control points, with or without tie points | Affine correction of both images, as without tie points; tie points enter as additional observations. |
+| Measured ground control points | Tie points | Estimated parameters |
+| --- | --- | --- |
+| 3 or more | Any number, including none. | Affine correction of both images. |
+| 1 or 2 | Any number, with or without DTM elevation, including none. | Shift (A0 and B0) of both images. |
+| 0 | 8 or more with DTM elevation. | Affine correction of both images. |
+| 0 | From 1 to 7 with DTM elevation. | Shift of both images. |
+| 0 | 1 or 2 measured in both images, none with DTM elevation. | Shift of the right image. The left image is not corrected. |
+| 0 | 3 or more measured in both images, none with DTM elevation. | Affine correction of both images. |
 
-The **Number of points to calculate** threshold counts only measured ground control points.
+Tie points enter the adjustment as observations, with or without DTM elevation. The [Number of points to calculate](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md) threshold counts only measured ground control points. Without measured ground control points, the threshold does not apply. With at least one measured ground control point and the threshold not reached, Digi3D.AI does not calculate the adjustment.
 
-Without ground control points, the adjustment removes the Y parallax. A shift in the X parallax direction cannot be distinguished from an elevation change, so the adjustment keeps each tie point close to the point where the rays of its two measurements intersect with the original RPCs. The planimetric and altimetric accuracies of each tie point relative to the intersection calculated with the original RPCs are given, respectively, by the `PrecisionPlanimetricaPuntosPaso` (0.1 by default, in user measurement units) and `PrecisionAltimetricaPuntosPaso` (0.5 m by default) values of the [Digi3DNET.db configuration file](../../../archivos/valores-del-archivo-de-configuracion-digi3dnet.db.md). Elevations keep the absolute error of the original RPCs.
+When recalculating an adjustment saved with version 2027.0.0.447 or earlier that contains 2 ground control points, or 1 ground control point without tie points, Digi3D.AI estimates only the shift (A0 and B0) of both images. Those versions estimated the affine correction of both images.
+
+Without ground control points or DTM elevations, the adjustment removes the Y parallax. A shift in the X parallax direction cannot be distinguished from an elevation change, so the adjustment keeps each tie point close to the point where the rays of its two measurements intersect with the original RPCs. The planimetric and altimetric accuracies of each tie point relative to the intersection calculated with the original RPCs are given, respectively, by the `PrecisionPlanimetricaPuntosPaso` (0.1 by default, in user measurement units) and `PrecisionAltimetricaPuntosPaso` (0.5 m by default) values of the [Digi3DNET.db configuration file](../../../archivos/valores-del-archivo-de-configuracion-digi3dnet.db.md). Elevations keep the absolute error of the original RPCs.
+
+### Use the DTM elevation for tie points
+
+The **Use the DTM elevation for tie points** check box is cleared by default. Digi3D.AI preserves the check box state between sessions. If the active drawing window has no usable DTM when the pane opens, the check box appears cleared, without a warning, and Digi3D.AI keeps the saved state.
+
+The DTM must meet these conditions:
+
+* It is in TIFF (*Tagged Image File Format*) format and loaded as a reference file in the active drawing window.
+* If the DTM and the model ground coordinates have an EPSG (*European Petroleum Survey Group*) code for the horizontal coordinate reference system, both codes are equal. If either code is missing, Digi3D.AI does not compare them and uses the DTM.
+* The DTM elevations are in the same vertical reference system as the ground coordinates. Digi3D.AI does not check this condition.
+
+With the check box selected, a tie point enters the adjustment with the DTM elevation if these conditions are met: it is measured in both images, the DTM has an elevation at its position, the position is within the latitude, longitude and height range of the RPCs of both images, and the position calculation converges. With several DTMs, Digi3D.AI uses the elevation of the first one that has an elevation at that position.
+
+* Without ground control points, the adjustment keeps the planimetry of each tie point with DTM elevation close to the planimetry that corresponds to its two measurements with the original RPCs at that elevation, with the `PrecisionPlanimetricaPuntosPaso` accuracy. The planimetric position keeps the error of the original RPCs.
+* With or without ground control points, the adjustment keeps the elevation of each tie point with DTM elevation close to the DTM elevation, with the `PrecisionAltimetricaMdt` accuracy (1 m by default) of the [Digi3DNET.db configuration file](../../../archivos/valores-del-archivo-de-configuracion-digi3dnet.db.md).
+
+When the adjustment converges, Digi3D.AI reads the DTM elevation again at the adjusted positions. If the DTM elevation at any adjusted position differs by more than 0.01 m from the DTM elevation used for that point in the calculation that just converged, it repeats the adjustment with the new elevations, at most 10 times.
+
+Digi3D.AI displays a warning in these cases:
+
+* If you select the check box and the active drawing window has no usable DTM, the warning asks you to load a DTM and the check box remains cleared. If the cause is the EPSG code, the warning states both coordinate reference systems.
+* If the active drawing window no longer has a usable DTM before an adjustment calculation, Digi3D.AI clears the check box, displays the warning and calculates the adjustment without the DTM elevations.
+
+### Adjust a pair to a DTM without ground control points
+
+1. [Load the DTM as a reference file](../../../ventana-de-dibujo/ordenes/c/carga-f.md) in TIFF format.
+2. Open the pane with **Photogrammetric window/RPC Block Adjustment**. If the pane asks for a point file, cancel the dialog box.
+3. Select the **Use the DTM elevation for tie points** check box.
+4. Measure at least 8 [tie points](#tie-points) distributed over the whole common area of both images, on terrain without buildings or trees.
+5. Select the point with the largest absolute **Ez** value using **Worst 3D?**. If that value exceeds the elevation tolerance for the job and at least 8 points with DTM elevation will remain after removing the point, remove it with **Unmeasure** or **Remove point**. Repeat this step while both conditions hold.
+6. Click **OK**.
+
+Without ground control points and with 1 to 7 tie points with DTM elevation, inclusive, the adjustment corrects only the shift (A0 and B0) of both images.
 
 ### Differences from Remove parallax
 
@@ -81,7 +118,7 @@ The **Remove parallax** button also corrects parallax with a point measured in b
 | | **Remove parallax** | **Add tie point** |
 |---|---|---|
 | Correction | Adds the row and column differences between the two inputs to the right-image correction. | Adds the point to the least-squares adjustment. |
-| X parallax | The correction includes the full column difference, so it changes elevations. | Without ground control points, the adjustment only removes the Y parallax. |
+| X parallax | The correction includes the full column difference, so it changes elevations. | Without ground control points or DTM elevations, the adjustment only removes the Y parallax. With DTM elevations, the adjustment also brings the elevations closer to the DTM. |
 | Duration | Until the adjustment is recalculated. The right-image correction is saved with the adjustment only if you click **OK** before the adjustment is recalculated. | The point is saved in the `.rpcba` file and loaded when the pane is opened again. |
 | Several points | Each use of **Remove parallax** adds the row and column differences between the two inputs to the accumulated right-image correction and does not display residuals. | The adjustment combines all points and shows the residuals of each one. |
 
@@ -92,12 +129,12 @@ Use **Remove parallax** to correct the parallax in a specific area without chang
 | Button | Action |
 | --- | --- |
 | **Skip (Esc)** | Deselects the point being measured. During **Remove parallax**, cancels that operation. During the measurement of a tie point, cancels the measurement and the point is not added to the list. Equivalent to **Esc**. |
-| **Remove parallax** | Shifts right-image RPCs to remove parallax at one point. Digitize first in the left image, which locks there, then the same point in the right. Adds row and column differences between inputs to the right correction. The status bar identifies the required image. Persists until recalculation caused by measuring, unmeasuring, removing or skipping a point, or changing point files. **OK** before recalculation saves the correction with the adjustment. |
+| **Remove parallax** | Shifts right-image RPCs to remove parallax at one point. Digitize a point in the left image; Digi3D.AI locks the left image at that position. Then digitize the same point in the right image. Adds row and column differences between inputs to the right correction. The status bar identifies the required image. Persists until recalculation caused by measuring, unmeasuring, removing or skipping a point, changing point files, or selecting or clearing the **Use the DTM elevation for tie points** check box. **OK** before recalculation saves the correction with the adjustment. |
 | **Add tie point** | Creates a tie point and starts its measurement in the left and right images. See [Tie points](#tie-points). |
 | **Unmeasure** | Clears selected point measurements and recalculates. Leaves the point listed, unless it is a tie point: then removes it from the list. |
 | **Remove point** | Removes selected point and measurements without changing the point file. Deselects it if currently being measured. |
 | **Worst 2D?** | Selects the ground control point or tie point with the largest image residual (the largest absolute row or column residual in either image). For a ground control point, it moves the cursor there for remeasurement. For a tie point, it moves the cursor to the adjusted coordinates of the tie point and keeps it selected for **Unmeasure** or **Remove point**. |
-| **Worst 3D?** | Selects the greatest X, Y or Z difference between adjusted position and point file coordinates, moving there. |
+| **Worst 3D?** | Selects the point with the largest ground residual and moves the cursor there. For a ground control point, it compares the largest absolute value of **Ex**, **Ey** and **Ez**; for a tie point with DTM elevation, the absolute value of **Ez**. |
 
 ## Residual statistics
 
@@ -134,14 +171,14 @@ Without a calculated adjustment, **OK** closes without saving.
 
 `<nombre del modelo>.rpcba.txt` is UTF-8 text in the interface language, containing:
 
-1. Header titled “Digi3D.AI - Block adjustment report for rational polynomial coefficients (RPC)”, generation date and time, model and image names, point file path, ground and RPC reference systems, the number of ground control points and tie points in the adjustment, on two lines (“Ground control points in the adjustment” and “Tie points in the adjustment”), and column descriptions. With tie points, the header adds a paragraph that defines them and explains that, in each image table, their rows show only the point name and the **Ef** and **Ec** values, and that the stereo model table excludes them.
+1. Header titled “Digi3D.AI - Block adjustment report for rational polynomial coefficients (RPC)”, generation date and time, model and image names, point file path, ground and RPC reference systems, the number of ground control points and tie points in the adjustment, on two lines (“Ground control points in the adjustment” and “Tie points in the adjustment”), and column descriptions. If the **Use the DTM elevation for tie points** check box is selected, the header adds the line “Tie points with DTM elevation” with their number. With tie points, the header adds a paragraph that defines them and explains that, in each image table, their rows show only the point name and the **Ef** and **Ec** values, and that the stereo model table includes ground control points and tie points with DTM elevation.
 2. Per-image tables (tie points have **X**, **Y**, **Z**, **DX** and **DY** blank):
    * **Point**, **X**, **Y**, **Z**: point file name and coordinates.
    * **Ef**, **Ec**: adjusted computed row and column minus measured values, in pixels. Correspond to pane **El(l)** and **Es(l)** or **El(r)** and **Es(r)**.
    * **DX**, **DY**: X and Y of the intersection between the measured image ray and the constant-height surface at the point elevation, minus point file X and Y.
 
    Image RPC correction coefficients (`IOCOEF_LINE`, `IOCOEF_SAMPLE`), with 10 decimal places, follow each table.
-3. Stereo model table, without tie points, with **DX**, **DY**, **DZ**: adjusted coordinates minus point file coordinates, matching pane **Ex**, **Ey**, **Ez**.
+3. Stereo model table with **DX**, **DY**, **DZ**: adjusted coordinates minus point file coordinates, matching pane **Ex**, **Ey**, **Ez**. The table includes the tie points with DTM elevation: in their rows, **Z** is the DTM elevation, **DZ** is the adjusted elevation minus the DTM elevation, and **X**, **Y**, **DX** and **DY** are blank.
 
 Each table is followed by root mean square, average and maximum absolute residuals. Uncomputable image **DX** or **DY** cells are blank and excluded from statistics. X, Y, Z, DX, DY and DZ use ground CRS units.
 

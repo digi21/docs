@@ -86,6 +86,7 @@ Carpeta creada por una comprobación heredada de la versión de Windows.
 
 | Valor | Tabla | Por defecto | Qué hace | Dónde se cambia |
 | :--- | :--- | :--- | :--- | :--- |
+| `PrecisionAltimetricaMdt` | `Doubles` | 1 | Precisión altimétrica, en metros, de la cota del modelo digital del terreno (MDT) en los puntos de paso del ajuste en bloque de los coeficientes polinómicos racionales (RPCBA, *RPC Block Adjustment*). Se aplica si la casilla [Usar la cota del MDT en los puntos de paso](../ventana-fotogrametrica/sensores/rpc/ajuste-en-bloque-de-rpcs.md#usar-la-cota-del-mdt-en-los-puntos-de-paso) está activada. | Solo por SQL |
 | `PrecisionAltimetricaPuntosPaso` | `Doubles` | 0.5 | Precisión altimétrica de los puntos de paso en el ajuste RPCBA. | Solo por SQL |
 | `PrecisionPlanimetricaPuntosPaso` | `Doubles` | 0.1 | Precisión planimétrica de los puntos de paso en el ajuste RPCBA. | Solo por SQL |
 

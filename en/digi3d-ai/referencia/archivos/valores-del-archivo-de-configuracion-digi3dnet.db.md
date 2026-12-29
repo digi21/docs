@@ -1,6 +1,6 @@
 # Digi3DNET.db configuration file values
 <!-- id: valores-del-archivo-de-configuracion-digi3dnet.db -->
-<!-- origen: b69aebe3bc5d80e9fd7c4a103899a39f665d085d -->
+<!-- origen: 6fa2f3cb60ec10c3d0247f834db42bbd2a93284d -->
 
 This page lists values in the [Digi3DNET.db configuration file](archivo-de-configuracion-digi3dnet.db.md) that have no option page: those that can only be changed with SQL and those written by dialogs other than **Configuration**, **Configure projects**, and **Configuration of input devices**. Values are grouped by folder (the `Path` column in the `Keys` table) and modified with the [Advanced configuration](../cuadros-de-dialogo/configuracion-avanzada.md) dialog.
 
@@ -87,6 +87,7 @@ Folder created by a legacy Windows version check.
 
 | Value | Table | Default | What it does | Where it is changed |
 | :--- | :--- | :--- | :--- | :--- |
+| `PrecisionAltimetricaMdt` | `Doubles` | 1 | Altimetric accuracy, in meters, of the digital terrain model (DTM) elevation at tie points in the block adjustment of rational polynomial coefficients (RPCBA, *RPC Block Adjustment*). Applies if the [Use the DTM elevation for tie points](../ventana-fotogrametrica/sensores/rpc/ajuste-en-bloque-de-rpcs.md#use-the-dtm-elevation-for-tie-points) check box is selected. | SQL only |
 | `PrecisionAltimetricaPuntosPaso` | `Doubles` | 0.5 | Altimetric accuracy of tie points in RPCBA adjustment. | SQL only |
 | `PrecisionPlanimetricaPuntosPaso` | `Doubles` | 0.1 | Planimetric accuracy of tie points in RPCBA adjustment. | SQL only |
 
