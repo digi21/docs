@@ -114,7 +114,7 @@ La hierba de un borde, un seto bajo y un arbusto medidos con detalle se quedan e
 Al final, los grupos de puntos sin clasificar que son parte de un objeto ya identificado pasan a su clase y a su agrupación:
 
 * El brazo, la luminaria y la parte baja de una **farola**, y las cabezas de un **semáforo**. También una farola entera sin clasificar, si se ve el fuste y un brazo que acaba en una luminaria. Lo que hay de una rama encima del poste o de su brazo, y las cabezas pegadas a él que habían salido como vegetación, pasan también al poste, salvo que sigan en la copa de un árbol.
-* Lo que está en el plano de una fachada, a **edificación**; y lo que vuela de ella, a **elemento de fachada**.
+* Lo que está en el plano de una fachada, a **edificación**; y lo que vuela de ella, a **elemento de fachada**. También es edificación el muro que sigue en ese plano más allá del final de la fachada: por ejemplo, el peto de una nave que asoma por encima de un cuerpo más bajo.
 * Lo que rodea un **vehículo** o un mueble, y la otra cara de una **barrera**.
 
 Los cables, las ramas sin hojas, los toldos y lo que está apoyado en una fachada (una bicicleta, por ejemplo) quedan sin clasificar.
