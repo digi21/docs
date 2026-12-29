@@ -1,6 +1,6 @@
 # Display properties
 <!-- id: propiedades-de-visualizacion -->
-<!-- origen: 1424a1feee7895648e3a8a4845de1f6a130c6a03 -->
+<!-- origen: 4c88dc1d66ed543b79109cb433ef51fd26a7cdb1 -->
 
 ![Display properties pane](../../../images/panel-propiedades-de-visualizacion.png)
 
@@ -95,7 +95,7 @@ Digi3D.AI applies the corrected order in each open photogrammetric window that d
 
 ## DEM
 
-This section draws digital elevation model (DEM) points over images. With a protection key, it appears only if the user registry contains an alias for one of these DEM commands: save DEM, project DEM, project line onto DEM, move Z onto DEM, undo DEM changes or detect DEM errors. With software licenses, it appears only if the computer has the DEM editor license. Controls are disabled unless the drawing window has a TIFF DEM loaded.
+This section draws digital elevation model (DEM) points over images. With a protection key, the DEM section appears only if the user registry contains an alias for one of these DEM commands: save DEM, project DEM, project line onto DEM, move Z onto DEM, undo DEM changes, detect DEM errors or review DEM. With software licenses, the DEM section appears only if the computer has the DEM editor license. Controls are disabled unless the drawing window has a TIFF DEM loaded.
 
 * **Show DEM points**: draws DEM points in the photogrammetric window.
 * **Distance between points**: spacing of drawn points. The drop-down offers 1 to 40 times the DEM cell size. Loading a DEM selects 40 times the cell size.
@@ -106,10 +106,14 @@ This section draws digital elevation model (DEM) points over images. With a prot
 * **Show DEM errors**: draws a square on DEM nodes whose elevation differs by more than the tolerance from the height of the surface calculated by image matching. The side of the square is 3 pixels longer than that of the DEM points. Errors are drawn even if **Show DEM points** is cleared. Where many errors are close together, Digi3D.AI draws only the one with the largest difference in each group of nodes; when you zoom in, each group contains fewer nodes and more errors are drawn.
 * **Error color**: color of the squares that mark errors.
 * **Tolerance (m)**: maximum permitted difference, in meters, between the elevation of a DEM node and the height of the surface calculated by image matching. The node is marked as an error if the difference exceeds the tolerance. The new value is applied when you press Enter or leave the text box, without recalculating the surface.
+* **Show review grid**: draws, in the photogrammetric window and in the drawing window, the grid used to mark the areas of the DEM that have already been reviewed. Marked cells are filled with the grid color at 30% opacity. In the photogrammetric window, the grid is drawn only with the conic and satellite sensors.
+* **Review grid color**: color of the cell sides and of the fill of the marked cells.
 
 **Show DEM errors**, **Error color** and **Tolerance (m)** are disabled until errors are detected in the DEM loaded in the active drawing window. After loading another DEM, you must detect the errors of the new DEM.
 
-Digi3D.AI saves the color and size of the points, **Scale distance based on zoom**, **Show triangles**, **Show DEM errors**, the error color and the tolerance in the user registry.
+**Show review grid** and **Review grid color** are disabled if the DEM loaded in the active drawing window has no review grid. Digi3D.AI saves the grid in the DEM folder, in a file named after the DEM followed by `.revision.json`, and loads it when the DEM is opened. If Digi3D.AI cannot write to the DEM folder, it saves the grid in `%LOCALAPPDATA%\Digi21\Digi3D.NET\RevisionDelMdt`.
+
+Digi3D.AI saves the following in the user registry: the color and size of the points, the error color, the tolerance, the grid color and whether **Scale distance based on zoom**, **Show triangles**, **Show DEM errors** and **Show review grid** are selected.
 
 ## Showing the pane
 
