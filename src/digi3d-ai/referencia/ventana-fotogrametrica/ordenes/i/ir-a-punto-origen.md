@@ -32,7 +32,7 @@ Si la búsqueda encuentra un punto y la orientación del modelo no cambia despu�
 | Extensión | Digi3D.CommonCommands.dll |
 | Implementación | Nativa |
 | Variables relacionadas | No tiene variables relacionadas |
-| Órdenes relacionadas | [IR\_A\_PUNTO\_APOYO](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-apoyo.md) |
+| Órdenes relacionadas | [IR\_A\_PUNTO\_APOYO](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-apoyo.md), [IR\_A\_COORDENADA\_GRABADA](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-coordenada-grabada.md) |
 | Nombre interno | {20CA2596-E778-4d10-9AF6-5B7EBFD70E0A} |
 
 

@@ -11,6 +11,7 @@ Un número de segundos de 0 a 10, ambos incluidos. Al guardar la configuración,
 
 La ventana fotogramétrica anima el desplazamiento a unas coordenadas en estos casos:
 
+* La orden [IR\_A\_COORDENADA\_GRABADA](../../../ventana-fotogrametrica/ordenes/i/ir-a-coordenada-grabada.md).
 * La orden [IR\_A\_PUNTO\_APOYO](../../../ventana-fotogrametrica/ordenes/i/ir-a-punto-apoyo.md).
 * La orden [IR\_A\_PUNTO\_ORIGEN](../../../ventana-fotogrametrica/ordenes/i/ir-a-punto-origen.md).
 * El desplazamiento [a unas coordenadas terreno](../../../../primeros-pasos/comenzando-a-utilizar-digi3d.ai/comenzando-con-la-ventana-fotogrametrica/desplazando-ventana-foto-a-coordenadas.md), [a una referencia catastral](../../../../primeros-pasos/comenzando-a-utilizar-digi3d.ai/comenzando-con-la-ventana-fotogrametrica/desplazando-ventana-foto-a-referencia-catastral.md) o a la posición de Google Earth.

@@ -1,6 +1,6 @@
 # GO\_TO\_ORIGIN\_POINT
 <!-- id: ir-a-punto-origen -->
-<!-- origen: 99974e9b0d0887fc300b57c15bf37741591f8b5d -->
+<!-- origen: a36240a5165bdac05f75ea2dff144618f8347622 -->
 
 GO_TO_ORIGIN_POINT moves the plotter to the center of the stereoscopic model.
 
@@ -33,5 +33,5 @@ If the search finds a point and the model orientation does not change after the 
 | Extension | Digi3D.CommonCommands.dll |
 | Implementation | Native |
 | Related variables | No related variables |
-| Related commands | [GO\_TO\_CONTROL\_POINT](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-apoyo.md) |
+| Related commands | [GO\_TO\_CONTROL\_POINT](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-punto-apoyo.md), [GO\_TO\_SAVED\_COORDINATE](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/i/ir-a-coordenada-grabada.md) |
 | Internal name | {20CA2596-E778-4d10-9AF6-5B7EBFD70E0A} |
