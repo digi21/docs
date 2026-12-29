@@ -9,7 +9,7 @@ No admite parámetros.
 
 ## Observaciones
 
-La orden abre el panel de resultados y escribe en él la geometría seleccionada. Las coordenadas se transforman del sistema de referencia del dibujo a coordenadas geográficas WGS 84 \(EPSG:4326\) y se escriben solo en 2D, con el número de decimales del dibujo. Los puntos y los textos se escriben como `POINT`, las líneas como `LINESTRING`, los polígonos como `POLYGON` \(con sus huecos\) y las entidades complejas como `GEOMETRYCOLLECTION`.
+La orden abre el panel de resultados y escribe en él la geometría seleccionada. Las coordenadas se transforman del sistema de referencia del dibujo a coordenadas geográficas WGS 84 \(EPSG:4326\) y se escriben solo en 2D, con el número de decimales del dibujo. Si el sistema de referencia del dibujo es proyectado, la orden interpreta X como este e Y como norte. Si es geográfico, interpreta X como longitud e Y como latitud. Cada vértice se escribe como longitud y latitud, en ese orden y en grados: `POINT (longitud latitud)`. Los puntos y los textos se escriben como `POINT`, las líneas como `LINESTRING`, los polígonos como `POLYGON` \(con sus huecos\) y las entidades complejas como `GEOMETRYCOLLECTION`.
 
 ## Características de la orden
 
