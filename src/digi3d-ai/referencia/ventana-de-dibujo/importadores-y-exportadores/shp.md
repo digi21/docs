@@ -39,7 +39,11 @@ Cada archivo `.shp` es una capa. Al abrir o importar un archivo, Digi3D.AI carga
 
 ### Sistema de referencia de coordenadas
 
-Si la carpeta todavía no tiene capas (por ejemplo, al crear un archivo nuevo), Digi3D.AI muestra el cuadro de diálogo **Selecciona el sistema de referencia de coordenadas a asignar al archivo**. Si tiene capas, usa el sistema de la primera capa. Consulta [Ubicación del sistema de referencia de coordenadas](../../../sistemas-referencia-coordenadas/implementacion-src-modulos-digi3d/archivos-de-dibujo/ubicacion-src-archivos-dibujo.md).
+Si la carpeta todavía no tiene capas (por ejemplo, al crear un archivo nuevo), Digi3D.AI muestra el cuadro de diálogo **Selecciona el sistema de referencia de coordenadas a asignar al archivo**. Si tiene capas, usa el sistema de la primera capa.
+
+La orden [EXPORTAR](../ordenes/e/exportar.md) muestra el cuadro de diálogo de selección del sistema de referencia de coordenadas aunque la carpeta tenga capas, y escribe el sistema elegido en el archivo `.prj` de cada capa que crea o sustituye. Si el `.prj` de una capa que sustituye ya describe el sistema elegido, no lo modifica. Las capas de la carpeta que no sustituye conservan su `.prj`. Si cierras el cuadro sin elegir un sistema, los `.prj` existentes no cambian.
+
+Consulta [Ubicación del sistema de referencia de coordenadas](../../../sistemas-referencia-coordenadas/implementacion-src-modulos-digi3d/archivos-de-dibujo/ubicacion-src-archivos-dibujo.md).
 
 ### Opciones de la configuración
 

@@ -1,6 +1,6 @@
 # ESRI Shapefile files
 <!-- id: shp -->
-<!-- origen: 549bd59f2c39f3245de552c690bb79e478bdc2be -->
+<!-- origen: 34799d115ec0b3940b390024f2b8321d4aeedccd -->
 
 Importer and exporter for **ESRI Shapefile files**.
 
@@ -39,7 +39,11 @@ Each `.shp` file is a layer. When opening or importing a file, Digi3D.AI loads a
 
 ### Coordinate reference system
 
-If the folder has no layers yet (for example, when creating a new file), Digi3D.AI displays **Select the reference coordinate system to be assigned to the file**. If it has layers, the first layer's system is used. See [Location of the coordinate reference system](../../../sistemas-referencia-coordenadas/implementacion-src-modulos-digi3d/archivos-de-dibujo/ubicacion-src-archivos-dibujo.md).
+If the folder has no layers yet (for example, when creating a new file), Digi3D.AI displays **Select the reference coordinate system to be assigned to the file**. If it has layers, the first layer's system is used.
+
+The [EXPORT](../ordenes/e/exportar.md) command displays the coordinate reference system selection dialog even if the folder has layers, and writes the selected system to the `.prj` file of each layer that it creates or replaces. If the `.prj` of a replaced layer already describes the selected system, it is not modified. Layers in the folder that are not replaced keep their `.prj`. If you close the dialog without selecting a system, existing `.prj` files do not change.
+
+See [Location of the coordinate reference system](../../../sistemas-referencia-coordenadas/implementacion-src-modulos-digi3d/archivos-de-dibujo/ubicacion-src-archivos-dibujo.md).
 
 ### Configuration options
 

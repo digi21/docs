@@ -74,8 +74,9 @@ Rechazada: The format cannot store a line with the code 010123.
 - `precision=3` redondea las coordenadas a 3 decimales. Con el valor por defecto, 0, no se
   redondean.
 - Cada capa lleva su `.prj` con el `crs`. Si la carpeta ya tiene una capa con el mismo nombre, se
-  sustituye pero **conserva su `.prj`**, y `warnings` avisa si algún `.prj` de la carpeta tiene otro
-  sistema de coordenadas.
+  sustituye, también su `.prj` si describe un sistema de coordenadas distinto de `crs`. Si algún `.prj` de la
+  carpeta describe un sistema distinto de `crs` antes de que `create` escriba las capas, `warnings` indica el
+  nombre de ese archivo `.prj`.
 
 ## Leer las capas
 

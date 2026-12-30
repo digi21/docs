@@ -1,6 +1,6 @@
 # digi21.io
 <!-- id: digi21.io -->
-<!-- origen: e45be10445ad8d5400981c4468a4f5f61b276ba9 -->
+<!-- origen: 36458646c906464acaa3c7b71fa03cdd2d5a2c7a -->
 
 Read and write Digi3D.AI drawing files from Python using the application importers and exporters. Each format has a **separate module**, sharing an interface: `open` returns an iterable [DrawingFile](../digi21.base/drawingfile.md), and `create` returns a [DrawingWriter](../digi21.base/drawingwriter.md).
 
@@ -99,7 +99,7 @@ with dxf.create("parcelas.dxf", crs=origen.crs) as writer:
 
 GeoJSON and KML expect longitude and latitude in degrees; source coordinates must already use that system.
 
-Formats storing systems in `.prj` (BIN, Digi ASCII, DGN, DWG, DXF, SHP) **preserve an existing same-name destination `.prj`** instead of writing the `crs` supplied to `create`. `warnings` reports the preserved `.prj`. Delete that `.prj` before creation to use `crs`.
+The BIN, Digi ASCII, DGN, DWG and DXF formats store the system in a `.prj` file and **preserve an existing same-name destination `.prj`** instead of writing the `crs` supplied to `create`. `warnings` reports the preserved `.prj`. Delete that `.prj` before creation to use `crs`. The SHP format writes `crs` to the `.prj` of each layer that it creates or replaces, unless that `.prj` already describes the same system with the same axis order.
 
 ### Code table and import order
 

@@ -1,6 +1,6 @@
 # digi21.io.shp
 <!-- id: digi21.io.shp -->
-<!-- origen: 7680d2ba917b49953179fbd228e7266533a244fe -->
+<!-- origen: 5611c1719930c56b12c6cdd8d6a70561494e9572 -->
 
 Module: [digi21.io](README.md)
 
@@ -36,7 +36,7 @@ create(path, digitab=None, crs="", *, precision=0, encoding=0xFF) -> DrawingWrit
 |---|---|---|---|
 | `path` | `str` | — | Path of a `.shp` in the destination folder. Only the folder is used: layer names come from the code table. |
 | `digitab` | [DigiTab](../digi21.base/digitab.md) | `None` | Code table. **Essential**: each code needs an `ioshp:transform` and a database table. |
-| `crs` | `str` | `""` | Coordinate system: WKT or `"EPSG:<código>"`. **Required**. Written to each new layer's `.prj`. |
+| `crs` | `str` | `""` | Coordinate system: WKT or `"EPSG:<código>"`. **Required**. Written to the `.prj` of each layer that is created or replaced, unless that `.prj` already describes the same system with the same axis order. |
 | `precision` | `int` | `0` | Decimal places for coordinate rounding, 0 through 12 inclusive. With 0, no rounding. Out-of-range values raise `ValueError`. |
 | `encoding` | `int` | `0xFF` | Language driver ID (LDID) for `.dbf` encoding, 0 through 255 inclusive. With `0xFF`, `.cpg` declares `UTF-8`; with `0x57`, `1252`. Out-of-range values raise `ValueError`. |
 
@@ -64,7 +64,7 @@ Exporter behavior:
 
 - Rejects geometries whose code does not meet requirements; `warnings` identifies what is missing.
 - Rejects geometries of an incompatible layer type (text in a polygon layer, a line in a point layer).
-- Replaces same-name layers and preserves other layers in the folder. Replaced layers **retain their `.prj`**; `warnings` reports any folder `.prj` with a different coordinate system.
+- Replaces same-name layers, including their `.prj` if it describes a coordinate system different from `crs`, and preserves other layers in the folder. If any `.prj` in the folder describes a system different from `crs` before `create` writes the layers, `warnings` reports the name of that `.prj` file.
 
 `create` exceptions: `ValueError` for missing or invalid `crs` or out-of-range `precision` or `encoding`; `FileNotFoundError` if the `path` folder does not exist.
 

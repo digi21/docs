@@ -1,6 +1,6 @@
 # Creating a shapefile
 <!-- id: crear-un-shapefile -->
-<!-- origen: 88349243119600101c55b4048a65a22bcd67cfa0 -->
+<!-- origen: 6f185c94e25c0825b7da6992bf8aee9db54cda14 -->
 
 `digi21.io.shp` writes ESRI shapefiles using the same exporter as [EXPORT](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/e/exportar.md). Unlike [Creating a drawing file](crear-un-archivo-de-dibujo.md) formats, shapefiles have **one layer per geometry type**, so the exporter writes **one layer per code** in the destination folder and requires layer names in the codes table.
 
@@ -66,7 +66,7 @@ Rechazada: The format cannot store a line with the code 010123.
 - Layers use `nameSHP`; only the folder of `parcelas.shp` is used.
 - The line with code `010123` is rejected because its layer contains points.
 - `precision=3` rounds coordinates to 3 decimal places. Default 0 leaves them unrounded.
-- Each layer has a `.prj` containing `crs`. Existing layers with the same name are replaced while **retaining their `.prj`**. `warnings` reports any folder `.prj` with a different coordinate system.
+- Each layer has a `.prj` containing `crs`. Existing layers with the same name are replaced, including their `.prj` if it describes a coordinate system different from `crs`. If any `.prj` in the folder describes a system different from `crs` before `create` writes the layers, `warnings` reports the name of that `.prj` file.
 
 ## Reading layers
 

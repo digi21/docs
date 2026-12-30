@@ -118,9 +118,10 @@ with dxf.create("parcelas.dxf", crs=origen.crs) as writer:
 
 GeoJSON y KML esperan longitud y latitud en grados: el origen ya tiene que estar en ese sistema.
 
-Los formatos que guardan el sistema en un archivo `.prj` (BIN, ASCII de Digi, DGN, DWG, DXF y SHP)
+Los formatos BIN, ASCII de Digi, DGN, DWG y DXF guardan el sistema en un archivo `.prj` y
 **conservan el `.prj` que ya hubiera** junto al destino con el mismo nombre, en lugar de escribir el
 `crs` que se pasa a `create`, y `warnings` indica que se conserva el archivo `.prj` existente. Para usar `crs`, borra ese `.prj` antes de crear el archivo.
+El formato SHP escribe `crs` en el `.prj` de cada capa que crea o sustituye, salvo si ese `.prj` ya describe el mismo sistema con el mismo orden de ejes.
 
 ### La tabla de códigos y el orden de importación
 

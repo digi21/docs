@@ -42,7 +42,7 @@ create(path, digitab=None, crs="", *, precision=0, encoding=0xFF) -> DrawingWrit
 |---|---|---|---|
 | `path` | `str` | — | Ruta de un `.shp` en la carpeta de destino. Solo se usa la carpeta: el nombre de cada capa se obtiene de la tabla de códigos. |
 | `digitab` | [DigiTab](../digi21.base/digitab.md) | `None` | Tabla de códigos. **Imprescindible**: cada código necesita su elemento `ioshp:transform` y una tabla de base de datos. |
-| `crs` | `str` | `""` | Sistema de coordenadas: un WKT o `"EPSG:<código>"`. **Obligatorio**. Se escribe en el `.prj` de cada capa nueva. |
+| `crs` | `str` | `""` | Sistema de coordenadas: un WKT o `"EPSG:<código>"`. **Obligatorio**. Se escribe en el `.prj` de cada capa que se crea o se sustituye, salvo si ese `.prj` ya describe el mismo sistema con el mismo orden de ejes. |
 | `precision` | `int` | `0` | Número de decimales al que se redondean las coordenadas, de 0 a 12, ambos incluidos. Con 0 no se redondean. Si el valor está fuera de rango, se lanza `ValueError`. |
 | `encoding` | `int` | `0xFF` | Identificador de idioma (LDID, *language driver ID*) de la codificación de los `.dbf`, de 0 a 255, ambos incluidos. Con `0xFF`, el `.cpg` indica `UTF-8`; con `0x57`, indica `1252`. Si el valor está fuera de rango, se lanza `ValueError`. |
 
@@ -75,9 +75,9 @@ Qué hace el exportador:
 - Rechaza las geometrías de un código que no cumple los requisitos, y `warnings` dice qué falta.
 - Rechaza una geometría cuyo tipo no coincide con el de su capa (un texto en una capa de polígonos, una línea en
   una capa de puntos).
-- Sustituye las capas con el mismo nombre y conserva las demás de la carpeta. Una capa que se
-  sustituye **conserva su `.prj`**, y `warnings` avisa si algún `.prj` de la carpeta tiene otro
-  sistema de coordenadas.
+- Sustituye las capas con el mismo nombre, también su `.prj` si describe un sistema de coordenadas distinto de
+  `crs`, y conserva las demás capas de la carpeta. Si algún `.prj` de la carpeta describe un sistema distinto de `crs`
+  antes de que `create` escriba las capas, `warnings` indica el nombre de ese archivo `.prj`.
 
 Excepciones de `create`: `ValueError` si falta `crs`, no es válido o `precision` o `encoding` están
 fuera de rango; `FileNotFoundError` si la carpeta de `path` no existe.
