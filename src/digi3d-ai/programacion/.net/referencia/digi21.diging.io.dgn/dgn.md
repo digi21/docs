@@ -43,7 +43,7 @@ Si `path` no existe y `parameters.TemplateFile` es un archivo que existe, se cop
 
 El sistema de referencia de coordenadas del archivo se obtiene así:
 
-1. Si existe el archivo `.prj` con el mismo nombre que el `.dgn`, se lee su primera línea.
+1. Si existe el archivo `.prj` con el mismo nombre que el `.dgn`, `Dgn` lee el texto WKT del archivo `.prj`. El texto WKT puede ocupar varias líneas.
 2. Si no existe y hay delegado `GetWkt`, se usa el texto que devuelve el delegado.
 3. Si no existe y no hay delegado, se usa un sistema local (desconocido).
 

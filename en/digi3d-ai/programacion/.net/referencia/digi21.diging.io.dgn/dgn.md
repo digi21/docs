@@ -1,6 +1,6 @@
 # Dgn
 <!-- id: digi21.diging.io.dgn.dgn -->
-<!-- origen: de6090d67213a7a10e6c9b46e655f242e52e4109 -->
+<!-- origen: 2b195ff256bcde64beda4da177564e32842ddcd8 -->
 
 Namespace: `Digi21.DigiNG.IO.Dgn`  
 Assembly: [Digi21.DigiNG.IO.Dgn](/digi3d-ai/programacion/.net/referencia/digi21.diging.io.dgn/)
@@ -44,7 +44,7 @@ If `path` does not exist and `parameters.TemplateFile` is an existing file, the 
 
 The file's coordinate reference system is obtained as follows:
 
-1. If the `.prj` file with the same name as the `.dgn` exists, its first line is read.
+1. If the `.prj` file with the same name as the `.dgn` exists, `Dgn` reads the WKT text from the `.prj` file. The WKT text can span several lines.
 2. If it does not exist and there is a `GetWkt` delegate, the text returned by the delegate is used.
 3. If it does not exist and there is no delegate, a local (unknown) system is used.
 

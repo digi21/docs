@@ -19,7 +19,7 @@ La clase no tiene constructores públicos. Un `DigitalTerrainModel` se obtiene c
 | Propiedad | Descripción |
 | :--- | :--- |
 | `string FilePath` | Ruta completa del archivo `.mdt`. |
-| `string CoordinateSystemWkt` | Primera línea del archivo `.prj` que está junto al archivo `.mdt` y tiene su mismo nombre, que contiene la definición del sistema de coordenadas en formato WKT (*Well-Known Text*). Vale `null` si ese archivo no existe. |
+| `string CoordinateSystemWkt` | Definición del sistema de coordenadas en formato WKT (*Well-Known Text*), leída del archivo `.prj` que está junto al archivo `.mdt` y tiene su mismo nombre. El texto WKT puede ocupar varias líneas del archivo `.prj`. `CoordinateSystemWkt` vale `null` si el archivo `.prj` no existe. |
 | `Window3D Bounds` | Coordenadas mínimas y máximas del modelo, en coordenadas del terreno. |
 
 ## Métodos estáticos
