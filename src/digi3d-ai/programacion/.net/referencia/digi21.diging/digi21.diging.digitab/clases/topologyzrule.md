@@ -14,7 +14,7 @@ public sealed class TopologyZRule
 
 La clase no tiene constructores públicos. Un objeto `TopologyZRule` se obtiene de [TopologyCode.DefaultZRule](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/clases/topologycode.md) y de [TopologyCode.ZRulesByOtherCode](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/clases/topologycode.md). Las propiedades de `TopologyZRule` son de solo lectura.
 
-La regla corresponde a las opciones **Coordenada Z que proporciona un tramo con este código al nodo** y **Coordenada Z a asignar a los vértices de un tramo con este código** del cuadro de diálogo [Seleccionar códigos para topología](/digi3d-ai/referencia/editor-de-tablas-de-codigos/pestanas/topologias/seleccionar-codigos-para-topologia.md#coordenada-z-que-proporciona-un-tramo-con-este-código-al-nodo-para-el-caso-general). `TopologyAnalyzer.CreatePolygon` y `CreatePolygons` aplican estas reglas cuando [TopologyDefinition.PolygonZSource](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/clases/topologydefinition.md) o [TopologyCentroid.PolygonZSource](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/clases/topologycentroid.md) vale `FromGeometries`.
+La regla corresponde a las opciones **Coordenada Z que proporciona un tramo con este código al nodo** y **Coordenada Z a asignar a los vértices de un tramo con este código** del cuadro de diálogo [Seleccionar códigos para topología](/digi3d-ai/referencia/editor-de-tablas-de-codigos/pestanas/topologias/seleccionar-codigos-para-topologia.md#coordenada-z-que-proporciona-un-tramo-con-este-código-al-nodo-para-el-caso-general). `TopologyAnalyzer.CreatePolygon` y `CreatePolygons` aplican estas reglas si el origen de la coordenada Z del polígono es `FromGeometries`. Ese origen es el valor de [TopologyCentroid.PolygonZSource](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/clases/topologycentroid.md) del elemento de `Centroids` que coincide con el texto del centroide del recinto; si ningún elemento coincide o su valor es `null`, es el de [TopologyDefinition.PolygonZSource](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/clases/topologydefinition.md).
 
 ## Propiedades
 
@@ -27,7 +27,7 @@ La regla corresponde a las opciones **Coordenada Z que proporciona un tramo con 
 
 ## Ejemplo
 
-Este programa muestra, de cada código de una topología, la regla de Z que se aplica a sus segmentos:
+Este programa muestra la regla de Z predeterminada (`DefaultZRule`) de cada código de una topología:
 
 ```csharp
 using Digi21.DigiNG.DigiTab;

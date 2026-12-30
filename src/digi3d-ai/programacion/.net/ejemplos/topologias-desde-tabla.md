@@ -31,7 +31,7 @@ C:\Herramientas\TopologiasDesdeTabla\TopologiasDesdeTabla.exe <carpeta> <tabla.t
 |---|---|
 | `<carpeta>` | Carpeta cuyos archivos `.bind` se procesan, en orden alfabético sin distinguir mayúsculas de minúsculas. El programa no procesa los archivos de las subcarpetas. |
 | `<tabla.tab.xml>` | Archivo de la tabla de códigos con las topologías. |
-| `[modelo.mdt]` | Archivo `.mdt` sobre el que se proyectan los polígonos. El programa interpreta el tercer argumento como un MDT solo si su extensión es `.mdt`; en otro caso es el nombre de una topología. Sin MDT, los vértices conservan su Z original. |
+| `[modelo.mdt]` | Archivo `.mdt` sobre el que se proyectan los polígonos. El programa interpreta el tercer argumento como un MDT solo si su extensión es `.mdt`; en otro caso es el nombre de una topología. Sin MDT, las reglas que proyectan sobre un MDT conservan la Z original de cada vértice. |
 | `[topología...]` | Nombres de las topologías que se procesan. Si no se indica ninguna, el programa procesa todas las de la tabla de códigos. |
 
 Ejemplos:

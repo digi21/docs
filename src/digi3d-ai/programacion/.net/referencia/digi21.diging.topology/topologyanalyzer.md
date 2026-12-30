@@ -142,7 +142,7 @@ Los polígonos que devuelve el método conservan referencias a las entidades de 
 - Los errores y avisos se notifican con los delegados de `TopologyAnalysisHandlers`; la orden los añade al panel de tareas y, si se pide, a un fichero de errores.
 - Sin entidades con los códigos de la topología, el método devuelve una colección vacía; la orden escribe «No se han encontrado entidades con las que trabajar».
 - El resultado es la colección que devuelve el método; el método no la guarda con ningún nombre.
-- Cuando detecta puntos dobles o entidades con un solo punto, `AnalyzeTopology` lanza una excepción sin corregir los puntos dobles ni eliminar las entidades de tipo punto. La orden los corrige y los borra cuando se ejecuta desde su cuadro de diálogo.
+- Cuando detecta puntos dobles o entidades con un solo punto, `AnalyzeTopology` lanza una excepción sin corregir los puntos dobles ni eliminar las entidades de tipo punto. La orden corrige los puntos dobles y elimina las entidades con un solo punto cuando se ejecuta desde su cuadro de diálogo.
 
 ### CreatePolygon
 

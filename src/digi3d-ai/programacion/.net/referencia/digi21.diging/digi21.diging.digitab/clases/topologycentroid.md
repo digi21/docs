@@ -25,7 +25,7 @@ Los datos corresponden a los centroides que se configuran en el cuadro de diálo
 | `string Description` | Descripción del centroide. |
 | `string FillColor` | Color de relleno de los polígonos que contienen este centroide. |
 | [PolygonZSource](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/enumeraciones/polygonzsource.md)`?` `PolygonZSource` | Origen de la coordenada Z del polígono. Con `null`, el polígono usa el origen de [TopologyDefinition.PolygonZSource](/digi3d-ai/programacion/.net/referencia/digi21.diging/digi21.diging.digitab/clases/topologydefinition.md). |
-| `IReadOnlyDictionary<string, string>` `FieldValues` | Valores (nombre de campo y valor) que el polígono toma de este centroide. `TopologyAnalyzer.CreatePolygon` y `CreatePolygons` no aplican `FieldValues` al polígono: los usan las sustituciones de base de datos de la orden `EXPORTAR_TOPOLOGIA`. |
+| `IReadOnlyDictionary<string, string>` `FieldValues` | Nombres y valores de los campos que usan las sustituciones de base de datos de la orden `EXPORTAR_TOPOLOGIA`. `TopologyAnalyzer.CreatePolygon` y `CreatePolygons` no aplican `FieldValues` al polígono. |
 
 ## Ejemplo
 
