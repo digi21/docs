@@ -52,7 +52,7 @@ Todos en metros.
 * **Conservar la clase de los puntos ya clasificados**: los puntos que ya tienen clase (distinta de 0, nunca clasificado, y de 1, sin clasificar) la conservan. Solo se clasifican los demás. Los puntos que quedan fuera de lo procesado también conservan su clase.
 * **Añadir los puntos sintéticos del suelo que tapan los coches (MMS)**: se añaden a la nube puntos del suelo en las sombras de los coches aparcados, con su clase (calzada, acera, bordillo o suelo «inferidos»). Solo con MMS y con la clasificación de los puntos. No tienen color, pero sí tiempo GPS: el del coche u objeto que tapa ese suelo (el punto medido que no es suelo más cercano, a 5 m como mucho), para poder seleccionarlos por tiempo GPS junto con él. Se reconocen porque tienen número de retorno 0 (no son un eco del láser) y una de las clases inferidas. Si vuelve a clasificar la nube, los sintéticos de la vez anterior no se procesan ni se reclasifican; con esta casilla marcada, se sustituyen por los nuevos; sin ella, se conservan. Para poder reconocerlos, los puntos medidos de la nube tienen que tener número de retorno y las cuatro clases inferidas tienen que ser distintas de las demás clases de la tabla y de la 0. Si no se cumple, no se añaden puntos sintéticos.
 
-* **Clasificar como ruido los puntos detrás de las fachadas, a través de las ventanas**: los puntos que el láser midió dentro de los edificios a través de las ventanas, los escaparates, las rejas y las puertas cerradas o entornadas pasan a la clase de ruido (la 7 por defecto, que se puede cambiar en **Clases LiDAR…**). También el suelo y las paredes de dentro. El interior de un portal abierto y de los pasos por los que se puede entrar desde la calle se queda como estaba, igual que las terrazas y los balcones, la pared lateral de una esquina y lo que se ve por encima de una fachada (un tejado, un ático o la medianera del edificio de al lado). Sin esta casilla, los puntos de detrás de las fachadas que saldrían como edificación se clasifican como **Elemento de fachada**. Solo se usa con la clasificación de los puntos. Desactivada por defecto.
+* **Clasificar como ruido los puntos detrás de las fachadas, a través de las ventanas**: los puntos que el láser midió dentro de los edificios a través de las ventanas, los escaparates, las rejas y las puertas cerradas o entornadas pasan a la clase de ruido (la 7 por defecto, que se puede cambiar en **Clases LiDAR…**). También el suelo y las paredes de dentro. Para decidirlo se mira por dónde pasó el sensor: es interior lo que, desde cualquier punto de la trayectoria, queda detrás de una fachada. Por eso hace falta la trayectoria. El interior de los pasos por los que se puede entrar desde la calle y el suelo que se ve por un portón se quedan como estaban, igual que las terrazas y los balcones, la pared lateral de una esquina y lo que se ve por encima de una fachada (un tejado, un ático o la medianera del edificio de al lado). Sin esta casilla, los puntos de detrás de las fachadas que saldrían como edificación se clasifican como **Elemento de fachada**. Solo se usa con la clasificación de los puntos. Desactivada por defecto.
 * **Ortofotos de fachada**: una ortofoto por fachada detectada. Desactivada por defecto.
 * **Ortofoto del suelo**: una ortofoto en planta del suelo. Desactivada por defecto.
 * **Color RGB** / **Intensidad**: el dato con que se pintan las ortofotos (las dos usan el mismo). Con intensidad, se pintan con la paleta de «Generar raster», y salen aunque la nube no tenga color.
@@ -88,18 +88,36 @@ Con un proyecto abierto, pulse **Clasificación urbana** y elija los archivos qu
 
 La fachada (**edificación**) es el plano que forma la mayor parte del muro. Lo que queda por delante o por detrás de él (balcones, miradores, cornisas, toldos, ventanas y puertas retranqueadas, y lo que se ve a través de ellas) se clasifica como **Elemento de fachada**.
 
-* Si los pisos altos vuelan sobre la planta baja a lo ancho del edificio, la fachada de esos pisos es el plano del vuelo, y la de la planta baja, su propio muro.
+* Si los pisos altos vuelan sobre la planta baja a lo ancho del edificio, la fachada de esos pisos es el plano del vuelo, y la de la planta baja, su propio muro. Una terraza metida en medio de esos pisos no cambia nada. Si la planta baja apenas tiene muro (unos locales de escaparate, los pilares de un soportal), hace falta la trayectoria del vehículo para saber en qué lado está la calle: sin ella, los pisos altos pueden quedar sin clasificar o como **Elemento de fachada**. En el lateral de un edificio que da a una calle por la que no pasó el vehículo, el lado de la calle se toma de la fachada con la que hace esquina, o de la que sigue su misma línea.
+* Una fachada puede tener dos frentes: el de los pisos altos y el de una planta baja retranqueada, por ejemplo la de unos locales comerciales. Los dos son **edificación** si el muro de la planta baja está a 2 m como mucho por detrás y ocupa el 60 % de la fachada, u 8 m. Si los pilares y el escaparate van en dos planos, cuentan los dos. Un portal, un garaje o el cierre de un solo local son una entrada retranqueada: **Elemento de fachada**, igual que los toldos.
 * Un mirador o una cornisa junto a un árbol se distingue de la copa por el color. En una nube sin color, o con los árboles sin hojas, puede salir como vegetación.
+* En un soportal, los pilares, el techo y el fondo siguen como edificación, y lo que hay debajo no pasa a la clase de ruido. Las paredes y los pilares de dentro también son edificación: lo que sube seguido hasta el techo, y los pilares y los planos verticales de 1 m o más de ancho que pasan de 2,4 m de alto. Un soportal es un paso cubierto con dos o más pilares seguidos y tres o más huecos abiertos hasta el suelo. Un local con tres huecos seguidos hasta el suelo, en cuyos cristales no se haya medido nada, se trata igual: su interior no pasa a ruido. Con un solo pilar, o ninguno, es una entrada retranqueada: sus puertas y su armazón son **Elemento de fachada**.
+* Lo que no forma un edificio ni un muro no se queda en edificación: el bordillo de una valla, un trípode, un cartel pequeño, las hojas de un árbol. Pasa a sin clasificar, o a **Elemento de fachada** si está con los muebles de un local. Se queda lo que llega a 3 m de alto y los muros, los muretes y las tapias de 2 m o más de largo que estén llenos desde el suelo. Un murete de menos de 0,6 m de alto que esté suelto, lejos de cualquier edificio, puede quedar sin clasificar.
+* Las vallas publicitarias (un panel lleno sobre patas, de 3 m de alto o más) y los tótems (de 5 m de alto o más) tampoco son edificación: pasan a **Poste y otros** con sus patas y su estructura, y no se dibuja una fachada en ellos. Si tienen un edificio a menos de 3 m, pueden quedarse con él. El panel de flechas de la entrada de una glorieta, con su disco en el centro, es una **Señal**.
+* Una fachada cuyo pie no se ve, porque lo tapa una tapia, un seto o una fila de coches, también se reconoce si mide 6 m o más de largo y 5,5 m o más de alto.
 * Siguen como edificación lo que asoma por encima de una fachada (un ático, la medianera del edificio de al lado), la pared lateral de un edificio que se ve desde fuera y las paredes de las que no se ha podido medir la fachada, por ejemplo en el borde de la nube.
 
 ## Vegetación suelta
 
-Solo se clasifican como **Vegetación** los puntos que forman un árbol, un seto o una mata. Los que no, cambian de clase:
+Solo se clasifican como **Vegetación** los puntos que forman un árbol, un seto, una mata o una franja de hierba. Los que no, cambian de clase:
 
 * Los que están repartidos por un muro, o en alto y pegados a él, pasan a la clase de ese muro: edificación o elemento de fachada.
-* Los pegados a un vehículo pasan a **Vehículo**.
+* Los pegados a un vehículo, o encima de él sin hueco (la parte alta de una furgoneta), pasan a **Vehículo**.
+* Las manchas de vegetación mezcladas con puntos sin clasificar, a poca altura sobre la calzada o la acera, no son plantas: suelen ser un coche en marcha, una moto o un quiosco. Si están en la calzada y miden lo que un vehículo, pasan enteras a **Vehículo**, con lo que se ha medido dentro de él a través de las lunas y con los trozos suyos que habían salido como **Poste y otros**, si son menos que el resto; si no, quedan sin clasificar.
 * Las superficies lisas no son plantas, aunque sean verdes: una persiana pintada, la chapa de un coche o una bionda. Pasan a la clase del vehículo o del muro que tocan; si no tocan ninguno, quedan sin clasificar. Un seto recortado con menos de 5 cm de rugosidad, medido solo por una cara, también puede quedar sin clasificar.
 * Los demás puntos sueltos, en alto o junto al suelo, quedan sin clasificar.
+
+La hierba de un borde, un seto bajo y un arbusto medidos con detalle se quedan en **Vegetación** aunque estén junto a un coche o en una mediana. Para distinguirlos hace falta color: en una nube sin color, la hierba lisa queda sin clasificar.
+
+## Puntos sin clasificar que completan un objeto
+
+Al final, los grupos de puntos sin clasificar que son parte de un objeto ya identificado pasan a su clase y a su agrupación:
+
+* El brazo, la luminaria y la parte baja de una **farola**, y las cabezas de un **semáforo**. También una farola entera sin clasificar, si se ve el fuste y un brazo que acaba en una luminaria. Lo que hay de una rama encima del poste o de su brazo, y las cabezas pegadas a él que habían salido como vegetación, pasan también al poste, salvo que sigan en la copa de un árbol.
+* Lo que está en el plano de una fachada, a **edificación**; y lo que vuela de ella, a **elemento de fachada**. También es edificación el muro que sigue en ese plano más allá del final de la fachada: por ejemplo, el peto de una nave que asoma por encima de un cuerpo más bajo.
+* Lo que rodea un **vehículo** o un mueble, y la otra cara de una **barrera**.
+
+Los cables, las ramas sin hojas, los toldos y lo que está apoyado en una fachada (una bicicleta, por ejemplo) quedan sin clasificar.
 
 ## Antenas y barandillas de las azoteas
 
@@ -113,6 +131,8 @@ Solo cuenta lo que está a 3,5 m o más sobre el suelo y no tiene edificación p
 ## Barreras y vallas
 
 Con MMS, se detectan las barreras a lo largo de la vía y junto a la calzada: quitamiedos (biondas), barreras de hormigón (New Jersey), también las de obra en bloques sueltos alineados, y pretiles de puente. Se clasifican como **Barrera**. Las vallas de malla y las barandillas a lo largo de la vía, de hasta 3 m de alto, se clasifican como **Valla**.
+
+También se buscan las vallas y las barandillas de barrotes o de malla medidas a trozos, las que cruzan un arbusto o tienen un seto detrás y las de obra. Tienen que medir 5 m o más de largo y de 0,75 a 2,4 m de alto, con la cima a la misma altura, y dejar ver a través. El bordillo o el zócalo en que está la valla, de hasta 0,3 m de alto, va con ella. Un murete, una tapia o un seto recortado, que no dejan ver a través, no son vallas. Las de menos de 5 m y las muy curvas pueden quedar sin clasificar. Una tapia lejana, medida con muy pocos puntos, puede salir como valla.
 
 Al otro lado de una barrera (el contrario a la trayectoria o, sin ella, al de más calzada) no hay calzada:
 

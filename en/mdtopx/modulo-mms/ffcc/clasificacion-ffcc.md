@@ -21,7 +21,7 @@ The trajectory of the vehicle, or the axis of the line, is needed, in any format
 * **The class of each point**, with the classes in the table below.
 * **Synthetic points** (optional) in the gaps of the rails (on the adjusted rail, as in the vector data) and of the ground. They take the class of what they fill and the synthetic point flag, so another run recognizes and replaces them.
 * **"Edit objects" objects**: one for each rail, sleeper, platform, wall, tunnel, guard rail, catenary mast (with its cantilever), catenary wire, patch of vegetation, canopy, signal, track peg, balise, cable pit, cabinet and street light. In a project they are saved in the .OBJ file next to each file.
-* **The vector data** (optional), in a new document: the axes of the rails and of the tracks (adjusted: the two rails of each track, parallel and without kinks, also across the gaps where they are not seen; a turnout or the end of a rail not seen, as tracked), the sleepers and the outlines of the rails and of the sleepers, the faces of the platforms towards the track (a vertical plane: their edge, at the height of their surface, and their foot), the faces of the walls (a closed vertical plane, only one per wall, also when cut at the edge of a file of a project: their top and their foot, which follow the slope; that of a platform wall, on its slab), the outline of each canopy (a platform canopy, a station roof: a closed line in plan, with straight sides and right-angle corners, at the height of the canopy, which is filled if its code has [Fill if closed](../../otras-herramientas/lista-de-codigos/codigo-nuevo.md) checked), the tunnel profiles, the guard rails, the catenary wires, the droppers, the masts (the prism of their footprint), the cantilevers, the cross connections and the prism of each signal, track peg, balise, cable pit and cabinet (its outline at the bottom and at the top, and its four edges) and the two of each street light (see [below](#street-lights)).
+* **The vector data** (optional), in a new document: the axes of the rails and of the tracks (adjusted: the two rails of each track, parallel and without kinks, also across the gaps where they are not seen; a turnout or the end of a rail not seen, as tracked), the sleepers and the outlines of the rails and of the sleepers, the faces of the platforms towards the track (a vertical plane: their edge, at the height of their surface, and their foot), the faces of the walls (a closed vertical plane, only one per wall, also when cut at the edge of a file of a project: their top and their foot, which follow the slope; that of a platform wall, on its slab), the outline of each canopy (a platform canopy, a station roof: a closed line in plan, with straight sides and right-angle corners, at the height of the canopy, which is filled if its code has [Fill if closed](../../otras-herramientas/lista-de-codigos/codigo-nuevo.md) checked), the tunnel profiles, the guard rails, the catenary wires, the droppers, the masts (the prism of their footprint), the cantilevers, the cross connections and the prism of each signal, track peg, balise, cable pit and cabinet (its outline at the bottom and at the top, and its four edges) and the two of each street light (see [below](#street-lights)). With a database of its objects, to which each line is linked (see [below](#the-objects-of-the-vector-data)).
 * **The alignment** (optional), in a new road document: the geometry of the tracks, with their template and their profiles, as in **Fit axis geometry**.
 * **The inventory database** (optional), in the file chosen in the dialog box (a text file or, with extension .html or .htm, a web page): one row per catenary mast, portal, tunnel, wall, signal, track peg, balise, cable pit, cabinet, street light, platform, turnout and patch of vegetation near the track. And in the file next to it, with "_PK" before the extension, a chainage table of each track with its gauge, its cant, its track spacing, its clearances and the distance to the vegetation. See [below](#the-inventory-database).
 
@@ -87,6 +87,34 @@ The pieces of the same wire of a track (the contact wire or the messenger wire) 
 A track with no contact wire seen, next to another that has one (in a tunnel, the track the vehicle runs on, whose contact wire lies above the scanner and is hardly seen), gets its own: at the height given by its few points, close to that of the other contact wire, and only where those points confirm it. And a wire at the height of the messenger wire of its track, with no contact wire under it, is the messenger wire.
 
 A dropper takes what lies between the contact wire and the messenger wire 8 cm or less from it across the track and 20 cm or less along it (the mobile mapping system stretches vertical things along the track); next to a mast (1.5 m or less), 8 cm along it too: what is beside it belongs to its cantilever.
+
+## The objects of the vector data
+
+The vector data of Railway classification and of Railway vector carry a database with one row per object: each track, guard rail, sleeper, catenary wire or cable, mast, portal, cantilever, tunnel, platform, wall, canopy, signal, track peg, balise, cable pit, cabinet and street light. Each line of the drawing is linked to the row of its object, and the lines of the same object (the two rails, the axis and the outlines of a track; the two prisms of a street light) to the same row.
+
+The columns, empty where there is no data:
+
+| Column | What it is |
+| --- | --- |
+| ID | The number of the object, from 1. |
+| CODIGO | Its code in the vector data. Its lines may also have other codes, such as the outlines of the rails of a track. |
+| OBJETO | Its name: Track, Pole (a mast), Platform… |
+| VIA | The number of its track, from 1. |
+| PK_INI, PK_FIN | The chainage where it starts and where it ends, such as "2 + 555". |
+| M_INI, M_FIN | The same chainages, in metres, to sort and filter. |
+| LADO | The side of the line: Izq (left), Der (right), Ambos (both) or Centro (centre). |
+| X_INI, Y_INI, X_FIN, Y_FIN | The coordinates of its ends. |
+| Z_BAJA | Its lowest height. |
+| ALTURA | How much it rises above its foot. In a wall or a platform, the average along it, without the slope of the track. |
+| LONGITUD, AREA | Length and area, in metres and square metres. The area is empty in a platform or a canopy cut by the limit of the files. |
+| DIST_EJE | The average distance to the line. |
+| DETALLE | What is specific to each object: the gauge and the cant of a track, the height of a wire above the rail, the masts of a portal… |
+
+* **The whole table**: **Edit** ribbon, **Databases** group, **Database**.
+* **The object of a line**: with the line selected, open its [information](../../otras-herramientas/editar-elementos/informacion-de-linea.md) and press the **[View links](../../otras-herramientas/editar-elementos/informacion-de-atributos.md)** button, which gives its record and all its columns. Records start at 0: record 311 is the object with ID 312.
+* **The lines of an object**: **Select by links** (**Edit** ribbon, **Databases** group), with table 2 and its record.
+
+When the vector data are saved as .bin, DXF, DWG or DGN, the database goes next to it, in a .dbf file with the same name, and is read when it is opened. With DXF, DWG and DGN, if the folder has a Shapefile with that name, the .dbf belongs to it: the database is not saved and the panel says so. Its ALTURA is not the one of the [inventory database](#the-inventory-database), which in a long object also counts how much the track rises.
 
 ## The inventory database
 
@@ -164,7 +192,7 @@ What already had the signal class (for example, from the [urban classification](
 
 ## Street lights
 
-A street light is a thin post (0.35 m or less) 3 m high or more above what it stands on (on a platform, its slab), with an arm at the top of 0.5 m or more (the lamp) or 9 m high or more without it, away from the catenary masts and 3.5 m or more from the centreline of any track (the catenary masts and the signals stand closer). A tree (its crown is thick), a pillar of a canopy or of an underground station (under a canopy or a tunnel vault, 1 m or less above its top, or touching them) or anything against a wall are not street lights. A sign at the top of a post 5 m high or less is not a street light either, even off the platform (a thin panel at least 1.2 m long and 0.4 m high, such as a station name sign sticking out from its post): it is a signal, with its prism in the vector data.
+A street light is a thin post (0.35 m or less) 3 m high or more above what it stands on (on a platform, its slab), with an arm at the top of 0.5 m or more (the lamp) or 9 m high or more without it, away from the catenary masts and between 3.5 and 15 m from the centreline of the nearest track (the catenary masts and the signals stand closer). The pole must be a single one, thin and straight; a sign, a banner or a branch attached to it does not matter. A tree (its crown is thick, or its trunk bends or splits into branches), a pillar of a canopy or of an underground station (under a canopy or a tunnel vault, 1 m or less above its top, or touching them) or anything against a wall are not street lights. A sign at the top of a post 5 m high or less is not a street light either, even off the platform (a thin panel at least 1.2 m long and 0.4 m high, such as a station name sign sticking out from its post): it is a signal, with its prism in the vector data.
 
 What already had the street light class (for example, from the [urban classification](../urbana/clasificacion-urbana.md)) and is not found as a street light now becomes unclassified, but only in the track corridor.
 

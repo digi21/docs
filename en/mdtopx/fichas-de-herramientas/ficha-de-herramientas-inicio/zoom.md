@@ -1,6 +1,6 @@
 # Zoom
 <!-- id: zoom -->
-<!-- origen: a70de0a23116933e8a71c4440548b1e81a7d3bfb -->
+<!-- origen: f2c3689ce2e8384dd8f0e6ece4c948ff1ed548a0 -->
 
 [Home tab](/mdtopx/fichas-de-herramientas/ficha-de-herramientas-inicio/)
 
@@ -13,7 +13,7 @@ This group contains zoom and screen navigation commands:
 * **Zoom center**: centers the image on a point.
 * **Zoom to Point**: centers the image on specified coordinates, entered in a [dialog](../../otras-herramientas/editar-elementos/informacion-de-punto.md).
 * **Zoom move**: pans the view in real time while you hold the left mouse button and move the mouse. Select this tool by holding \[SPACE]. You can also use arrow keys or press the middle mouse button.
-* **Rotate view**: changes the viewpoint for a digital model or drawing document. Hold the left mouse button and move the mouse to rotate about X (vertical mouse movement) or Y (horizontal mouse movement). Hold the right button to rotate about Z. Change these visually determined values with [Edit](/mdtopx/modulo-laser/editar/). Select this tool by holding \[SPACE] + \[CTRL]. You can also hold \[SHIFT] and use \[PAGE DOWN], \[PAGE UP] or the arrow keys.
+* **Rotate view**: changes the viewpoint for a digital model or drawing document. Hold the left mouse button and move the mouse to rotate about X (vertical mouse movement) or Y (horizontal mouse movement). Hold the right button to rotate about Z. Change these visually determined values with [Edit](/mdtopx/modulo-laser/editar/). Select this tool by holding \[SPACE] + \[CTRL]. You can also hold \[SHIFT] and use \[PAGE DOWN], \[PAGE UP] or the arrow keys. With [Z always up](punto-de-vista.md) checked, only heading and pitch change.
 
 These commands are mutually exclusive: only one can be selected at a time. Press \[ESC] to return to Arrow, which has no function.
 
