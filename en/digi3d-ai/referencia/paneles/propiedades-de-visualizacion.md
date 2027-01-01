@@ -1,6 +1,6 @@
 # Display properties
 <!-- id: propiedades-de-visualizacion -->
-<!-- origen: 6c87347fe76c5f110beb32230e63a132cd62b493 -->
+<!-- origen: 94857a65209ff9b546ecb1c754f22fa13b08bd1b -->
 
 ![Display properties pane](../../../images/panel-propiedades-de-visualizacion.png)
 
@@ -98,7 +98,7 @@ Digi3D.AI applies the corrected order in each open photogrammetric window that d
 
 ## DEM
 
-This section draws digital elevation model (DEM) points over images. With a protection key, the DEM section appears only if the user registry contains an alias for one of these DEM commands: save DEM, project DEM, project line onto DEM, move Z onto DEM, undo DEM changes, detect DEM errors or review DEM. With software licenses, the DEM section appears only if the computer has the DEM editor license. Controls are disabled unless the drawing window has a TIFF DEM loaded.
+This section draws digital elevation model (DEM) points over images. The DEM section appears only if the DEM editor is enabled on your computer. Controls are disabled unless the drawing window has a TIFF DEM loaded.
 
 * **Show DEM points**: draws DEM points in the photogrammetric window.
 * **Distance between points**: spacing of drawn points. The drop-down offers 1 to 40 times the DEM cell size. Loading a DEM selects 40 times the cell size.

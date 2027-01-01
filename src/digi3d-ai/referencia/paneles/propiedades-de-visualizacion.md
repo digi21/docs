@@ -97,7 +97,7 @@ Digi3D.AI aplica el orden corregido en cada ventana fotogramétrica abierta que 
 
 ## DEM
 
-Esta sección dibuja sobre las imágenes los puntos de un modelo digital de elevaciones (DEM). Con llave de protección, solo aparece si en el registro del usuario hay un alias de alguna de estas órdenes de DEM: guardar DEM, proyectar DEM, proyectar línea sobre DEM, mover Z sobre DEM, deshacer cambios del DEM, detectar errores del DEM o revisar DEM. Con licencias de software, solo aparece si el equipo tiene la licencia del editor de DEM. Los controles de la sección DEM están deshabilitados si la ventana de dibujo no tiene cargado un DEM en formato TIFF.
+Esta sección dibuja sobre las imágenes los puntos de un modelo digital de elevaciones (DEM). La sección DEM solo aparece si el editor de DEM está activado en tu equipo. Los controles de la sección DEM están deshabilitados si la ventana de dibujo no tiene cargado un DEM en formato TIFF.
 
 * **Mostrar puntos de DEM**: dibuja los puntos del DEM en la ventana fotogramétrica.
 * **Distancia entre puntos**: distancia entre los puntos dibujados. El desplegable ofrece de 1 a 40 veces el tamaño de celda del DEM. Al cargar el DEM se selecciona 40 veces el tamaño de celda.
