@@ -1,6 +1,6 @@
 # Display properties
 <!-- id: propiedades-de-visualizacion -->
-<!-- origen: 4c88dc1d66ed543b79109cb433ef51fd26a7cdb1 -->
+<!-- origen: 6c87347fe76c5f110beb32230e63a132cd62b493 -->
 
 ![Display properties pane](../../../images/panel-propiedades-de-visualizacion.png)
 
@@ -25,9 +25,12 @@ If the pane contents do not fit its height, the pane shows a vertical scroll bar
 * **Show vectors**: draws drawing file entities over images.
 * **Show measured points**: draws points measured in orientations.
 * **Show only common measured points**: draws only points measured in both model images. Enabled with **Show measured points**.
+* **Measured points color**: color of the circles that the photogrammetric window draws at the measured points. The selected color is applied to all photogrammetric windows without reloading the model and keeps the transparency set in **Configuration**.
+  * **Control points**: color of the ground control points and, with the satellite sensor, also of the tie points. While an orientation pane is open, it is also the color of the crosses of the measured points that are not selected. The **Control points** selector changes the same color as the [Control points](../cuadros-de-dialogo/configuracion/puntos-medidos/puntos-de-apoyo.md) option in **Configuration**.
+  * **Aerial triangulation**: color of the aerial triangulation points of the conical camera sensor. The **Aerial triangulation** selector changes the same color as the [Aerial triangulation points](../cuadros-de-dialogo/configuracion/puntos-medidos/puntos-de-aerotriangulacion.md) option in **Configuration**.
 * **Show calculated points**: draws the marks of the calculated points while an orientation pane is open, such as [RPC Block Adjustment](../ventana-fotogrametrica/sensores/rpc/ajuste-en-bloque-de-rpcs.md), [ABSOLUTE\_ORI](../ventana-fotogrametrica/ordenes/o/ori-absoluta.md) or [CLOUD\_ORI](https://www.digi21.net/Ayuda/p/ori-nube). Clear the check box if the marks cover the area of the image where you have to place the floating mark. Digi3D.AI keeps the **Show calculated points** check boxes of the **Display properties** pane and of the orientation panes checked or cleared together.
 
-Digi3D.AI saves brightness, contrast, gamma, negative, color scale and bilinear interpolation in the user registry and applies them to the next photogrammetric window opened. Digi3D.AI also saves the state of **Show calculated points** in the user registry.
+Digi3D.AI saves brightness, contrast, gamma, negative, color scale and bilinear interpolation in the user registry and applies them to the next photogrammetric window opened. Digi3D.AI also saves the state of **Show calculated points** and the two measured point colors in the user registry.
 
 ## Bands
 

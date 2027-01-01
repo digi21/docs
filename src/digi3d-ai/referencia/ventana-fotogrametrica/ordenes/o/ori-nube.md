@@ -61,9 +61,9 @@ Mientras la orden está activa, el sensor PointCloud dibuja sobre la nube, sin t
 
 * Una cruz amarilla con el nombre del punto, en la posición medida del punto seleccionado.
 * Una cruz cian con el texto «*nombre* calculado», en la posición del punto seleccionado según la orientación calculada. Solo aparece si hay una orientación calculada.
-* Una cruz blanca en la posición medida de cada uno de los demás puntos medidos.
+* Una cruz en la posición medida de cada uno de los demás puntos medidos. Esa cruz es blanca salvo que elijas otro color en **Color de los puntos medidos / De apoyo** del panel [Propiedades de visualización](../../../paneles/propiedades-de-visualizacion.md).
 
-Si hay más de 1024 marcas, se descartan cruces blancas.
+Si hay más de 1024 marcas, se descartan cruces de los puntos no seleccionados.
 
 ## Archivos que usa la orden
 

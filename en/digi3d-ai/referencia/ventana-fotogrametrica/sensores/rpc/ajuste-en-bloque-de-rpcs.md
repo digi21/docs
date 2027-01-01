@@ -1,6 +1,6 @@
 # RPC Block Adjustment
 <!-- id: ajuste-en-bloque-de-rpcs -->
-<!-- origen: fcf9626466fa23a0f9dda103613b11cb7e547a8a -->
+<!-- origen: f1e311f30b43c476f9a1912139448e2a62655ad9 -->
 
 ![RPC Block Adjustment pane](../../../../../images/ajuste-en-bloque-de-rpcs.png)
 
@@ -283,8 +283,8 @@ The photogrammetric window also draws measured tie points, with circles of the s
 
 With `<directorio de trabajo>\<nombre del modelo>.rpcba` present or, if that does not exist, `<directorio de trabajo>\<imagen izquierda>-<imagen derecha>.rpcba` (image names without extension), each image displays measured points as circles at measured positions with point names. Reads the file on model opening and **OK** in this pane. Without either file, no measured control points appear, including after switching from another model in the same project.
 
-* Circles use the conical camera sensor's control point color and size, adjustable in **Configuration**.
-* The measured point checkbox in image properties shows or hides circles and names.
+* Circles use the conical camera sensor's control point color and size. You can change the color in **Measured points color / Control points** of the [Display properties](../../../paneles/propiedades-de-visualizacion.md) pane, and the color and size in **Configuration**.
+* The **Show measured points** check box of the [Display properties](../../../paneles/propiedades-de-visualizacion.md) pane shows or hides circles and names.
 
 ## Projects with multiple pairs
 

@@ -24,9 +24,12 @@ Si el contenido del panel no cabe en su altura, el panel muestra una barra de de
 * **Mostrar vectores**: dibuja las entidades de los archivos de dibujo sobre las imágenes.
 * **Mostrar puntos medidos**: dibuja los puntos medidos en las orientaciones.
 * **Mostrar solo puntos comunes**: dibuja solo los puntos medidos en las dos imágenes del modelo. Se habilita al activar **Mostrar puntos medidos**.
+* **Color de los puntos medidos**: color de los círculos con los que la ventana fotogramétrica dibuja los puntos medidos. El color elegido se aplica a todas las ventanas fotogramétricas sin volver a cargar el modelo y conserva la transparencia definida en **Configuración**.
+  * **De apoyo**: color de los puntos de apoyo y, en el sensor satelital, también de los puntos de paso. Con un panel de orientación abierto, es además el color de las cruces de los puntos medidos que no están seleccionados. El selector **De apoyo** modifica el mismo color que la opción [Puntos de apoyo](../cuadros-de-dialogo/configuracion/puntos-medidos/puntos-de-apoyo.md) de **Configuración**.
+  * **De aerotriangulación**: color de los puntos de aerotriangulación del sensor de cámara cónica. El selector **De aerotriangulación** modifica el mismo color que la opción [Puntos de aerotriangulación](../cuadros-de-dialogo/configuracion/puntos-medidos/puntos-de-aerotriangulacion.md) de **Configuración**.
 * **Mostrar puntos calculados**: dibuja las marcas de los puntos calculados mientras hay abierto un panel de orientación, como [Ajuste en bloque de RPCs](../ventana-fotogrametrica/sensores/rpc/ajuste-en-bloque-de-rpcs.md), [ORI\_ABSOLUTA](../ventana-fotogrametrica/ordenes/o/ori-absoluta.md) u [ORI\_NUBE](../ventana-fotogrametrica/ordenes/o/ori-nube.md). Desactiva la casilla si las marcas tapan la zona de la imagen en la que tienes que colocar el índice. Digi3D.AI mantiene el mismo estado de activación en **Mostrar puntos calculados** del panel **Propiedades de visualización** y en **Mostrar los puntos calculados** de los paneles de orientación.
 
-Digi3D.AI guarda el brillo, el contraste, la gamma, el negativo, el escalado de color y la interpolación bilineal en el registro del usuario, y los aplica al abrir la siguiente ventana fotogramétrica. Digi3D.AI también guarda en el registro del usuario el estado de **Mostrar puntos calculados**.
+Digi3D.AI guarda el brillo, el contraste, la gamma, el negativo, el escalado de color y la interpolación bilineal en el registro del usuario, y los aplica al abrir la siguiente ventana fotogramétrica. Digi3D.AI también guarda en el registro del usuario el estado de **Mostrar puntos calculados** y los dos colores de los puntos medidos.
 
 ## Bandas
 

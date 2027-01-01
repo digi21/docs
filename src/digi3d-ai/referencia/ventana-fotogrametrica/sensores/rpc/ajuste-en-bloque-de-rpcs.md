@@ -282,8 +282,8 @@ La ventana fotogramétrica también dibuja los puntos de paso medidos, con círc
 
 Si existe el archivo `<directorio de trabajo>\<nombre del modelo>.rpcba` o, si ese no existe, el archivo `<directorio de trabajo>\<imagen izquierda>-<imagen derecha>.rpcba` (con los nombres de las imágenes sin extensión), la ventana fotogramétrica dibuja en cada imagen, para cada punto medido, un círculo en la posición medida y el nombre del punto. Digi3D.AI lee el archivo al abrir el modelo y al pulsar **Aceptar** en este panel. Si no existe ninguno de los dos archivos, la ventana fotogramétrica no dibuja ningún punto de apoyo medido, tampoco al cambiar a ese modelo desde otro del mismo proyecto.
 
-* Los círculos usan el color y el tamaño de los puntos de apoyo del sensor de cámara cónica. Puedes cambiar ese color y ese tamaño en el cuadro de diálogo **Configuración**.
-* La casilla de los puntos medidos del cuadro de diálogo de propiedades de la imagen muestra y oculta los círculos y los nombres.
+* Los círculos usan el color y el tamaño de los puntos de apoyo del sensor de cámara cónica. Puedes cambiar el color en **Color de los puntos medidos / De apoyo** del panel [Propiedades de visualización](../../../paneles/propiedades-de-visualizacion.md), y el color y el tamaño en el cuadro de diálogo **Configuración**.
+* La casilla **Mostrar puntos medidos** del panel [Propiedades de visualización](../../../paneles/propiedades-de-visualizacion.md) muestra y oculta los círculos y los nombres.
 
 ## Proyectos con varios pares
 
