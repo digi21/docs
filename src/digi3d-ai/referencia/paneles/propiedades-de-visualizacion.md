@@ -95,28 +95,6 @@ Digi3D.AI guarda el orden en el registro del usuario para esa imagen y lo aplica
 
 Digi3D.AI aplica el orden corregido en cada ventana fotogramétrica abierta que muestra esa imagen. Lo usan el color natural y las demás combinaciones, la correlación, la Z automática, [CREA\_MDS](../ventana-de-dibujo/ordenes/c/crea-mds.md) y [CAL\_ORTO](../ventana-de-dibujo/ordenes/c/cal-orto.md).
 
-## DEM
-
-Esta sección dibuja sobre las imágenes los puntos de un modelo digital de elevaciones (DEM). La sección DEM solo aparece si el editor de DEM está activado en tu equipo. Los controles de la sección DEM están deshabilitados si la ventana de dibujo no tiene cargado un DEM en formato TIFF.
-
-* **Mostrar puntos de DEM**: dibuja los puntos del DEM en la ventana fotogramétrica.
-* **Distancia entre puntos**: distancia entre los puntos dibujados. El desplegable ofrece de 1 a 40 veces el tamaño de celda del DEM. Al cargar el DEM se selecciona 40 veces el tamaño de celda.
-* **Escalar distancia en función del zoom**: multiplica la distancia entre puntos por el factor de reducción de la imagen que se está dibujando. Al alejar el zoom, los puntos se dibujan más separados.
-* **Color del DEM**: color de los puntos.
-* **Tamaño de los puntos**: tamaño de los puntos, de 1 a 10.
-* **Mostrar triángulos**: dibuja el DEM con triángulos.
-* **Mostrar errores del DEM**: dibuja un cuadrado en los nodos del DEM cuya cota difiere más que la tolerancia de la altura de la superficie calculada por correlación. El lado del cuadrado mide 3 píxeles más que el de los puntos del DEM. Los errores se dibujan aunque **Mostrar puntos de DEM** esté desactivada. En las zonas con muchos errores juntos, Digi3D.AI dibuja solo el de mayor diferencia de cada grupo de nodos; al acercar el zoom, cada grupo contiene menos nodos y se dibujan más errores.
-* **Color de los errores**: color de los cuadrados que marcan los errores.
-* **Tolerancia (m)**: diferencia máxima permitida, en metros, entre la cota de un nodo del DEM y la altura de la superficie calculada por correlación. El nodo se marca como error si la diferencia supera la tolerancia. El valor nuevo se aplica al pulsar Intro o al salir del cuadro de texto, sin volver a calcular la superficie.
-* **Mostrar malla de revisión**: dibuja, en la ventana fotogramétrica y en la ventana de dibujo, la malla con la que se marcan las zonas del DEM ya revisadas. Las celdas marcadas se rellenan con el color de la malla y una opacidad del 30 %. En la ventana fotogramétrica, la malla solo se dibuja con los sensores cónico y satelital.
-* **Color de la malla**: color de los lados de las celdas y del relleno de las celdas marcadas.
-
-**Mostrar errores del DEM**, **Color de los errores** y **Tolerancia (m)** están deshabilitados hasta que se detectan los errores del DEM cargado en la ventana de dibujo activa. Después de cargar otro DEM hay que detectar los errores del DEM nuevo.
-
-**Mostrar malla de revisión** y **Color de la malla** están deshabilitados si el DEM cargado en la ventana de dibujo activa no tiene malla de revisión. Digi3D.AI guarda la malla en la carpeta del DEM, en un archivo cuyo nombre es el del DEM seguido de `.revision.json`, y la carga al abrir el DEM. Si Digi3D.AI no puede escribir en la carpeta del DEM, guarda la malla en `%LOCALAPPDATA%\Digi21\Digi3D.NET\RevisionDelMdt`.
-
-Digi3D.AI guarda en el registro del usuario el color y el tamaño de los puntos, el color de los errores, la tolerancia, el color de la malla y si están activadas las casillas **Escalar distancia en función del zoom**, **Mostrar triángulos**, **Mostrar errores del DEM** y **Mostrar malla de revisión**.
-
 ## Mostrar el panel
 
 Selecciona la opción del menú **Ventana fotogramétrica/Propiedades de visualización...**.
