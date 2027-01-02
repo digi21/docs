@@ -4,13 +4,17 @@
 
 New features and fixes in each published version of Digi3D.AI.
 
+## 2027
+
+* [2027.0.0.449](2027/2027-0-0-449.md) — 1/2/2027 · 22 new features, 12 fixes
+
 ## 2026
 
 * [2027.0.0.440](2026/2027-0-0-440.md) — 12/11/2026 · 6 new features, 15 fixes
 * [2027.0.0.435](2026/2027-0-0-435.md) — 12/6/2026 · 10 new features, 9 fixes
 * [2027.0.0.431](2026/2027-0-0-431.md) — 11/26/2026 · 46 new features, 42 fixes
 * [2027.0.0.422](2026/2027-0-0-422.md) — 11/1/2026 · 14 new features, 24 fixes
-* [2027.0.0.415](2026/2027-0-0-415.md) — 10/25/2026 · 182 new features, 25 fixes
+* [2027.0.0.415](2026/2027-0-0-415.md) — 10/25/2026 · 177 new features, 25 fixes
 
 ## 2025
 

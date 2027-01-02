@@ -2117,6 +2117,8 @@
           * [crskit API reference](digi3d-ai/programacion/python/referencia/crskit/api.md)
           * [crskit programming examples](digi3d-ai/programacion/python/referencia/crskit/ejemplos.md)
   * [Release notes](digi3d-ai/novedades-version/README.md)
+    * [2027](digi3d-ai/novedades-version/2027/README.md)
+      * [2027.0.0.449](digi3d-ai/novedades-version/2027/2027-0-0-449.md)
     * [2026](digi3d-ai/novedades-version/2026/README.md)
       * [2027.0.0.440](digi3d-ai/novedades-version/2026/2027-0-0-440.md)
       * [2027.0.0.435](digi3d-ai/novedades-version/2026/2027-0-0-435.md)
