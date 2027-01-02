@@ -8,7 +8,7 @@ Puedes cambiar en cualquier momento los parámetros de brillo, contraste y gamma
 3. Pulsa el botón **Aceptar**.
 4. Comprueba que la ventana fotogramétrica se ha desplazado a la sombra proyectada por una nave. En la sombra hay un árbol que puede no distinguirse con los valores actuales de brillo y contraste.
 5. Abre el menú **Ventana fotogramétrica** y selecciona la opción **Propiedades de visualización...**.
-6. Comprueba que aparece el panel **Propiedades de la imagen**.
+6. Comprueba que aparece el panel **Propiedades de visualización**.
 7. Desplaza el control de **Gamma** hacia la derecha. Comprobarás que se mejora la visualización de partes oscuras. Ahora podrás apreciar el árbol.
 8. Prueba a modificar el brillo y el contraste.
 9. Pulsa el botón **Predeterminar** para restablecer los valores predeterminados de _Brillo, Contraste_ y _Gamma_.

@@ -12,7 +12,7 @@ If the pane contents do not fit its height, the pane shows a vertical scroll bar
 
 * **Swap eyes**: shows the left image to the right eye and the right image to the left eye.
 * **Show images**: when disabled, only vectors are drawn and radiometric controls are disabled.
-* **Images to which changes are to be applied**: images affected by brightness, contrast, gamma, negative, grayscale, bilinear interpolation, color scaling and the controls of the [Bands](#bands) section: **Both images**, **Left image** or **Right image**.
+* **Apply changes to**: images affected by brightness, contrast, gamma, negative, grayscale, bilinear interpolation, color scaling and the controls of the [Bands](#bands) section: **Both images**, **Left image** or **Right image**.
 * **Brightness**: −100 to 100. Default: 0.
 * **Contrast**: −100 to 100. Default: 0.
 * **Gamma**: 0 to 300, in hundredths (100 means gamma 1.0). Default: 100.
@@ -39,7 +39,7 @@ This section selects which image bands are drawn in the red, green and blue chan
 The section supports TIFF, ECW (Enhanced Compression Wavelet), JPEG 2000 and NITF (National Imagery Transmission Format) images with two or more bands other than transparency bands. The **Combination**, **Red**, **Green** and **Blue** controls are disabled in these cases:
 
 * **Show images** is disabled.
-* One of the images selected in **Images to which changes are to be applied** has a single band other than transparency or is in another format, such as MrSID, JPEG, WMS (Web Map Service) or WMTS (Web Map Tile Service).
+* One of the images selected in **Apply changes to** has a single band other than transparency or is in another format, such as MrSID, JPEG, WMS (Web Map Service) or WMTS (Web Map Tile Service).
 * The sensor draws its own data: [PointCloud](../ventana-fotogrametrica/sensores/point-cloud.md), [3D models](../ventana-fotogrametrica/sensores/modelos-3d.md) or [Stereoscopic Orthophoto](../ventana-fotogrametrica/sensores/ortofoto-estereoscopica.md).
 * The pyramid level files of a NITF (`image.ntf.2`, `image.ntf.4`, etc.) have a different number of bands from the image. In that case, Digi3D.AI reads at most three bands. To choose among all bands, delete those files.
 
@@ -87,7 +87,7 @@ The options depend on the number of bands of the image:
 
 To correct the band order of an image:
 
-1. Select **Left image** or **Right image** in **Images to which changes are to be applied**.
+1. Select **Left image** or **Right image** in **Apply changes to**.
 2. Select the order in the **Band order** list.
 
 The list is enabled when a single image is selected and **Show images** is enabled.

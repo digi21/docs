@@ -22,7 +22,7 @@ Press **F11** or choose the **Full screen on the configured monitor** option of 
 
 * The option is disabled, and F11 has no effect, if the property is set to **None (normal window)** or the chosen monitor is not connected. While the photogrammetric window is full screen, the option is enabled and restores normal window mode.
 * **F11** runs this option only if the [key configuration file](../archivos/archivo-de-configuracion-de-teclas/README.md) does not assign another command to F11.
-* A photogrammetric window panel opened during full screen, such as **Image properties** from the **Photogrammetric window** menu, floats centered on the monitor of the main window, because on the monitor of the glasses only one eye would see it.
+* A photogrammetric window panel opened during full screen, such as **Display properties** from the **Photogrammetric window** menu, floats centered on the monitor of the main window, because on the monitor of the glasses only one eye would see it.
 * When it restores normal window mode, Digi3D.AI restores the position and size of the photogrammetric window and shows the toolbars and panels that were visible before full screen was activated. Panels that were floating on the monitor of the main window dock in the photogrammetric window again.
 * If the photogrammetric window was maximized before full screen was activated, Digi3D.AI saves its state as not maximized when the window closes.
 * Only one photogrammetric window is full screen at a time. When one window goes full screen, any other window that was full screen returns to the normal window.
